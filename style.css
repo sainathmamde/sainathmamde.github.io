@@ -251,3 +251,4 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
 .fig figcaption{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.5}
 .fig.wide{margin:0 0 48px}
+.fig.wide{max-width:980px}
