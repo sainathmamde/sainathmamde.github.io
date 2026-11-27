@@ -146,3 +146,19 @@ footer a{color:var(--ink)}
 .e-split.one{grid-template-columns:1fr;max-width:820px}
 .sl-fig{margin:36px 0 0}
 .sl-fig img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:4px;background:#fff}
+@media (max-width:640px){
+  header{background:rgba(251,250,247,.97)}
+  .navlinks a.cv{color:var(--paper)}
+  .e-hero{gap:24px;padding:36px 0 44px}
+  .e-hero h1{font-size:40px}
+  .e-hero .lede{font-size:17px}
+  .e-side img{width:112px;height:112px;max-width:none;border-radius:50%;aspect-ratio:1/1}
+  .e-side .btns{gap:8px}
+  .pipe-m li{background:#fff;border-color:var(--rule)}
+  .pipe-m span{color:var(--body)}
+  .e-press{gap:10px 26px}
+}
+@media (max-width:640px){.navlinks a:not(.cv){font-size:11px;letter-spacing:.06em;padding:6px 6px}}
+@media (max-width:640px){.navlinks a:not(.cv){font-size:10.5px;letter-spacing:.03em;padding:6px 4px}}
+@media (max-width:640px){.navlinks a:not(.cv){letter-spacing:.01em}}
+@media (max-width:380px){.navlinks a:not(.cv){font-size:9.5px;padding:6px 3px}}
