@@ -171,7 +171,7 @@ footer a{color:rgba(255,255,255,.8)}
 }
 
 /* projects */
-.projgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.projgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
 .proj{position:relative;display:flex;flex-direction:column;padding:26px 24px 22px;border-radius:var(--radius);background:var(--ink);color:#fff;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .proj:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
 .proj:after{content:"";position:absolute;right:-60px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);opacity:.45}
