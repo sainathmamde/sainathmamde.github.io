@@ -316,3 +316,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .spot-wide .spot-text{max-width:820px}
 .spot-fig{margin:0}
 .spot-fig img{display:block;width:100%;height:auto;border-radius:14px;background:#fff;box-shadow:0 20px 50px -24px rgba(0,0,0,.6)}
+.umap-canvas{display:block;width:100%;max-width:520px;aspect-ratio:1/1;animation:umapfloat 16s ease-in-out infinite}
+@keyframes umapfloat{50%{transform:translateY(-8px) rotate(.6deg)}}
+@media (prefers-reduced-motion:reduce){.umap-canvas{animation:none}}
+.art{flex:1 1 440px}
