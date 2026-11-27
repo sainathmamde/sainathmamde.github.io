@@ -246,3 +246,8 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .finds li{font-size:16px;line-height:1.65;color:var(--body);margin-bottom:12px}
 .finds li b{color:var(--text)}
 @media (max-width:900px){.cascade .arrow{display:none}}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin:0 0 40px}
+.fig{margin:0}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.fig figcaption{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.5}
+.fig.wide{margin:0 0 48px}
