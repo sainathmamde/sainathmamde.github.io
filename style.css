@@ -280,3 +280,28 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
   .navlinks{flex-wrap:wrap;overflow:visible}
 }
 .ch-text p.chnum{font-size:12px;line-height:1.5;color:var(--accent);margin:0 0 10px}
+
+/* landing: what I do / spotlight / toolkit */
+.cards.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.spot{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:36px 48px;align-items:center;background:var(--ink);color:#fff;border-radius:18px;padding:48px;position:relative;overflow:hidden}
+.spot:after{content:"";position:absolute;left:-120px;bottom:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(68,1,84,.55),transparent 70%)}
+.spot > *{position:relative;z-index:1}
+.spot .kicker{margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--v5)}
+.spot h2{color:#fff;margin:0 0 14px}
+.spot-lead{font-size:19px;line-height:1.55;color:#fff;margin:0 0 14px}
+.spot p{color:rgba(255,255,255,.75);font-size:16px;line-height:1.7;margin:0 0 24px}
+.pipe{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:p}
+.pipe li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;column-gap:14px;align-items:start;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.pipe li:before{content:counter(p);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.pipe li:last-child:before{color:var(--ink)}
+.pipe b{font-size:15px}
+.pipe span{font-size:13px;line-height:1.5;color:rgba(255,255,255,.7)}
+.toolrow{display:flex;flex-wrap:wrap;gap:8px}
+.tool{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--text)}
+#toolkit{padding-top:72px}
+.rteaser{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding:36px 40px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
+.rteaser > div{flex:1 1 480px;min-width:0}
+.rteaser h2{margin:0 0 10px}
+.rteaser p:not(.label){margin:0;font-size:17px;line-height:1.65;color:var(--body);max-width:640px}
+@media (max-width:900px){.spot{grid-template-columns:1fr;padding:28px}.rteaser{padding:26px}}
+.spot p.spot-lead{font-size:19px;line-height:1.55;color:#fff;margin:0 0 14px}

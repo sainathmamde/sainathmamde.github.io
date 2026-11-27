@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://sainathmamde.github.io/">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1795814908">
+<link rel="stylesheet" href="style.css?v=1795815258">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,9 +42,9 @@
           <div class="avatar"><img src="headshot.jpg" alt="Sainath Mamde" width="84" height="84"></div>
           <div class="meta"><b>PhD Candidate, Bioengineering</b>UC San Diego · Ren Lab</div>
         </div>
-        <p class="eyebrow">Computational Biologist · Machine Learning</p>
-        <h1>Reading <span class="hl">aging</span> out of single cells.</h1>
-        <p class="lead">Aging is the single biggest risk factor for neurodegeneration, heart disease, liver disease and cancer. I use single-cell multi-omics and machine learning to find out why: how the epigenome of each cell type changes with age, how that pushes cells into senescence, and which of these programs are shared across organs and which are unique to each tissue.</p>
+        <p class="eyebrow">Computational Biologist · Single-Cell Multi-Omics · ML</p>
+        <h1>Machine learning for <span class="hl">single-cell</span> biology.</h1>
+        <p class="lead">I turn large, multimodal single-cell datasets into interpretable models and biological insight, from integrating millions of nuclei across six assay types to building classifiers that other labs adopt as a standard. My work spans aging, neurodegeneration, heart failure and Alzheimer's disease, at UC San Diego and previously as a machine learning engineer at an early-stage biotech.</p>
         <p class="status"><span class="dot" aria-hidden="true"></span>Finishing my PhD in March 2027 · open to industry roles in computational biology &amp; ML</p>
         <div class="btns">
           <a class="btn yellow" href="Sainath_Mamde_CV.pdf">
@@ -64,36 +64,84 @@
     <div class="stats">
       <div class="stat"><b>4M+</b><span>single nuclei processed &amp; integrated</span></div>
       <div class="stat"><b>6</b><span>single-cell assay modalities</span></div>
-      <div class="stat"><b>8 yrs</b><span>in computational biology</span></div>
-      <div class="stat"><b>14</b><span>undergraduate researchers mentored</span></div>
+      <div class="stat"><b>8 yrs</b><span>in computational biology, academia &amp; industry</span></div>
+      <div class="stat"><b>Multi-lab</b><span>SenLearner adopted across SenNet labs</span></div>
     </div>
   </div>
 </section>
 
 <div class="wrap">
 
-  <section class="block reveal" id="research">
-    <p class="label">Research</p>
-    <h2>What changes inside a cell as it ages?</h2>
-    <p class="intro">Aging affects every organ, but differently in each tissue and cell type. I map those changes at single-cell resolution, across gene expression, chromatin, DNA methylation, histone marks and 3D genome structure, to find what drives cells into senescence.</p>
-    <div class="cards">
+  <section class="block reveal" id="what">
+    <p class="label">What I do</p>
+    <h2>From raw single-cell data to models people trust</h2>
+    <p class="intro">I own the full path, from processing and quality control through integration, modeling and biological interpretation, and I validate every model against held-out ground truth.</p>
+    <div class="cards four">
       <article class="card" style="--c:var(--v1)">
-        <div class="num">HUMAN BRAIN</div>
-        <h3>Aging hippocampus</h3>
-        <p>Astrocyte loss, an age-associated inflammatory microglia state and global erosion of 3D genome architecture across the adult lifespan.</p>
+        <div class="num">01 — INTEGRATION AT SCALE</div>
+        <h3>Multi-omic data integration</h3>
+        <p>Processing and integration of six single-cell assay types across 4M+ nuclei: expression, accessibility, DNA methylation, histone marks, 3D genome and spatial. I set QC and release criteria for consortium data and write pipelines other institutions run on their own data.</p>
+        <div class="tags"><span class="tag">Scanpy</span><span class="tag">Seurat/Signac</span><span class="tag">ALLCools</span><span class="tag">Snakemake</span></div>
+      </article>
+      <article class="card" style="--c:var(--v2)">
+        <div class="num">02 — RIGOROUS ML</div>
+        <h3>Interpretable, validated models</h3>
+        <p>Calibrated classifiers with SHAP explanations, and benchmarks against held-out ground truth with stated baselines. In one benchmark I traced an apparent gain from learned embeddings (scVI, VAE, contrastive) to assay batch structure and corrected it at the feature level.</p>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">scvi-tools</span></div>
       </article>
       <article class="card" style="--c:var(--v3)">
-        <div class="num">MOUSE LIVER</div>
-        <h3>Aging liver</h3>
-        <p>Hepatocytes decline as immune cells expand, while stress and inflammatory transcription factors replace the ones that define liver cell identity.</p>
+        <div class="num">03 — GENERATIVE &amp; PERTURBATION</div>
+        <h3>Modeling cell-state dynamics</h3>
+        <p>Neural ODE models of gene expression and transcription factor activity (DynaVelo) to recover disease trajectories, rank TF drivers and predict in-silico perturbation responses, plus CRISPR perturbation single-cell data.</p>
+        <div class="tags"><span class="tag">Neural ODEs</span><span class="tag">Perturb-seq</span><span class="tag">ChromBPNet</span></div>
       </article>
       <article class="card" style="--c:#3aa86a">
-        <div class="num">MACHINE LEARNING</div>
-        <h3>Finding senescent cells</h3>
-        <p>An interpretable classifier that identifies senescent cells across cell types and reveals a shared core senescence signature.</p>
+        <div class="num">04 — DISEASE &amp; TRANSLATION</div>
+        <h3>Biology that matters clinically</h3>
+        <p>Alzheimer's disease genetics and microglia, gene regulation in heart failure, immune signaling in the aging liver, and patient multiome data analyzed with clinicians in thyroid eye disease.</p>
+        <div class="tags"><span class="tag">Neurodegeneration</span><span class="tag">Cardiology</span><span class="tag">Immunology</span></div>
       </article>
     </div>
-    <p class="more"><a class="btn dark" href="research.html">Read about my research →</a></p>
+  </section>
+
+  <section class="block reveal" id="senlearner">
+    <div class="spot">
+      <div class="spot-text">
+        <p class="kicker">Featured tool</p>
+        <h2>SenLearner</h2>
+        <p class="spot-lead">An interpretable machine learning framework that finds senescent cells in single-cell data, adopted by collaborating SenNet labs as a shared cell-state annotation standard.</p>
+        <p>Senescent cells are rare and look different in every cell type, so no single marker identifies them. SenLearner learns senescence per cell type and gives every cell a calibrated probability, not a hard label, with the genes behind each call. It has been validated across ages, tissues and assay technologies.</p>
+        <div class="btns">
+          <a class="btn yellow" href="projects/aging-liver.html">See it in the liver study</a>
+          <a class="btn ghost" href="https://github.com/sainathmamde/Spatial-and-epigenetic-programs-underlie-heterogeneous-cellular-senescence-in-the-aging-liver/tree/main/analysis/SenLearner">View on GitHub</a>
+        </div>
+      </div>
+      <ol class="pipe" aria-label="How SenLearner works">
+        <li style="--c:#440154"><b>Score</b><span>Senescence gene-signature scores computed within each cell type</span></li>
+        <li style="--c:#3b528b"><b>Label</b><span>High-scoring cells expressing CDK inhibitors vs. low-scoring controls</span></li>
+        <li style="--c:#21918c"><b>Learn</b><span>Ensemble of random forest, XGBoost and logistic regression, 5-fold cross-validated</span></li>
+        <li style="--c:#5ec962"><b>Calibrate</b><span>Per-cell-type calibration to a 0–1 senescence probability</span></li>
+        <li style="--c:#fde725"><b>Explain</b><span>SHAP attribution reveals the genes driving each prediction</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block reveal" id="toolkit">
+    <p class="label">Toolkit</p>
+    <div class="toolrow">
+      <span class="tool">Python</span><span class="tool">R</span><span class="tool">PyTorch</span><span class="tool">scikit-learn</span><span class="tool">XGBoost</span><span class="tool">scvi-tools</span><span class="tool">Scanpy</span><span class="tool">Seurat / Signac</span><span class="tool">ALLCools</span><span class="tool">Snakemake</span><span class="tool">Docker</span><span class="tool">Git</span><span class="tool">SLURM / HPC</span><span class="tool">AWS</span><span class="tool">SQL</span><span class="tool">Claude Code</span>
+    </div>
+  </section>
+
+  <section class="block reveal" id="research">
+    <div class="rteaser">
+      <div>
+        <p class="label">Research</p>
+        <h2>What changes inside a cell as it ages?</h2>
+        <p>My PhD research maps how aging reshapes gene regulation across organs, from the human hippocampus to the mouse liver, and what drives cells into senescence.</p>
+      </div>
+      <a class="btn dark" href="research.html">Read about my research →</a>
+    </div>
   </section>
 
   <section class="block reveal">
