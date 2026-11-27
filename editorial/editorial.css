@@ -142,3 +142,4 @@ footer a{color:var(--ink)}
   .e-hero{padding-top:48px}
   .e-sec{padding:64px 0}
 }
+.e-split p.label{margin:0 0 14px;font-size:12px;line-height:1.5;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-weight:700}
