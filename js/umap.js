@@ -36,11 +36,13 @@
   // thin bridges between clusters (trajectories)
   var BRIDGES = [[4, 5, 140, 8], [5, 6, 160, 5], [6, 7, 120, 6], [7, 8, 120, 7], [2, 6, 90, 4], [0, 4, 70, 3]];
 
-  function points(seed) {
+  function points(seed, target) {
     var r = rng(seed), pts = [];
+    var base = 0; CLUSTERS.forEach(function (c) { base += c[5]; }); BRIDGES.forEach(function (b) { base += b[2]; });
+    var k = (target || 5500) / (base + 160);
     CLUSTERS.forEach(function (c) {
       var ca = Math.cos(c[4]), sa = Math.sin(c[4]);
-      for (var i = 0; i < c[5]; i++) {
+      for (var i = 0, n = Math.round(c[5] * k); i < n; i++) {
         var x = gauss(r) * c[2], y = gauss(r) * c[3];
         y += c[7] * (x * x) * 18;                 // bend into an arc
         pts.push([c[0] + x * ca - y * sa, c[1] + x * sa + y * ca, c[6]]);
@@ -48,14 +50,14 @@
     });
     BRIDGES.forEach(function (b) {
       var A = CLUSTERS[b[0]], B = CLUSTERS[b[1]];
-      for (var i = 0; i < b[2]; i++) {
+      for (var i = 0, n = Math.round(b[2] * k); i < n; i++) {
         var t = r(), w = 0.012;
         pts.push([A[0] + (B[0] - A[0]) * t + gauss(r) * w,
                   A[1] + (B[1] - A[1]) * t + gauss(r) * w,
                   t < 0.5 ? A[6] : B[6]]);
       }
     });
-    for (var k = 0; k < 160; k++) pts.push([r(), r(), Math.floor(r() * 10)]); // sparse background cells
+    for (var q = 0, nb = 260; q < nb; q++) pts.push([r(), r(), Math.floor(r() * 10)]); // sparse background cells
     return pts;
   }
 
@@ -68,13 +70,21 @@
     var ctx = canvas.getContext("2d");
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, w, h);
-    var pad = Math.min(w, h) * 0.04, size = opts.size || Math.max(1.1, Math.min(w, h) / 260);
-    var pts = points(opts.seed || 7);
-    ctx.globalAlpha = opts.alpha || 0.85;
-    pts.forEach(function (p) {
-      ctx.fillStyle = VIRIDIS[p[2]];
+    var pad = Math.min(w, h) * 0.04;
+    var n = opts.n || +canvas.getAttribute("data-n") || 100000;
+    var size = opts.size || Math.max(0.45, Math.min(w, h) / 800);
+    var pts = points(opts.seed || 7, n);
+    ctx.globalAlpha = opts.alpha || 0.8;
+    var byColor = VIRIDIS.map(function () { return []; });
+    pts.forEach(function (p) { byColor[p[2]].push(p); });
+    byColor.forEach(function (list, ci) {          // one path per colour: fast for 100k points
+      ctx.fillStyle = VIRIDIS[ci];
       ctx.beginPath();
-      ctx.arc(pad + p[0] * (w - 2 * pad), pad + p[1] * (h - 2 * pad), size, 0, 6.2832);
+      for (var i = 0; i < list.length; i++) {
+        var x = pad + list[i][0] * (w - 2 * pad), y = pad + list[i][1] * (h - 2 * pad);
+        ctx.moveTo(x + size, y);
+        ctx.arc(x, y, size, 0, 6.2832);
+      }
       ctx.fill();
     });
   }
