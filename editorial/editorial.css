@@ -162,3 +162,10 @@ footer a{color:var(--ink)}
 @media (max-width:640px){.navlinks a:not(.cv){font-size:10.5px;letter-spacing:.03em;padding:6px 4px}}
 @media (max-width:640px){.navlinks a:not(.cv){letter-spacing:.01em}}
 @media (max-width:380px){.navlinks a:not(.cv){font-size:9.5px;padding:6px 3px}}
+.prose{font-family:Inter,system-ui,sans-serif}
+.prose h2,.postcard h2,.post-head h1{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.prose .lede{font-family:Fraunces,Georgia,serif;font-size:23px}
+.postcard{background:#fff;border-color:var(--rule)}
+.post-head .eyebrow{color:var(--accent,#1f7a6e)}
+@media (max-width:640px){header nav:after{background:linear-gradient(90deg,rgba(251,250,247,0),#fbfaf7 80%)}}
+@media (max-width:640px){header{background:#fbfaf7}header nav:after{background:linear-gradient(90deg,rgba(251,250,247,0),#fbfaf7 80%)}}
