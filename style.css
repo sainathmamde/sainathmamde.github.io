@@ -374,3 +374,5 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 @media (max-width:370px){.navlinks a:not(.cv){font-size:12.5px;padding:6px 5px}}
 @media (max-width:640px){.navlinks{margin:0 -4px}.navlinks a:not(.cv){padding:6px 5px;font-size:13px}}
 @media (max-width:380px){.navlinks a:not(.cv){padding:6px 4px;font-size:12px}}
+.contact .offlab{margin-top:18px;max-width:640px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.66);padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.contact .offlab b{color:#fff;font-weight:600}
