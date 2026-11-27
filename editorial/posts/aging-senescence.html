@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Sainath Mamde">
-<meta property="og:title" content="What aging actually is, and where senescent cells fit in — Sainath Mamde">
-<meta property="og:description" content="Aging is damage plus the body's response to it. Senescent cells sit right in the middle, and they're harder to find than you'd think.">
+<meta property="og:title" content="Senescent cells, and why aging is hard to pin down — Sainath Mamde">
+<meta property="og:description" content="What senescent cells are, the mouse experiments that made people take them seriously, and why we still can't treat them.">
 <meta property="og:url" content="https://sainathmamde.github.io/editorial/posts/aging-senescence.html">
 <meta property="og:image" content="https://sainathmamde.github.io/img/og-card-academic.png">
 <meta property="og:image:width" content="2400">
@@ -14,8 +14,8 @@
 <meta property="og:image:alt" content="Sainath Mamde — aging, senescence and single-cell multi-omics">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sainathmamde.github.io/img/og-card-academic.png">
-<title>What aging actually is, and where senescent cells fit in — Sainath Mamde</title>
-<meta name="description" content="Aging is damage plus the body's response to it. Senescent cells sit right in the middle, and they're harder to find than you'd think.">
+<title>Senescent cells, and why aging is hard to pin down — Sainath Mamde</title>
+<meta name="description" content="What senescent cells are, the mouse experiments that made people take them seriously, and why we still can't treat them.">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../style.css?v=1795822088">
@@ -45,61 +45,53 @@
   <div class="wrap post-head">
     <a class="back" href="../writing.html">← All writing</a>
     <p class="eyebrow">November 27, 2026 · Aging · Biology</p>
-    <h1>What aging actually is, and where senescent cells fit in</h1>
-    <p class="au" style="font-size:18px">Aging is damage plus the body's response to it. Senescent cells sit right in the middle, and they're harder to find than you'd think.</p>
+    <h1>Senescent cells, and why aging is hard to pin down</h1>
+    <p class="au" style="font-size:18px">What senescent cells are, the mouse experiments that made people take them seriously, and why we still can't treat them.</p>
   </div>
 </section>
 <div class="wrap">
   <article class="prose">
-<p class="lede">Ask ten people what aging is and you'll get wrinkles, grey hair, slower recovery, worse memory. Those are the symptoms. Underneath them is a slow build-up of damage inside cells, and the way cells respond to that damage. One of those responses, cellular senescence, is what my PhD is about.</p>
+<p class="lede">I spend most of my days looking at single-cell data from aging mouse livers, trying to find a few thousand cells out of millions that have quietly stopped dividing. People reasonably ask why anyone would care about that. This is my attempt at an answer.</p>
 
-<h2>Aging is damage plus the response to damage</h2>
+<p>Start with what aging actually is. Grey hair and slower recovery are what we notice, but underneath, cells are slowly accumulating damage: to their DNA, their proteins, their mitochondria, the chemical marks that tell genes when to switch on. Some of it gets repaired. Some doesn't. Over decades the unrepaired part adds up.</p>
 
-<p>The most widely used framework in the field is the "hallmarks of aging." The 2023 update by López-Otín and colleagues lists twelve: genomic instability, telomere attrition, epigenetic alterations, loss of proteostasis, disabled autophagy, deregulated nutrient sensing, mitochondrial dysfunction, cellular senescence, stem cell exhaustion, altered intercellular communication, chronic inflammation and dysbiosis.</p>
+<p>In 2023 a group of the field's senior people (López-Otín, Blasco, Partridge, Serrano and Kroemer) updated their well-known list of the "hallmarks of aging" to twelve. Cellular senescence is one of them. To make the list, a process had to get worse with age, speed up aging when you make it worse experimentally, and slow aging when you fix it. I like that last criterion a lot. It means the list is less a description of decline and more a list of things we might be able to treat.</p>
 
-<p>To count as a hallmark, a process has to meet three tests: it shows up with age, making it worse speeds up aging in experiments, and fixing it slows aging down. That last test is what makes the list useful. It's a list of things we might actually be able to treat.</p>
+<h2>So what is a senescent cell?</h2>
 
-<p>The hallmarks aren't independent. DNA damage and short telomeres push cells into senescence; senescent cells drive inflammation; inflammation damages neighbouring cells and exhausts stem cells. Senescence sits right in the middle of that web, which is one reason it gets so much attention.</p>
+<p>It's a cell that has stopped dividing for good but hasn't died. Usually something pushed it there: DNA damage, telomeres that got too short, a cancer gene switching on. Proteins like p16 and p21 hit the brakes on the cell cycle and keep them on.</p>
 
-<h2>What a senescent cell is</h2>
+<p>That's a good thing, at first. A damaged cell that keeps dividing is how cancer starts, so senescence is basically a tumour-suppressor mechanism. It also shows up during wound healing and in the embryo.</p>
 
-<p>A senescent cell is one that has permanently stopped dividing but hasn't died. It's usually triggered by stress: DNA damage, very short telomeres, an activated cancer gene, or oxidative damage. Two proteins, p16 and p21, put the brakes on the cell cycle and keep them on.</p>
+<p>The trouble is that senescent cells don't sit quietly. They pump out inflammatory signals, growth factors and enzymes that chew up the tissue around them. The field calls this the SASP (senescence-associated secretory phenotype, which is a mouthful). When you're young, the immune system notices these cells and clears them. As you get older it gets worse at that, the cells pile up, and the tissue ends up sitting in a constant low level of inflammation.</p>
 
-<p>Stopping division is the useful part. A cell with a damaged genome that keeps dividing is a cancer risk, so senescence is fundamentally a tumour-suppressor mechanism. It also helps during wound healing and embryonic development.</p>
+<p>Evolution doesn't care much about what happens to you after you've had kids, so a mechanism that protects you from cancer at 30 and costs you at 75 is a pretty good deal from its point of view. Less so from yours.</p>
 
-<p>The problem is what senescent cells do next. They become metabolically very active and secrete a cocktail of inflammatory cytokines, growth factors and enzymes that remodel tissue. This is called the senescence-associated secretory phenotype, or SASP. In small numbers and for short periods, the SASP calls in the immune system, which clears the senescent cells. With age, clearance slows, senescent cells pile up, and the SASP becomes a constant low-level inflammatory signal in the tissue.</p>
+<h2>Are they a cause, or just along for the ride?</h2>
 
-<p>That's the classic trade-off in aging biology: something that protects you when you're young, against cancer and injury, costs you when you're old.</p>
+<p>For a long time this was the real question. Senescent cells clearly accumulate with age, but so does a lot of stuff. What convinced most people were a few mouse experiments from the Mayo Clinic.</p>
 
-<h2>The evidence that senescent cells drive aging</h2>
+<p>In 2011, Darren Baker and Jan van Deursen made a mouse where they could kill any cell expressing p16 just by giving a drug. In a strain of mice that ages unusually fast, getting rid of those cells delayed problems in fat, muscle and the eye. Even clearing them late in life slowed down disease that had already started.</p>
 
-<p>For a long time, senescent cells were known to be associated with aging, but nobody knew if they were a cause or just a marker. Three mouse studies changed that.</p>
+<p>Five years later they did the same thing in ordinary mice, starting at one year old. The treated mice lived longer (median lifespan went up somewhere between 17 and 35 percent depending on sex and genetic background) and their kidneys, hearts and fat held up better. They got tumours later, too.</p>
 
-<ul>
-  <li><b>Removing them delays aging (2011).</b> Darren Baker, Jan van Deursen and colleagues at the Mayo Clinic built a mouse in which any cell expressing p16 could be killed with a drug. In a fast-aging mouse strain, clearing these cells delayed age-related problems in fat, muscle and the eye, and even clearing them late in life slowed disorders that had already started.</li>
-  <li><b>It works in normal aging too (2016).</b> The same team then cleared p16-positive cells in ordinary mice starting at one year of age. Treated mice lived longer, with median lifespan extended by roughly 17 to 35 percent depending on sex and genetic background, and their kidneys, hearts and fat aged better. Tumours appeared later, too.</li>
-  <li><b>Adding them causes aging-like decline (2018).</b> Ming Xu, James Kirkland and colleagues transplanted a small number of senescent cells into young mice. That alone was enough to cause lasting loss of walking speed, grip strength and endurance, and senescence spread to the host's own tissues. Giving old mice a combination of two drugs that kill senescent cells, dasatinib and quercetin, improved physical function and increased survival after treatment.</li>
-</ul>
+<p>Then in 2018 Ming Xu, James Kirkland and colleagues went the other direction. They transplanted a small number of senescent cells into young, healthy mice, and that was enough to make them slower and weaker for months afterwards. The senescence even spread into the host's own tissue. When they gave old mice two drugs that kill senescent cells, dasatinib and quercetin, physical function improved and the mice survived longer after treatment.</p>
 
-<p>Together these make a fairly strong causal case, at least in mice: senescent cells accumulate with age, adding them makes things worse, and removing them makes things better.</p>
+<p>Add them and things get worse, remove them and things get better. In mice, at least, that's about as clean a causal story as aging biology gets.</p>
 
-<h2>The hard part: finding them</h2>
+<h2>Why this hasn't turned into a pill yet</h2>
 
-<p>If senescent cells are so important, why don't we have approved drugs that clear them? Part of the answer is that senescent cells are surprisingly hard to find.</p>
+<p>Drugs that kill senescent cells are called senolytics, and given those mouse results you'd expect them to be everywhere by now. They aren't. Human trials have been small and the results have been mixed.</p>
 
-<p>They're rare, often a small percentage of cells in a tissue. There is no single marker that only senescent cells express; even p16, the best-known one, is also expressed by some healthy cells. And a senescent liver cell doesn't look like a senescent immune cell or a senescent blood-vessel cell. Each cell type becomes senescent in its own way.</p>
+<p>My view, coming at this from the data side, is that a big part of the problem is that we're bad at finding these cells. They're rare. There's no single marker that only senescent cells have; even p16 turns up in some perfectly healthy cells. And senescence looks different depending on the cell. A senescent liver cell and a senescent immune cell are not the same thing.</p>
 
-<p>That's the problem my work is aimed at. In the aging mouse liver, we profiled gene expression and several layers of the epigenome in single cells and found that senescence is not one state: it differs by cell type, and where a cell sits in the tissue and its epigenetic programs shape what senescence looks like. To call senescent cells reliably at that resolution, I built <a href="https://github.com/sainathmamde/senlearner">SenLearner</a>, an interpretable machine learning framework that learns senescence separately for each cell type and gives every cell a calibrated probability, with the genes behind each call.</p>
+<p>That last point is most of what my PhD has been about. When we profiled gene expression and several layers of the epigenome in single cells from aging mouse liver, senescence didn't look like one state. It changed with cell type, and with where in the tissue the cell was sitting. To deal with that I ended up building <a href="https://github.com/sainathmamde/senlearner">SenLearner</a>, which learns what senescence looks like separately for each cell type and gives every cell a probability rather than a yes or no, along with the genes driving the call.</p>
 
-<p>The brain shows a related pattern from a different angle. In the human hippocampus, the resident immune cells, microglia, decline between roughly ages 50 and 75 and are replaced by cells that resemble blood-derived monocytes and carry stronger inflammatory signals. That's chronic inflammation, one of the twelve hallmarks, arriving through a change in which cells are present, not just in how existing cells behave.</p>
+<p>The brain has its own version of this. In the human hippocampus study I worked on, the brain's own immune cells, microglia, drop off between roughly 50 and 75, and cells that look a lot like blood monocytes take their place, with more inflammation attached. It's a different mechanism from senescence, but it ends up in the same place: more chronic inflammation as we get older.</p>
 
-<h2>Where this leaves senolytics</h2>
+<p>If senescence really is this varied, it's not surprising that one drug doesn't hit it everywhere, and it's hard to even know whether a trial worked if you can't measure the cells you were trying to kill. I think the next few years are going to be less about discovering the perfect senolytic and more about getting good at measuring: which senescent cells show up, in which tissues, at what age, and what they're secreting. It's less exciting than a pill, but I don't think we get the pill without it.</p>
 
-<p>Drugs that selectively kill senescent cells are called senolytics. The mouse results are striking, but human trials so far have been small, and results have been mixed. I think a big reason is the targeting problem above. If senescence looks different in every cell type and tissue, a drug that works on senescent fat cells may do little for senescent cells in the joint or the brain, and you can't easily tell whether a trial hit its target without a good way to measure senescent cells in the first place.</p>
-
-<p>So my bet is that the next phase of the field is less about finding one magic drug and more about measurement: maps of which senescent cells appear where, when they appear, and what they're secreting. Get that right, and both the drugs and the trials get much easier to design.</p>
-
-<p>If you work on senescence and see it differently, I'd love to hear from you. Next, I'll write about the other side of this: what slowing aging would be worth economically.</p>
+<p>Next I want to write about the money side of all this, because the economics of aging turn out to be pretty wild.</p>
 
 <div class="sources">
   <p class="label">Sources</p>
