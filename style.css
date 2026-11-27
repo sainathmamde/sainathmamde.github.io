@@ -320,3 +320,9 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 @keyframes umapfloat{50%{transform:translateY(-8px) rotate(.6deg)}}
 @media (prefers-reduced-motion:reduce){.umap-canvas{animation:none}}
 .art{flex:1 1 440px}
+/* status line, refined */
+.status{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:14px;color:rgba(255,255,255,.72)}
+.status b{color:#fff;font-weight:600}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--v4);flex:none}
+.status .sep{width:1px;height:14px;background:rgba(255,255,255,.2)}
+@media (max-width:640px){.status{border-radius:14px}.status .sep{display:none}}
