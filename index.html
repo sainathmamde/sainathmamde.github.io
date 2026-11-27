@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sainath Mamde — Computational Biologist, UC San Diego</title>
+<meta name="description" content="Sainath Mamde is a PhD candidate in Bioengineering at UC San Diego building machine learning and single-cell multi-omic methods to study aging, senescence and gene regulation.">
+<meta property="og:title" content="Sainath Mamde — Computational Biologist">
+<meta property="og:description" content="Single-cell multi-omics, machine learning, aging and cellular senescence. PhD candidate, UC San Diego (Ren Lab).">
+<meta property="og:url" content="https://sainathmamde.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2321918c'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3ESM%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#1a1a1a; --body:#3d3d3d; --muted:#5f5f5f; --line:#e6e6e6; --bg:#ffffff; --soft:#f6f7f7;
+  --v1:#440154; --v2:#3b528b; --v3:#21918c; --v4:#5ec962; --v5:#fde725; --accent:#1f6f6b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--v1);text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:100}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;min-height:64px;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:700;font-size:18px;color:var(--ink)}
+.brand:hover{color:var(--ink);text-decoration:none}
+.navlinks{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
+.navlinks a{color:#333;padding:6px 0}
+.navlinks a:hover{color:var(--accent);text-decoration:none}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid #cfcfcf;border-radius:6px;color:var(--ink);font-size:15px;background:#fff;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--ink);text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.btn.primary:hover{background:#000;color:#fff}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* hero */
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:76px 0 56px}
+.hero-text{flex:999 1 520px;min-width:0}
+.eyebrow{margin:0 0 12px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{margin:0 0 20px;font-size:clamp(38px,6vw,54px);line-height:1.04;letter-spacing:-.02em}
+.lead{margin:0 0 14px;font-size:19px;line-height:1.6;color:#2e2e2e}
+.sub{margin:0 0 28px;font-size:17px;line-height:1.6;color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:8px;margin:0 0 28px;padding:6px 12px;border-radius:999px;background:var(--soft);font-size:14px;color:#2e2e2e}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--v4);box-shadow:0 0 0 3px rgba(94,201,98,.25)}
+.portrait{flex:1 1 240px;display:flex;justify-content:center}
+.portrait .ph{width:260px;height:300px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:700;color:var(--accent);letter-spacing:-.02em;border:1px solid var(--line)}
+.portrait img{width:260px;height:300px;object-fit:cover;border-radius:10px}
+
+.band{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:0 0 72px}
+.band span{flex:1}
+
+/* sections */
+section{padding-bottom:80px}
+.label{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h2{margin:0 0 10px;font-size:30px;letter-spacing:-.01em}
+.intro{margin:0 0 32px;font-size:17px;color:var(--muted);max-width:720px;line-height:1.6}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:10px;padding:28px;display:flex;flex-direction:column}
+.card .mark{width:36px;height:6px;border-radius:3px;margin-bottom:18px}
+.card h3{margin:0 0 10px;font-size:20px}
+.card p{margin:0 0 16px;font-size:15px;line-height:1.6;color:var(--body)}
+.card .tags{margin-top:auto;font-size:13px;color:var(--muted)}
+
+/* pubs */
+.pubs{border-top:1px solid var(--line)}
+.pub{display:flex;flex-wrap:wrap;gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pub .yr{flex:0 0 64px;font-weight:700;color:var(--accent);font-size:15px;padding-top:2px}
+.pub .body{flex:999 1 420px;min-width:0}
+.pub h3{margin:0 0 6px;font-size:17px;line-height:1.4}
+.pub .au{margin:0 0 6px;font-size:15px;color:var(--body)}
+.pub .au b{color:var(--ink)}
+.pub .venue{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.pub .venue em{color:var(--ink)}
+.role{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:4px;background:#e8f3f2;color:#175955;font-size:12px;font-weight:700;font-style:normal;vertical-align:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid #cfcfcf;border-radius:4px;color:var(--ink);font-size:13px}
+.chip:hover{border-color:var(--ink);text-decoration:none;color:var(--ink)}
+.more{margin:22px 0 0;font-size:15px}
+
+/* experience */
+.xp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 48px}
+.xp .item{padding:20px 0;border-top:1px solid var(--line)}
+.xp .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline}
+.xp h3{margin:0;font-size:16px}
+.xp .when{font-size:13px;color:var(--muted);white-space:nowrap}
+.xp .where{margin:4px 0 6px;font-size:14px;color:var(--muted)}
+.xp p{margin:0;font-size:15px;line-height:1.55;color:var(--body)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.skills h3{margin:0 0 8px;font-size:15px}
+.skills p{margin:0;font-size:15px;line-height:1.6;color:var(--body)}
+
+/* contact */
+.contact{background:var(--soft);border-radius:12px;padding:44px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.contact h2{margin:0 0 6px}
+.contact p{margin:0;color:var(--muted);font-size:16px;max-width:540px}
+
+footer{border-top:1px solid var(--line);margin-top:24px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:28px;padding-bottom:28px;font-size:14px;color:var(--muted)}
+
+@media (max-width:640px){
+  .hero{padding:48px 0 40px;gap:32px}
+  .portrait{order:-1;justify-content:flex-start}
+  .portrait .ph,.portrait img{width:120px;height:120px;border-radius:50%;font-size:36px}
+  .contact{padding:28px}
+  section{padding-bottom:64px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top">Sainath Mamde</a>
+    <div class="navlinks">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<div class="wrap" id="top">
+
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-text">
+      <p class="eyebrow">Computational Biologist · PhD Candidate, UC San Diego</p>
+      <h1>Sainath Mamde</h1>
+      <p class="lead">I build machine learning and single-cell multi-omic methods to understand how cells age. In Bing Ren's lab at UC San Diego, I integrate gene expression, chromatin accessibility, DNA methylation, histone modifications and 3D-genome data to map cellular senescence, neurodegeneration and gene regulation.</p>
+      <p class="sub">Computational lead within the NIH SenNet and 4D Nucleome consortia. Before my PhD, I worked at the Max Planck Institute for Molecular Genetics, an ML startup, and UCSF.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Finishing my PhD in March 2027 and looking for industry roles in computational biology and ML.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:smamde@ucsd.edu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Get in touch</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Google Scholar</a>
+        <a class="btn" href="https://www.linkedin.com/in/sainath-mamde-539138110/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/sainathmamde">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-3.5a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.1 5.6 2.4 5.6 2.4a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4.2 9c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V22"/></svg>GitHub</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="ph" role="img" aria-label="Sainath Mamde">SM</div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <span style="background:var(--v1)"></span><span style="background:var(--v2)"></span><span style="background:var(--v3)"></span><span style="background:var(--v4)"></span><span style="background:var(--v5)"></span>
+  </div>
+
+  <section id="research">
+    <p class="label">Research</p>
+    <h2>What changes inside a cell as it ages?</h2>
+    <p class="intro">I work across tissues and assays, from millions of single nuclei to spatial transcriptomics, and build models that are validated against held-out ground truth and explain their predictions.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="mark" style="background:var(--v1)"></div>
+        <h3>Cellular senescence in the aging liver</h3>
+        <p>A spatial and multi-omic atlas of hepatic senescence for NIH SenNet, integrating six single-cell assay types across more than 4 million nuclei, from snRNA-seq and snATAC-seq to snm3C methylation, Paired-Tag histone profiling and snHi-C.</p>
+        <p class="tags">Multi-omics · Epigenomics · 3D genome · MERFISH</p>
+      </article>
+      <article class="card">
+        <div class="mark" style="background:var(--v3)"></div>
+        <h3>Brain aging and Alzheimer's disease</h3>
+        <p>Epigenetic and 3D-genome reprogramming in the aging human hippocampus, including evidence that monocytes convert to microglia with age, and genetic risk in Alzheimer's endolysosomal pathways across neural cell types.</p>
+        <p class="tags">Hippocampus · Microglia · Polygenic risk · LDSC</p>
+      </article>
+      <article class="card">
+        <div class="mark" style="background:var(--v4)"></div>
+        <h3>Interpretable ML for cell states</h3>
+        <p>SenLearner, a calibrated and SHAP-explained classifier of senescent cells adopted by collaborating SenNet labs as a shared annotation framework, plus generative neural-ODE models (DynaVelo) for in-silico perturbation of disease trajectories.</p>
+        <p class="tags">PyTorch · XGBoost · SHAP · Neural ODEs · scVI</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="publications">
+    <p class="label">Publications</p>
+    <h2>Selected publications</h2>
+    <p class="intro">Bold marks my name. Full list on <a href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+    <div class="pubs">
+
+      <article class="pub">
+        <div class="yr">2026</div>
+        <div class="body">
+          <h3>Epigenetic and 3D genome reprogramming during the aging of the human hippocampus</h3>
+          <p class="au">Zemke NR, Lee S, <b>Mamde S</b>, et al.</p>
+          <p class="venue"><em>Science</em> 393(6809)<span class="role">Co-first author</span></p>
+          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Epigenetic+and+3D+genome+reprogramming+during+the+aging+of+the+human+hippocampus%22">Paper</a></div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="yr">2026</div>
+        <div class="body">
+          <h3>Spatial and epigenetic programs underlie heterogeneous cellular senescence in the aging liver</h3>
+          <p class="au"><b>Mamde S</b>, Li KY, Teneche MG, et al.</p>
+          <p class="venue"><em>bioRxiv</em><span class="role">First author</span></p>
+          <div class="chips">
+            <a class="chip" href="https://scholar.google.com/scholar?q=%22Spatial+and+epigenetic+programs+underlie+heterogeneous+cellular+senescence+in+the+aging+liver%22">Preprint</a>
+            <a class="chip" href="https://github.com/sainathmamde/Spatial-and-epigenetic-programs-underlie-heterogeneous-cellular-senescence-in-the-aging-liver">Code</a>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="pub">
+        <div class="yr">2026</div>
+        <div class="body">
+          <h3>Single-cell epigenomics uncovers heterochromatin instability and transcription factor dysfunction during mouse brain aging</h3>
+          <p class="au">Amaral ML, <b>Mamde S</b>, Miller M, et al.</p>
+          <p class="venue"><em>Cell Reports</em> 45(3)</p>
+          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Single-cell+epigenomics+uncovers+heterochromatin+instability%22">Paper</a></div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="yr">2026</div>
+        <div class="body">
+          <h3>Single-cell multiomics and chromatin structure reveal gene-regulatory dynamics in heart failure</h3>
+          <p class="au">Xie Y, Tucciarone L, Farah EN, … <b>Mamde S</b>, et al.</p>
+          <p class="venue"><em>Science</em> 393(6809)</p>
+          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Single-cell+multiomics+and+chromatin+structure+reveal+gene-regulatory+dynamics+in+heart+failure%22">Paper</a></div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="yr">2025</div>
+        <div class="body">
+          <h3>Genetic risk implicating endolysosomal network genes correlates with endolysosomal dysfunction across neural cell types in Alzheimer's disease</h3>
+          <p class="au"><b>Mamde S</b>, Rose SE, Prater KE, et al.</p>
+          <p class="venue"><em>bioRxiv</em><span class="role">Co-first author</span></p>
+          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Genetic+risk+implicating+endolysosomal+network+genes%22">Preprint</a></div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="yr">2023</div>
+        <div class="body">
+          <h3>Single-cell analysis of chromatin accessibility in the adult mouse brain</h3>
+          <p class="au">Zu S, Li YE, Wang K, Armand EJ, <b>Mamde S</b>, et al.</p>
+          <p class="venue"><em>Nature</em> 624(7991):378–389</p>
+          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Single-cell+analysis+of+chromatin+accessibility+in+the+adult+mouse+brain%22">Paper</a></div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="yr">2023</div>
+        <div class="body">
+          <h3>Human microglia show unique transcriptional changes in Alzheimer's disease</h3>
+          <p class="au">Prater KE, Green KJ, <b>Mamde S</b>, et al.</p>
+          <p class="venue"><em>Nature Aging</em> 3(7):894–907</p>
+          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Human+microglia+show+unique+transcriptional+changes+in+Alzheimer%27s+disease%22">Paper</a></div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="yr">2022</div>
+        <div class="body">
+          <h3>Hijacking of transcriptional condensates by endogenous retroviruses</h3>
+          <p class="au">Asimi V, Sampath Kumar A, Niskanen H, … <b>Mamde S</b>, et al.</p>
+          <p class="venue"><em>Nature Genetics</em> 54(8):1238–1247</p>
+          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Hijacking+of+transcriptional+condensates+by+endogenous+retroviruses%22">Paper</a></div>
+        </div>
+      </article>
+
+    </div>
+    <p class="more"><a href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">See all publications on Google Scholar →</a></p>
+  </section>
+
+  <section id="experience">
+    <p class="label">Experience</p>
+    <h2>Experience &amp; education</h2>
+    <p class="intro">Eight years of computational biology across academia, a startup and international institutes.</p>
+    <div class="xp">
+      <div class="item">
+        <div class="row"><h3>Graduate Student Researcher · Computational Lead</h3><span class="when">2022 – present</span></div>
+        <p class="where">Bing Ren Lab, UC San Diego · NIH SenNet &amp; 4DN</p>
+        <p>Lead single-cell multi-omic analysis of aging across liver, brain and heart; built SenLearner; mentored 14 undergraduate researchers.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Research Associate</h3><span class="when">2021 – 2022</span></div>
+        <p class="where">Max Planck Institute for Molecular Genetics, Berlin</p>
+        <p>scRNA-seq and image analysis on how endogenous retroviruses hijack transcriptional condensates; automated AlphaFold pipeline.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Machine Learning Engineer</h3><span class="when">2021</span></div>
+        <p class="where">Arrive Bio, San Francisco / Singapore</p>
+        <p>Deep networks predicting cellular age from microscopy images on AWS; benchmarked segmentation architectures in PyTorch.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Consultant, Single-Cell Genomics</h3><span class="when">2021</span></div>
+        <p class="where">University College London</p>
+        <p>Built a single-cell RNA-seq pipeline for an external research group and advised on experimental design.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Junior Specialist</h3><span class="when">2018 – 2020</span></div>
+        <p class="where">UC San Francisco · Pollen Lab &amp; Brack Lab</p>
+        <p>scRNA-seq of the developing primate brain and cross-species integration; time-lapse pipeline for muscle stem cell activation.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Research Intern, Cancer Metabolism</h3><span class="when">2018</span></div>
+        <p class="where">Chandrasekaran Lab, University of Michigan</p>
+        <p>Improved MetOncoFit, a model predicting cancer gene essentiality and drug response from TCGA and CCLE data.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Ph.D., Bioengineering</h3><span class="when">2022 – 2027 (exp.)</span></div>
+        <p class="where">University of California, San Diego · Advisor: Prof. Bing Ren</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>B.E., Chemical Engineering</h3><span class="when">2014 – 2018</span></div>
+        <p class="where">BITS Pilani · Minor in Finance</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="label">Skills</p>
+    <h2>Toolkit</h2>
+    <p class="intro">Rigorous validation and reproducible pipelines, from raw reads to biological interpretation.</p>
+    <div class="skills">
+      <div><h3>Machine learning</h3><p>PyTorch, TensorFlow; VAEs, contrastive learning, neural ODEs, ChromBPNet, scVI; XGBoost, mixed-effects models; calibration and SHAP.</p></div>
+      <div><h3>Single-cell &amp; spatial</h3><p>snRNA-seq, snATAC-seq, multiome, snm3C-seq, Paired-Tag, snHi-C, MERFISH, Perturb-seq; Scanpy, Seurat/Signac, ALLCools, SCENIC, CellChat.</p></div>
+      <div><h3>Engineering</h3><p>Python, R, Bash, C; Snakemake, Docker, Git; Linux HPC (SLURM), AWS, multi-GPU training; SQL.</p></div>
+      <div><h3>Biology</h3><p>Chromatin and gene regulation, 3D genome, human genetics, senescence and aging, neurodegeneration, immune cell states.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" aria-label="Contact">
+    <div class="contact">
+      <div>
+        <h2>Let's talk</h2>
+        <p>Open to industry roles in computational biology and machine learning starting 2027, and always happy to discuss collaborations.</p>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="mailto:smamde@ucsd.edu">smamde@ucsd.edu</a>
+        <a class="btn" href="mailto:sainathmamde@gmail.com">sainathmamde@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/sainath-mamde-539138110/">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sainath Mamde · San Diego, CA</span>
+    <span><a href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">Scholar</a> · <a href="https://github.com/sainathmamde">GitHub</a> · <a href="https://www.linkedin.com/in/sainath-mamde-539138110/">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>
