@@ -203,3 +203,11 @@ figure{margin:40px 0 0}
 figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
 figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .pnav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:64px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+
+/* press */
+.press{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.pr{display:flex;flex-direction:column;gap:8px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);color:var(--text);transition:transform .2s,box-shadow .2s,border-color .2s}
+.pr:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(20,10,40,.25);border-color:#d8d8de;text-decoration:none}
+.pr .src{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.pr .hd{font-size:17px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.pr .go{margin-top:auto;font-size:14px;font-weight:700;color:var(--muted)}
