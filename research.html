@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://sainathmamde.github.io/">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1795814721">
+<link rel="stylesheet" href="style.css?v=1795814908">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,16 +42,27 @@
 </section>
 <div class="wrap">
 
-  <section class="block reveal" id="research">
-    <h2>What changes inside a cell as it ages?</h2>
-    <p class="intro">The world's population aged 60 and over is set to double to 2.1 billion by 2050, and with it the burden of age-related disease. Yet we still don't know how aging differs from one tissue and cell type to the next. That is the question at the center of my work.</p>
-
-
-    <div class="figrow">
-      <figure class="fig"><img src="img/aging-risk.jpg" alt="Aging is the primary risk factor for cardiovascular, neurodegenerative, liver, kidney and pancreatic disease and cancer" width="1800" height="912" loading="lazy"><figcaption>Aging is the primary risk factor across major human diseases.</figcaption></figure>
-      <figure class="fig"><img src="img/aging-hallmarks.jpg" alt="With age, cells accumulate epigenetic alterations, genomic instability, telomere attrition, mitochondrial dysfunction, loss of proteostasis and chronic inflammation" width="1800" height="918" loading="lazy"><figcaption>Aging is the progressive decay of cellular homeostasis.</figcaption></figure>
+  <section class="block chapter" id="why">
+    <div class="ch-grid">
+      <div class="ch-text">
+        <p class="chnum">01 · Why aging</p>
+        <h2>Aging is the biggest risk factor for disease</h2>
+        <p>Heart failure, Alzheimer's disease, liver disease, kidney failure, diabetes and cancer all become far more common with age. The number of people aged 60 and over is set to double to 2.1 billion by 2050, and with it the burden of age-related disease.</p>
+        <p>Yet aging is not one process. Each organ, and each cell type within it, ages in its own way. Understanding those differences is the first step toward keeping tissues healthy for longer.</p>
+      </div>
+      <figure class="fig"><img src="img/aging-risk.jpg" alt="Aging is the primary risk factor for cardiovascular, neurodegenerative, liver, kidney and pancreatic disease and cancer" width="1800" height="942" loading="lazy"><figcaption>Aging is the primary risk factor across major human diseases.</figcaption></figure>
     </div>
+  </section>
 
+  <section class="block chapter" id="how">
+    <div class="ch-grid rev">
+      <div class="ch-text">
+        <p class="chnum">02 · How cells age</p>
+        <h2>Damage builds up and cells lose who they are</h2>
+        <p>With age, cells accumulate epigenetic alterations, genomic instability, mitochondrial dysfunction and loss of proteostasis. Over time this pushes many of them into senescence: they stop dividing but stay alive, releasing inflammatory signals that harm the tissue around them.</p>
+      </div>
+      <figure class="fig"><img src="img/aging-hallmarks.jpg" alt="With age, cells accumulate epigenetic alterations, genomic instability, telomere attrition, mitochondrial dysfunction, loss of proteostasis and chronic inflammation" width="1800" height="947" loading="lazy"><figcaption>Aging is the progressive decay of cellular homeostasis.</figcaption></figure>
+    </div>
     <div class="cascade" role="list" aria-label="How aging leads to disease">
       <div class="step" role="listitem" style="--c:#3b528b"><span class="n">1</span><b>Loss of cell identity</b><span>Lineage transcription factors lose their grip while stress programs like AP-1 take over.</span></div>
       <div class="arrow" aria-hidden="true">→</div>
@@ -59,31 +70,61 @@
       <div class="arrow" aria-hidden="true">→</div>
       <div class="step" role="listitem" style="--c:#5ec962"><span class="n">3</span><b>Tissue decline</b><span>Chronic inflammation and dysfunction raise the risk of age-related disease.</span></div>
     </div>
+  </section>
 
-    <figure class="fig wide"><img src="img/aging-regulation.jpg" alt="Gene expression is controlled by chromatin accessibility, transcription factor binding, histone modifications and DNA methylation at candidate cis-regulatory elements" width="1800" height="874" loading="lazy"><figcaption>What regulates the aging transcriptome? Chromatin, transcription factor binding, histone modifications and DNA methylation at cis-regulatory elements, the layers we measure in single cells.</figcaption></figure>
-
+  <section class="block chapter" id="approach">
+    <p class="chnum">03 · My approach</p>
+    <h2>Reading every regulatory layer, one cell at a time</h2>
+    <p class="intro">Whether a gene is switched on depends on chromatin accessibility, transcription factor binding, histone modifications, DNA methylation and how the genome folds in 3D. Bulk measurements average all of this across every cell in a tissue and hide the rare stressed and senescent states that matter most.</p>
+    <figure class="fig wide"><img src="img/aging-regulation.jpg" alt="Gene expression is controlled by chromatin accessibility, transcription factor binding, histone modifications and DNA methylation at candidate cis-regulatory elements" width="1800" height="1116" loading="lazy"><figcaption>What regulates the aging transcriptome? The layers we measure in single cells.</figcaption></figure>
     <div class="twocol">
       <div>
-        <h3 class="sub3">My approach</h3>
-        <p>Bulk measurements average over every cell in a tissue and hide the rare stressed and senescent states that matter most. I work at single-cell resolution and read several regulatory layers from the same tissues:</p>
+        <h3 class="sub3">What we measure</h3>
         <div class="layers">
           <span class="layer"><span><b>Gene expression</b> + <b>chromatin accessibility</b></span><em>10x Multiome</em></span>
           <span class="layer"><span><b>DNA methylation</b> + <b>3D genome</b></span><em>snm3C-seq</em></span>
           <span class="layer"><span><b>Histone modifications</b> + <b>RNA</b></span><em>Paired-Tag</em></span>
           <span class="layer"><span><b>Tissue location</b></span><em>MERFISH spatial</em></span>
         </div>
-        <p>I apply this to the human hippocampus across the adult lifespan, and to mouse liver, brain and colon at 4, 22 and 30 months, and I build interpretable machine learning models that identify senescent cells and explain what drives them.</p>
       </div>
       <div>
-        <h3 class="sub3">What we've found</h3>
-        <ul class="finds">
-          <li><b>Human hippocampus:</b> astrocyte loss linked to reduced NRF1 activity, an age-associated inflammatory microglia state, and global erosion of 3D genome architecture.</li>
-          <li><b>Mouse liver:</b> hepatocytes fall from about 75% to 45% of cells by 30 months while immune cells expand, and AP-1, STAT and NF-κB activity rise as hepatocyte identity factors like HNF4A lose accessibility.</li>
-          <li><b>Senescence:</b> our classifier finds senescent cells increasing with age in hepatocytes, myeloid cells, cholangiocytes and T cells, sharing a core signature that includes <i>Cdkn1a</i>, <i>Stat1</i> and <i>Irf1</i>.</li>
-        </ul>
-        <h3 class="sub3" style="margin-top:28px">What's next</h3>
-        <p>A cross-tissue single-cell atlas of aging that separates programs shared by every organ from those unique to each, to point to targets that keep tissues healthy for longer.</p>
+        <h3 class="sub3">Where and how</h3>
+        <p>I study the human hippocampus across the adult lifespan, and mouse liver, brain and colon at 4, 22 and 30 months, including some of the oldest animals profiled at single-cell resolution.</p>
+        <p>On top of the data, I build interpretable machine learning models that identify senescent cells in every cell type and explain which genes drive each call.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="block chapter" id="findings">
+    <p class="chnum">04 · What we've found</p>
+    <h2>Highlights so far</h2>
+    <div class="cards">
+      <a class="card link" href="projects/human-hippocampus.html" style="--c:var(--v1)">
+        <div class="num">HUMAN HIPPOCAMPUS</div>
+        <h3>Brain aging starts in midlife</h3>
+        <p>Astrocyte loss linked to reduced NRF1 activity, an age-associated inflammatory microglia state, and global erosion of 3D genome architecture.</p>
+        <span class="go">Read project →</span>
+      </a>
+      <a class="card link" href="projects/aging-liver.html" style="--c:var(--v3)">
+        <div class="num">MOUSE LIVER</div>
+        <h3>The liver loses its identity</h3>
+        <p>Hepatocytes fall from about 75% to 45% of cells by 30 months as immune cells expand, and stress factors such as AP-1, STAT and NF-κB replace liver identity factors like HNF4A.</p>
+        <span class="go">Read project →</span>
+      </a>
+      <a class="card link" href="projects/aging-liver.html" style="--c:#3aa86a">
+        <div class="num">MACHINE LEARNING</div>
+        <h3>A shared senescence signature</h3>
+        <p>Senescent cells rise with age in hepatocytes, myeloid cells, cholangiocytes and T cells, sharing a core signature that includes <i>Cdkn1a</i>, <i>Stat1</i> and <i>Irf1</i>.</p>
+        <span class="go">Read project →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block chapter" id="next">
+    <div class="nextband">
+      <p class="chnum" style="color:var(--v5)">05 · What's next</p>
+      <h2>A cross-tissue atlas of aging</h2>
+      <p>Bringing liver, brain and colon together to separate the aging programs every organ shares from those unique to each tissue, and to point to targets that keep tissues healthy for longer.</p>
     </div>
   </section>
 </div>
