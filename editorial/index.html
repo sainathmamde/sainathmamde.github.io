@@ -47,7 +47,7 @@
       <div class="btns">
         <a class="btn dark" href="../Sainath_Mamde_CV.pdf">CV</a>
         <a class="btn line" href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">Google Scholar</a>
-        <a class="btn line" href="mailto:smamde@ucsd.edu">Email</a>
+        <a class="btn line" href="#" data-u="smamde" data-d="ucsd.edu" title="Email Sainath">Email</a>
       </div>
       <p class="e-status">Computational lead, NIH SenNet liver-aging workstream · Member, 4D Nucleome Consortium · Expected PhD, March 2027</p>
     </div>
@@ -127,8 +127,7 @@
       <p>Always happy to talk about aging, senescence, single-cell methods and collaborations.</p>
     </div>
     <div class="btns">
-      <a class="btn yellow" href="mailto:smamde@ucsd.edu">smamde@ucsd.edu</a>
-      <a class="btn ghost" href="mailto:sainathmamde@gmail.com">sainathmamde@gmail.com</a>
+      <a class="btn yellow" href="#" data-u="smamde" data-d="ucsd.edu" title="Email Sainath">Email me</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/sainath-mamde-539138110/">LinkedIn</a>
     </div>
   </div>
@@ -151,5 +150,6 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
+<script>document.querySelectorAll("a[data-u]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();window.location.href="mailto:"+a.dataset.u+"@"+a.dataset.d;});});</script>
 </body>
 </html>

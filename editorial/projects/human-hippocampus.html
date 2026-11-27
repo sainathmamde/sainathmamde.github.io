@@ -76,8 +76,9 @@
 <footer style="margin-top:96px">
   <div class="wrap">
     <span>© 2026 Sainath Mamde · San Diego, CA · <a href="../../index.html">Industry profile →</a></span>
-    <span><a href="mailto:smamde@ucsd.edu">smamde@ucsd.edu</a> · <a href="https://www.linkedin.com/in/sainath-mamde-539138110/">LinkedIn</a> · <a href="../../Sainath_Mamde_CV.pdf">CV</a></span>
+    <span><a href="#" data-u="smamde" data-d="ucsd.edu" title="Email Sainath">Email</a> · <a href="https://www.linkedin.com/in/sainath-mamde-539138110/">LinkedIn</a> · <a href="../../Sainath_Mamde_CV.pdf">CV</a></span>
   </div>
 </footer>
+<script>document.querySelectorAll("a[data-u]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();window.location.href="mailto:"+a.dataset.u+"@"+a.dataset.d;});});</script>
 </body>
 </html>

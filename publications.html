@@ -139,8 +139,7 @@
       <p class="roles">Computational Biologist · Machine Learning Scientist (Biology) · Single-Cell &amp; Multi-Omics Scientist</p>
     </div>
     <div class="btns">
-      <a class="btn yellow" href="mailto:smamde@ucsd.edu">smamde@ucsd.edu</a>
-      <a class="btn ghost" href="mailto:sainathmamde@gmail.com">sainathmamde@gmail.com</a>
+      <a class="btn yellow" href="#" data-u="smamde" data-d="ucsd.edu" title="Email Sainath">Email me</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/sainath-mamde-539138110/">LinkedIn</a>
     </div>
   </div>
@@ -163,5 +162,6 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
+<script>document.querySelectorAll("a[data-u]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();window.location.href="mailto:"+a.dataset.u+"@"+a.dataset.d;});});</script>
 </body>
 </html>

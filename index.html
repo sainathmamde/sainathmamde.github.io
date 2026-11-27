@@ -49,7 +49,7 @@
         <div class="btns">
           <a class="btn yellow" href="Sainath_Mamde_CV.pdf">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CV</a>
-          <a class="btn ghost" href="mailto:smamde@ucsd.edu">
+          <a class="btn ghost" href="#" data-u="smamde" data-d="ucsd.edu" title="Email Sainath">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
           <a class="btn ghost" href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Scholar</a>
@@ -164,8 +164,7 @@
       <p class="roles">Computational Biologist · Machine Learning Scientist (Biology) · Single-Cell &amp; Multi-Omics Scientist</p>
     </div>
     <div class="btns">
-      <a class="btn yellow" href="mailto:smamde@ucsd.edu">smamde@ucsd.edu</a>
-      <a class="btn ghost" href="mailto:sainathmamde@gmail.com">sainathmamde@gmail.com</a>
+      <a class="btn yellow" href="#" data-u="smamde" data-d="ucsd.edu" title="Email Sainath">Email me</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/sainath-mamde-539138110/">LinkedIn</a>
     </div>
   </div>
@@ -188,5 +187,6 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
+<script>document.querySelectorAll("a[data-u]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();window.location.href="mailto:"+a.dataset.u+"@"+a.dataset.d;});});</script>
 </body>
 </html>
