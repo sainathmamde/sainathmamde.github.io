@@ -226,3 +226,23 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
   .navlinks{font-size:13px}
   .navlinks a{padding:6px 7px}
 }
+
+/* research narrative */
+.cascade{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:8px 0 48px}
+.cascade .step{flex:1 1 200px;position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 20px;border-radius:var(--radius);background:var(--ink);color:#fff;overflow:hidden}
+.cascade .step:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.cascade .step .n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--c);color:#fff;margin-bottom:6px}
+.cascade .step:nth-child(7) .n{color:var(--ink)}
+.cascade .step b{font-size:17px;letter-spacing:-.01em}
+.cascade .step span:not(.n){font-size:14px;line-height:1.55;color:rgba(255,255,255,.72)}
+.cascade .arrow{display:flex;align-items:center;color:#b8b8c0;font-size:22px;font-weight:700}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 56px}
+.sub3{margin:0 0 12px;font-size:20px;letter-spacing:-.01em}
+.twocol p{margin:0 0 16px;font-size:16px;line-height:1.7;color:var(--body)}
+.layers{display:grid;gap:8px;margin:0 0 18px}
+.layer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:14px;color:var(--text)}
+.layer em{font-style:normal;font-weight:700;color:var(--accent);font-size:13px}
+.finds{margin:0 0 8px;padding-left:18px}
+.finds li{font-size:16px;line-height:1.65;color:var(--body);margin-bottom:12px}
+.finds li b{color:var(--text)}
+@media (max-width:900px){.cascade .arrow{display:none}}
