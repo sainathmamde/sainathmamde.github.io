@@ -3,115 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sainath Mamde — Computational Biologist, UC San Diego</title>
-<meta name="description" content="Sainath Mamde is a PhD candidate in Bioengineering at UC San Diego building machine learning and single-cell multi-omic methods to study aging, senescence and gene regulation.">
+<title>Sainath Mamde — Computational Biologist</title>
+<meta name="description" content="Sainath Mamde builds machine learning and single-cell multi-omic methods to study aging, cellular senescence and gene regulation. PhD candidate, UC San Diego.">
 <meta property="og:title" content="Sainath Mamde — Computational Biologist">
-<meta property="og:description" content="Single-cell multi-omics, machine learning, aging and cellular senescence. PhD candidate, UC San Diego (Ren Lab).">
+<meta property="og:description" content="Single-cell multi-omics, machine learning, aging and cellular senescence. PhD candidate at UC San Diego.">
 <meta property="og:url" content="https://sainathmamde.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2321918c'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3ESM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c0a12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
 <style>
 :root{
-  --ink:#1a1a1a; --body:#3d3d3d; --muted:#5f5f5f; --line:#e6e6e6; --bg:#ffffff; --soft:#f6f7f7;
+  --ink:#0c0a12; --ink2:#15121e; --text:#1a1a1a; --body:#3d3d3d; --muted:#5f5f66; --line:#e7e7ea; --soft:#f6f6f8;
   --v1:#440154; --v2:#3b528b; --v3:#21918c; --v4:#5ec962; --v5:#fde725; --accent:#1f6f6b;
+  --radius:14px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--text);font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
 a{color:var(--accent);text-decoration:none}
-a:hover{color:var(--v1);text-decoration:underline}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:100}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:100}
 
-/* nav */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
-nav{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;min-height:64px;padding-top:8px;padding-bottom:8px}
-.brand{font-weight:700;font-size:18px;color:var(--ink)}
-.brand:hover{color:var(--ink);text-decoration:none}
-.navlinks{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
-.navlinks a{color:#333;padding:6px 0}
-.navlinks a:hover{color:var(--accent);text-decoration:none}
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(12,10,18,.86);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;min-height:64px;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.brand .dots{display:flex;gap:3px}.brand .dots i{width:6px;height:6px;border-radius:50%;display:block}
+.navlinks{display:flex;flex-wrap:wrap;gap:2px 6px;font-size:14px}
+.navlinks a{color:rgba(255,255,255,.75);padding:8px 12px;border-radius:8px;transition:color .15s,background .15s}
+.navlinks a:hover{color:#fff;background:rgba(255,255,255,.08);text-decoration:none}
+.navlinks a.cv{color:var(--ink);background:var(--v5);font-weight:700}
+.navlinks a.cv:hover{background:#fff;color:var(--ink)}
 
-/* buttons */
+/* ---------- buttons ---------- */
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid #cfcfcf;border-radius:6px;color:var(--ink);font-size:15px;background:#fff;transition:border-color .15s,background .15s}
-.btn:hover{border-color:var(--ink);text-decoration:none;color:var(--ink)}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
-.btn.primary:hover{background:#000;color:#fff}
-.btn svg{width:16px;height:16px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 17px;border-radius:10px;font-size:15px;font-weight:600;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s,color .15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn svg{width:17px;height:17px;flex:none}
+.btn.yellow{background:var(--v5);color:var(--ink)}
+.btn.yellow:hover{background:#fff}
+.btn.ghost{color:#fff;border-color:rgba(255,255,255,.28)}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#000}
+.btn.line{color:var(--text);border-color:#d3d3d8;background:#fff}
+.btn.line:hover{border-color:var(--text)}
 
-/* hero */
-.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:76px 0 56px}
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(1200px 600px at 85% 30%,#1b1530 0%,var(--ink) 60%);color:#fff;overflow:hidden}
+.hero-inner{display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px;padding-top:72px;padding-bottom:64px}
 .hero-text{flex:999 1 520px;min-width:0}
-.eyebrow{margin:0 0 12px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
-h1{margin:0 0 20px;font-size:clamp(38px,6vw,54px);line-height:1.04;letter-spacing:-.02em}
-.lead{margin:0 0 14px;font-size:19px;line-height:1.6;color:#2e2e2e}
-.sub{margin:0 0 28px;font-size:17px;line-height:1.6;color:var(--muted)}
-.status{display:inline-flex;align-items:center;gap:8px;margin:0 0 28px;padding:6px 12px;border-radius:999px;background:var(--soft);font-size:14px;color:#2e2e2e}
-.status .dot{width:8px;height:8px;border-radius:50%;background:var(--v4);box-shadow:0 0 0 3px rgba(94,201,98,.25)}
-.portrait{flex:1 1 240px;display:flex;justify-content:center}
-.portrait .ph{width:260px;height:300px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:700;color:var(--accent);letter-spacing:-.02em;border:1px solid var(--line)}
-.portrait img{width:260px;height:300px;object-fit:cover;border-radius:10px}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.avatar{width:64px;height:64px;border-radius:50%;flex:none;overflow:hidden;background:linear-gradient(135deg,var(--v1),var(--v3));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.who .meta{font-size:14px;color:rgba(255,255,255,.7);line-height:1.4}
+.who .meta b{display:block;color:#fff;font-size:15px}
+.eyebrow{margin:0 0 14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--v4);font-weight:700}
+h1{margin:0 0 22px;font-size:clamp(40px,6.4vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+h1 .hl{background:linear-gradient(90deg,var(--v3),var(--v4) 55%,var(--v5));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0 0 30px;font-size:19px;line-height:1.6;color:rgba(255,255,255,.78);max-width:600px}
+.status{display:inline-flex;align-items:center;gap:10px;margin:0 0 30px;padding:8px 14px;border-radius:999px;background:rgba(94,201,98,.12);border:1px solid rgba(94,201,98,.35);font-size:14px;color:#d7f5d8}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--v4);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,201,98,.6)}70%{box-shadow:0 0 0 8px rgba(94,201,98,0)}100%{box-shadow:0 0 0 0 rgba(94,201,98,0)}}
+.art{flex:1 1 340px;display:flex;justify-content:center;min-width:0}
+.umap{width:100%;max-width:470px;height:auto;opacity:.95}
+.umap .cl{transform-box:fill-box;transform-origin:center}
+.umap .c0{animation:drift0 14s ease-in-out infinite}
+.umap .c1{animation:drift1 17s ease-in-out infinite}
+.umap .c2{animation:drift2 15s ease-in-out infinite}
+.umap .c3{animation:drift3 19s ease-in-out infinite}
+@keyframes drift0{50%{transform:translate(6px,-5px)}}
+@keyframes drift1{50%{transform:translate(-5px,6px)}}
+@keyframes drift2{50%{transform:translate(4px,5px)}}
+@keyframes drift3{50%{transform:translate(-6px,-4px)}}
 
-.band{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:0 0 72px}
-.band span{flex:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-top:1px solid rgba(255,255,255,.1)}
+.stat{padding:26px 0 30px}
+.stat b{display:block;font-size:34px;letter-spacing:-.02em;color:#fff;line-height:1.1}
+.stat span{font-size:14px;color:rgba(255,255,255,.62)}
 
-/* sections */
-section{padding-bottom:80px}
-.label{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
-h2{margin:0 0 10px;font-size:30px;letter-spacing:-.01em}
-.intro{margin:0 0 32px;font-size:17px;color:var(--muted);max-width:720px;line-height:1.6}
+/* ---------- sections ---------- */
+section.block{padding:96px 0 0}
+.label{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.label:before{content:"";width:22px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--v1),var(--v3),var(--v5))}
+h2{margin:0 0 14px;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em;line-height:1.1}
+.intro{margin:0 0 40px;font-size:18px;color:var(--muted);max-width:700px;line-height:1.6}
 
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-.card{border:1px solid var(--line);border-radius:10px;padding:28px;display:flex;flex-direction:column}
-.card .mark{width:36px;height:6px;border-radius:3px;margin-bottom:18px}
-.card h3{margin:0 0 10px;font-size:20px}
-.card p{margin:0 0 16px;font-size:15px;line-height:1.6;color:var(--body)}
-.card .tags{margin-top:auto;font-size:13px;color:var(--muted)}
+/* research */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px 28px;background:#fff;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(20,10,40,.25);border-color:#d8d8de}
+.card .num{font-size:13px;font-weight:700;color:var(--c);letter-spacing:.08em;margin-bottom:14px}
+.card h3{margin:0 0 12px;font-size:21px;letter-spacing:-.01em;line-height:1.25}
+.card p{margin:0 0 20px;font-size:15px;line-height:1.65;color:var(--body)}
+.tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:4px 9px;border-radius:999px;background:var(--soft);color:#44444c}
+
+/* featured */
+.feature{margin-bottom:28px;border-radius:var(--radius);background:var(--ink);color:#fff;padding:36px;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;position:relative;overflow:hidden}
+.feature:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(33,145,140,.45),transparent 70%)}
+.feature .ftxt{flex:999 1 480px;min-width:0;position:relative;z-index:1}
+.feature .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--v5);font-weight:700;margin:0 0 12px}
+.feature h3{margin:0 0 12px;font-size:clamp(22px,2.6vw,28px);line-height:1.25;letter-spacing:-.015em}
+.feature p{margin:0 0 8px;color:rgba(255,255,255,.75);font-size:15px}
+.feature .press{margin:14px 0 22px;font-size:13px;color:rgba(255,255,255,.6)}
+.feature .press a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+.feature .fside{flex:1 1 200px;position:relative;z-index:1;display:flex;flex-direction:column;gap:6px}
+.feature .big{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.feature .big small{display:block;font-size:14px;font-weight:400;color:rgba(255,255,255,.6);letter-spacing:0;margin-top:8px}
 
 /* pubs */
 .pubs{border-top:1px solid var(--line)}
-.pub{display:flex;flex-wrap:wrap;gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
-.pub .yr{flex:0 0 64px;font-weight:700;color:var(--accent);font-size:15px;padding-top:2px}
-.pub .body{flex:999 1 420px;min-width:0}
-.pub h3{margin:0 0 6px;font-size:17px;line-height:1.4}
-.pub .au{margin:0 0 6px;font-size:15px;color:var(--body)}
-.pub .au b{color:var(--ink)}
-.pub .venue{margin:0 0 10px;font-size:15px;color:var(--muted)}
-.pub .venue em{color:var(--ink)}
-.role{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:4px;background:#e8f3f2;color:#175955;font-size:12px;font-weight:700;font-style:normal;vertical-align:1px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid #cfcfcf;border-radius:4px;color:var(--ink);font-size:13px}
-.chip:hover{border-color:var(--ink);text-decoration:none;color:var(--ink)}
-.more{margin:22px 0 0;font-size:15px}
+.pub{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.pub .yr{font-weight:700;color:var(--muted);font-size:15px;padding-top:2px}
+.pub h3{margin:0 0 6px;font-size:17px;line-height:1.4;letter-spacing:-.005em}
+.pub .au{margin:0 0 10px;font-size:14px;color:var(--body)}
+.pub .au b{color:var(--text)}
+.pub .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.j{font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;color:#fff;background:var(--jc,#555)}
+.role{font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;background:#e9f5f3;color:#175955}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 11px;border:1px solid #d3d3d8;border-radius:6px;color:var(--text);font-size:13px;font-weight:600;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--text);text-decoration:none;background:var(--soft)}
+.chip svg{width:13px;height:13px}
+.more{margin:26px 0 0}
 
-/* experience */
-.xp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 48px}
-.xp .item{padding:20px 0;border-top:1px solid var(--line)}
-.xp .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline}
-.xp h3{margin:0;font-size:16px}
-.xp .when{font-size:13px;color:var(--muted);white-space:nowrap}
-.xp .where{margin:4px 0 6px;font-size:14px;color:var(--muted)}
-.xp p{margin:0;font-size:15px;line-height:1.55;color:var(--body)}
+/* experience timeline */
+.timeline{position:relative;margin-left:8px;padding-left:34px;border-left:2px solid var(--line)}
+.ti{position:relative;padding:0 0 34px}
+.ti:last-child{padding-bottom:0}
+.ti:before{content:"";position:absolute;left:-42px;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--c,var(--v3))}
+.ti .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.ti h3{margin:0;font-size:18px;letter-spacing:-.01em}
+.ti .when{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ti .where{margin:3px 0 8px;font-size:15px;color:var(--accent);font-weight:600}
+.ti p{margin:0;font-size:15px;line-height:1.6;color:var(--body);max-width:780px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:40px}
+.edu div{border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.edu h3{margin:0 0 4px;font-size:17px}
+.edu p{margin:0;font-size:14px;color:var(--muted)}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.skills h3{margin:0 0 8px;font-size:15px}
-.skills p{margin:0;font-size:15px;line-height:1.6;color:var(--body)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.sk{background:var(--soft);border-radius:var(--radius);padding:24px}
+.sk h3{margin:0 0 14px;font-size:15px;display:flex;align-items:center;gap:8px}
+.sk h3 i{width:10px;height:10px;border-radius:3px;background:var(--c);display:block}
+.sk .tags .tag{background:#fff;border:1px solid var(--line)}
 
 /* contact */
-.contact{background:var(--soft);border-radius:12px;padding:44px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
-.contact h2{margin:0 0 6px}
-.contact p{margin:0;color:var(--muted);font-size:16px;max-width:540px}
+.contact{margin-top:96px;background:var(--ink);color:#fff}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:28px 40px;justify-content:space-between;align-items:center;padding-top:72px;padding-bottom:72px}
+.contact h2{color:#fff;margin:0 0 10px}
+.contact p{margin:0;color:rgba(255,255,255,.7);font-size:17px;max-width:520px;line-height:1.6}
+footer{background:var(--ink);color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:24px;padding-bottom:28px;font-size:14px}
+footer a{color:rgba(255,255,255,.8)}
 
-footer{border-top:1px solid var(--line);margin-top:24px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:28px;padding-bottom:28px;font-size:14px;color:var(--muted)}
-
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .umap .cl,.status .dot{animation:none}
+  .card,.btn{transition:none}
+}
 @media (max-width:640px){
-  .hero{padding:48px 0 40px;gap:32px}
-  .portrait{order:-1;justify-content:flex-start}
-  .portrait .ph,.portrait img{width:120px;height:120px;border-radius:50%;font-size:36px}
-  .contact{padding:28px}
-  section{padding-bottom:64px}
+  .hero-inner{padding-top:44px;padding-bottom:36px}
+  .art{display:none}
+  nav{flex-wrap:nowrap}
+  .brand{font-size:15px;white-space:nowrap}
+  .navlinks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .navlinks::-webkit-scrollbar{display:none}
+  .navlinks a{padding:6px 8px;white-space:nowrap}
+  .navlinks a:not(.cv){display:none}
+  section.block{padding-top:72px}
+  .feature{padding:26px}
+  .pub{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -120,247 +189,253 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 
 <header>
   <nav class="wrap" aria-label="Main">
-    <a class="brand" href="#top">Sainath Mamde</a>
+    <a class="brand" href="#top"><span class="dots" aria-hidden="true"><i style="background:var(--v1);box-shadow:0 0 0 1px rgba(255,255,255,.25)"></i><i style="background:var(--v3)"></i><i style="background:var(--v5)"></i></span>Sainath Mamde</a>
     <div class="navlinks">
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
+      <a class="cv" href="Sainath_Mamde_CV.pdf">CV</a>
     </div>
   </nav>
 </header>
 
 <main id="main">
-<div class="wrap" id="top">
 
-  <section class="hero" aria-label="Introduction">
-    <div class="hero-text">
-      <p class="eyebrow">Computational Biologist · PhD Candidate, UC San Diego</p>
-      <h1>Sainath Mamde</h1>
-      <p class="lead">I build machine learning and single-cell multi-omic methods to understand how cells age. In Bing Ren's lab at UC San Diego, I integrate gene expression, chromatin accessibility, DNA methylation, histone modifications and 3D-genome data to map cellular senescence, neurodegeneration and gene regulation.</p>
-      <p class="sub">Computational lead within the NIH SenNet and 4D Nucleome consortia. Before my PhD, I worked at the Max Planck Institute for Molecular Genetics, an ML startup, and UCSF.</p>
-      <p class="status"><span class="dot" aria-hidden="true"></span>Finishing my PhD in March 2027 and looking for industry roles in computational biology and ML.</p>
-      <div class="btns">
-        <a class="btn primary" href="mailto:smamde@ucsd.edu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Get in touch</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Google Scholar</a>
-        <a class="btn" href="https://www.linkedin.com/in/sainath-mamde-539138110/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
-        <a class="btn" href="https://github.com/sainathmamde">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-3.5a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.1 5.6 2.4 5.6 2.4a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4.2 9c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V22"/></svg>GitHub</a>
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="who">
+          <div class="avatar">SM</div>
+          <div class="meta"><b>PhD Candidate, Bioengineering</b>UC San Diego · Ren Lab</div>
+        </div>
+        <p class="eyebrow">Computational Biologist · Machine Learning</p>
+        <h1>Reading <span class="hl">aging</span> out of single cells.</h1>
+        <p class="lead">I build machine learning and single-cell multi-omic methods to understand how cells age, integrating gene expression, chromatin, DNA methylation, histone and 3D-genome data to map senescence, neurodegeneration and gene regulation.</p>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Finishing my PhD in March 2027 · open to industry roles in computational biology &amp; ML</p>
+        <div class="btns">
+          <a class="btn yellow" href="Sainath_Mamde_CV.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CV</a>
+          <a class="btn ghost" href="mailto:smamde@ucsd.edu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+          <a class="btn ghost" href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Scholar</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/sainath-mamde-539138110/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/sainathmamde">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-3.5a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.1 5.6 2.4 5.6 2.4a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4.2 9c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V22"/></svg>GitHub</a>
+        </div>
       </div>
+      <div class="art" aria-hidden="true"><svg class="umap" viewBox="40 40 520 500" role="img" aria-label="Decorative single-cell embedding colored with viridis"><g class="cl c0"><circle cx="174.6" cy="181.8" r="3.9" fill="#440154"/><circle cx="139.4" cy="146.5" r="2.4" fill="#440154"/><circle cx="173.9" cy="174.5" r="3.4" fill="#440154"/><circle cx="127.8" cy="170.2" r="3.2" fill="#440154"/><circle cx="151.4" cy="188.3" r="3.4" fill="#440154"/><circle cx="147.0" cy="157.0" r="3.5" fill="#440154"/><circle cx="207.7" cy="159.9" r="2.8" fill="#440154"/><circle cx="235.5" cy="167.4" r="4.1" fill="#440154"/><circle cx="226.6" cy="149.1" r="3.1" fill="#440154"/><circle cx="200.1" cy="147.8" r="3.5" fill="#440154"/><circle cx="144.7" cy="175.5" r="3.5" fill="#440154"/><circle cx="256.1" cy="145.4" r="2.6" fill="#440154"/><circle cx="151.3" cy="167.3" r="2.3" fill="#440154"/><circle cx="215.4" cy="157.8" r="3.0" fill="#440154"/><circle cx="194.9" cy="171.3" r="3.7" fill="#440154"/><circle cx="111.6" cy="199.2" r="3.8" fill="#440154"/><circle cx="146.0" cy="153.5" r="3.7" fill="#440154"/><circle cx="174.5" cy="164.1" r="2.4" fill="#440154"/><circle cx="145.1" cy="170.4" r="4.0" fill="#440154"/><circle cx="199.6" cy="151.9" r="3.8" fill="#440154"/><circle cx="103.9" cy="216.7" r="4.0" fill="#440154"/><circle cx="114.2" cy="179.6" r="3.2" fill="#440154"/><circle cx="164.0" cy="124.9" r="4.0" fill="#440154"/><circle cx="126.2" cy="202.2" r="2.3" fill="#440154"/><circle cx="143.5" cy="160.5" r="2.3" fill="#440154"/><circle cx="153.6" cy="155.0" r="2.2" fill="#440154"/><circle cx="148.7" cy="157.0" r="2.7" fill="#440154"/><circle cx="95.4" cy="201.9" r="2.7" fill="#440154"/><circle cx="144.5" cy="181.2" r="2.6" fill="#440154"/><circle cx="152.0" cy="193.3" r="3.3" fill="#440154"/><circle cx="174.9" cy="165.6" r="2.3" fill="#440154"/><circle cx="106.3" cy="161.5" r="3.4" fill="#440154"/><circle cx="208.9" cy="166.3" r="2.5" fill="#440154"/><circle cx="135.7" cy="215.0" r="3.6" fill="#440154"/><circle cx="169.5" cy="165.4" r="2.2" fill="#440154"/><circle cx="94.5" cy="174.7" r="2.8" fill="#440154"/><circle cx="165.6" cy="172.2" r="4.1" fill="#440154"/><circle cx="151.0" cy="138.9" r="3.3" fill="#440154"/><circle cx="169.3" cy="169.7" r="3.8" fill="#440154"/><circle cx="136.3" cy="177.0" r="3.5" fill="#440154"/><circle cx="164.8" cy="187.5" r="3.4" fill="#440154"/><circle cx="153.2" cy="177.9" r="2.6" fill="#440154"/><circle cx="98.4" cy="174.1" r="3.3" fill="#440154"/><circle cx="146.9" cy="157.5" r="2.3" fill="#440154"/><circle cx="157.5" cy="146.2" r="3.8" fill="#440154"/><circle cx="146.7" cy="159.3" r="4.1" fill="#440154"/><circle cx="200.6" cy="146.1" r="3.9" fill="#440154"/><circle cx="231.3" cy="183.9" r="2.3" fill="#440154"/><circle cx="167.9" cy="182.2" r="2.9" fill="#440154"/><circle cx="129.7" cy="131.5" r="2.8" fill="#440154"/><circle cx="187.8" cy="170.0" r="2.4" fill="#440154"/><circle cx="138.6" cy="163.9" r="3.5" fill="#440154"/><circle cx="158.5" cy="171.3" r="3.8" fill="#440154"/><circle cx="118.2" cy="170.2" r="2.8" fill="#440154"/><circle cx="192.7" cy="157.3" r="3.9" fill="#440154"/><circle cx="155.0" cy="189.6" r="3.8" fill="#440154"/><circle cx="144.6" cy="189.1" r="2.5" fill="#440154"/><circle cx="109.1" cy="179.8" r="3.7" fill="#440154"/><circle cx="149.9" cy="182.0" r="4.0" fill="#440154"/><circle cx="167.0" cy="204.7" r="2.6" fill="#440154"/><circle cx="194.0" cy="147.9" r="3.3" fill="#440154"/><circle cx="231.8" cy="125.5" r="3.5" fill="#440154"/><circle cx="216.7" cy="132.4" r="3.4" fill="#440154"/><circle cx="179.8" cy="144.3" r="2.4" fill="#440154"/><circle cx="154.0" cy="199.7" r="3.5" fill="#440154"/><circle cx="90.2" cy="160.9" r="3.5" fill="#440154"/><circle cx="154.4" cy="174.1" r="3.8" fill="#440154"/><circle cx="162.5" cy="185.5" r="3.8" fill="#440154"/><circle cx="108.4" cy="194.9" r="2.9" fill="#440154"/><circle cx="156.9" cy="183.7" r="3.6" fill="#440154"/><circle cx="183.3" cy="184.7" r="3.9" fill="#440154"/><circle cx="99.6" cy="190.0" r="4.0" fill="#440154"/><circle cx="110.5" cy="183.0" r="2.5" fill="#440154"/><circle cx="180.3" cy="166.4" r="2.3" fill="#440154"/><circle cx="172.8" cy="162.2" r="3.5" fill="#440154"/><circle cx="167.1" cy="170.3" r="2.6" fill="#440154"/><circle cx="211.2" cy="165.8" r="3.3" fill="#440154"/><circle cx="86.5" cy="204.8" r="4.1" fill="#440154"/></g><g class="cl c1"><circle cx="279.2" cy="102.7" r="4.0" fill="#46327e"/><circle cx="297.4" cy="108.3" r="2.3" fill="#46327e"/><circle cx="272.6" cy="111.0" r="2.8" fill="#46327e"/><circle cx="345.5" cy="91.1" r="3.4" fill="#46327e"/><circle cx="332.9" cy="73.4" r="2.3" fill="#46327e"/><circle cx="273.0" cy="10.3" r="2.7" fill="#46327e"/><circle cx="314.6" cy="149.5" r="3.1" fill="#46327e"/><circle cx="305.9" cy="67.8" r="4.0" fill="#46327e"/><circle cx="309.9" cy="144.5" r="3.7" fill="#46327e"/><circle cx="301.7" cy="111.0" r="3.9" fill="#46327e"/><circle cx="283.7" cy="117.8" r="3.7" fill="#46327e"/><circle cx="302.0" cy="128.0" r="3.6" fill="#46327e"/><circle cx="277.2" cy="83.7" r="3.9" fill="#46327e"/><circle cx="269.3" cy="99.0" r="3.6" fill="#46327e"/><circle cx="288.0" cy="71.6" r="3.7" fill="#46327e"/><circle cx="327.5" cy="98.8" r="2.8" fill="#46327e"/><circle cx="289.7" cy="172.6" r="2.5" fill="#46327e"/><circle cx="278.5" cy="102.8" r="3.7" fill="#46327e"/><circle cx="358.8" cy="99.4" r="2.5" fill="#46327e"/><circle cx="304.2" cy="116.8" r="4.0" fill="#46327e"/><circle cx="323.4" cy="103.5" r="3.4" fill="#46327e"/><circle cx="300.6" cy="100.6" r="2.9" fill="#46327e"/><circle cx="306.9" cy="147.6" r="4.1" fill="#46327e"/><circle cx="268.1" cy="122.5" r="2.5" fill="#46327e"/><circle cx="301.6" cy="90.5" r="3.2" fill="#46327e"/><circle cx="246.1" cy="69.7" r="2.4" fill="#46327e"/><circle cx="292.2" cy="145.9" r="4.1" fill="#46327e"/><circle cx="305.5" cy="130.5" r="3.4" fill="#46327e"/><circle cx="307.8" cy="114.2" r="3.8" fill="#46327e"/><circle cx="296.5" cy="104.5" r="2.8" fill="#46327e"/><circle cx="306.1" cy="158.9" r="3.8" fill="#46327e"/><circle cx="311.4" cy="103.5" r="3.6" fill="#46327e"/><circle cx="259.2" cy="104.7" r="3.5" fill="#46327e"/><circle cx="304.5" cy="125.4" r="4.1" fill="#46327e"/><circle cx="319.0" cy="90.7" r="3.1" fill="#46327e"/><circle cx="281.0" cy="115.3" r="3.0" fill="#46327e"/><circle cx="300.1" cy="96.6" r="3.6" fill="#46327e"/><circle cx="295.1" cy="104.4" r="3.9" fill="#46327e"/><circle cx="286.3" cy="61.3" r="2.9" fill="#46327e"/><circle cx="271.6" cy="92.3" r="3.5" fill="#46327e"/><circle cx="279.0" cy="92.2" r="2.6" fill="#46327e"/><circle cx="324.3" cy="152.1" r="3.3" fill="#46327e"/><circle cx="289.0" cy="93.9" r="3.7" fill="#46327e"/><circle cx="320.6" cy="101.7" r="2.3" fill="#46327e"/><circle cx="263.5" cy="140.2" r="3.7" fill="#46327e"/><circle cx="301.2" cy="100.8" r="2.2" fill="#46327e"/><circle cx="281.2" cy="82.0" r="4.1" fill="#46327e"/><circle cx="308.5" cy="64.3" r="3.1" fill="#46327e"/><circle cx="333.8" cy="140.0" r="3.0" fill="#46327e"/><circle cx="280.9" cy="154.3" r="3.6" fill="#46327e"/><circle cx="291.5" cy="122.2" r="3.2" fill="#46327e"/><circle cx="326.9" cy="165.6" r="3.7" fill="#46327e"/><circle cx="321.2" cy="81.4" r="2.4" fill="#46327e"/><circle cx="269.7" cy="123.5" r="3.3" fill="#46327e"/><circle cx="330.8" cy="130.3" r="3.3" fill="#46327e"/><circle cx="300.5" cy="80.7" r="4.1" fill="#46327e"/><circle cx="307.7" cy="116.9" r="2.3" fill="#46327e"/><circle cx="296.3" cy="118.7" r="3.1" fill="#46327e"/><circle cx="297.3" cy="100.9" r="3.5" fill="#46327e"/><circle cx="304.2" cy="115.4" r="3.3" fill="#46327e"/><circle cx="267.0" cy="140.3" r="2.3" fill="#46327e"/><circle cx="305.8" cy="127.8" r="3.4" fill="#46327e"/><circle cx="272.2" cy="63.8" r="2.6" fill="#46327e"/><circle cx="306.6" cy="41.2" r="2.6" fill="#46327e"/><circle cx="295.3" cy="140.9" r="4.0" fill="#46327e"/><circle cx="333.8" cy="91.4" r="2.6" fill="#46327e"/></g><g class="cl c2"><circle cx="403.6" cy="243.8" r="2.2" fill="#365c8d"/><circle cx="389.0" cy="267.1" r="3.6" fill="#365c8d"/><circle cx="412.4" cy="225.2" r="3.6" fill="#365c8d"/><circle cx="432.3" cy="178.0" r="3.0" fill="#365c8d"/><circle cx="414.4" cy="195.3" r="3.9" fill="#365c8d"/><circle cx="439.6" cy="226.9" r="3.7" fill="#365c8d"/><circle cx="422.1" cy="206.1" r="2.9" fill="#365c8d"/><circle cx="407.0" cy="253.4" r="2.4" fill="#365c8d"/><circle cx="450.0" cy="237.8" r="2.5" fill="#365c8d"/><circle cx="419.0" cy="247.3" r="2.6" fill="#365c8d"/><circle cx="474.1" cy="158.0" r="2.8" fill="#365c8d"/><circle cx="413.1" cy="268.1" r="3.1" fill="#365c8d"/><circle cx="464.5" cy="190.5" r="4.1" fill="#365c8d"/><circle cx="446.9" cy="170.5" r="2.8" fill="#365c8d"/><circle cx="455.9" cy="198.4" r="4.0" fill="#365c8d"/><circle cx="415.5" cy="239.8" r="3.6" fill="#365c8d"/><circle cx="423.6" cy="239.0" r="3.9" fill="#365c8d"/><circle cx="486.4" cy="205.3" r="3.0" fill="#365c8d"/><circle cx="370.6" cy="270.0" r="2.2" fill="#365c8d"/><circle cx="413.3" cy="217.7" r="3.8" fill="#365c8d"/><circle cx="414.5" cy="213.9" r="2.7" fill="#365c8d"/><circle cx="381.3" cy="283.5" r="2.5" fill="#365c8d"/><circle cx="482.8" cy="181.3" r="3.8" fill="#365c8d"/><circle cx="446.7" cy="158.3" r="3.6" fill="#365c8d"/><circle cx="412.0" cy="250.2" r="2.6" fill="#365c8d"/><circle cx="466.9" cy="175.1" r="2.7" fill="#365c8d"/><circle cx="426.4" cy="298.2" r="4.1" fill="#365c8d"/><circle cx="422.6" cy="243.5" r="2.7" fill="#365c8d"/><circle cx="407.5" cy="258.7" r="3.6" fill="#365c8d"/><circle cx="453.7" cy="226.9" r="2.5" fill="#365c8d"/><circle cx="425.5" cy="158.0" r="3.8" fill="#365c8d"/><circle cx="402.6" cy="240.8" r="2.4" fill="#365c8d"/><circle cx="477.4" cy="216.3" r="3.2" fill="#365c8d"/><circle cx="432.1" cy="199.0" r="2.3" fill="#365c8d"/><circle cx="424.0" cy="209.1" r="3.3" fill="#365c8d"/><circle cx="454.1" cy="178.2" r="3.9" fill="#365c8d"/><circle cx="399.5" cy="187.2" r="2.4" fill="#365c8d"/><circle cx="367.4" cy="267.1" r="2.7" fill="#365c8d"/><circle cx="443.6" cy="188.6" r="3.7" fill="#365c8d"/><circle cx="450.3" cy="204.6" r="3.4" fill="#365c8d"/><circle cx="439.2" cy="225.8" r="2.8" fill="#365c8d"/><circle cx="403.9" cy="229.5" r="3.5" fill="#365c8d"/><circle cx="415.7" cy="220.4" r="3.1" fill="#365c8d"/><circle cx="457.3" cy="204.6" r="3.9" fill="#365c8d"/><circle cx="436.2" cy="212.3" r="2.8" fill="#365c8d"/><circle cx="413.2" cy="216.9" r="3.7" fill="#365c8d"/><circle cx="458.9" cy="168.9" r="3.5" fill="#365c8d"/><circle cx="469.8" cy="180.9" r="3.7" fill="#365c8d"/><circle cx="463.5" cy="236.2" r="3.0" fill="#365c8d"/><circle cx="414.8" cy="210.1" r="3.6" fill="#365c8d"/><circle cx="431.8" cy="212.5" r="3.6" fill="#365c8d"/><circle cx="447.4" cy="215.4" r="3.0" fill="#365c8d"/><circle cx="437.2" cy="211.4" r="2.3" fill="#365c8d"/><circle cx="437.5" cy="232.9" r="4.1" fill="#365c8d"/><circle cx="410.7" cy="214.5" r="3.6" fill="#365c8d"/><circle cx="431.5" cy="213.2" r="2.6" fill="#365c8d"/><circle cx="431.7" cy="254.2" r="3.7" fill="#365c8d"/><circle cx="402.4" cy="219.4" r="2.8" fill="#365c8d"/><circle cx="405.2" cy="211.9" r="3.1" fill="#365c8d"/><circle cx="443.6" cy="195.2" r="3.9" fill="#365c8d"/><circle cx="394.0" cy="221.5" r="3.1" fill="#365c8d"/><circle cx="439.3" cy="241.5" r="2.8" fill="#365c8d"/><circle cx="384.6" cy="206.1" r="2.8" fill="#365c8d"/><circle cx="386.4" cy="235.7" r="2.4" fill="#365c8d"/><circle cx="450.0" cy="148.4" r="2.6" fill="#365c8d"/><circle cx="466.8" cy="248.2" r="2.7" fill="#365c8d"/><circle cx="433.9" cy="246.2" r="2.5" fill="#365c8d"/><circle cx="468.8" cy="182.6" r="2.3" fill="#365c8d"/><circle cx="388.8" cy="253.6" r="3.1" fill="#365c8d"/><circle cx="382.7" cy="188.6" r="2.6" fill="#365c8d"/><circle cx="374.8" cy="258.5" r="3.7" fill="#365c8d"/></g><g class="cl c3"><circle cx="329.8" cy="308.7" r="3.4" fill="#277f8e"/><circle cx="305.2" cy="321.8" r="2.3" fill="#277f8e"/><circle cx="336.6" cy="268.4" r="3.3" fill="#277f8e"/><circle cx="248.9" cy="270.7" r="3.1" fill="#277f8e"/><circle cx="326.8" cy="295.4" r="3.3" fill="#277f8e"/><circle cx="283.1" cy="314.7" r="3.7" fill="#277f8e"/><circle cx="359.7" cy="289.7" r="3.6" fill="#277f8e"/><circle cx="320.8" cy="322.8" r="4.2" fill="#277f8e"/><circle cx="389.4" cy="320.8" r="2.5" fill="#277f8e"/><circle cx="313.7" cy="322.8" r="3.8" fill="#277f8e"/><circle cx="333.2" cy="294.0" r="3.0" fill="#277f8e"/><circle cx="312.7" cy="312.6" r="3.8" fill="#277f8e"/><circle cx="319.7" cy="324.6" r="4.0" fill="#277f8e"/><circle cx="347.2" cy="321.1" r="4.2" fill="#277f8e"/><circle cx="295.0" cy="309.4" r="2.7" fill="#277f8e"/><circle cx="355.0" cy="302.5" r="3.1" fill="#277f8e"/><circle cx="332.8" cy="282.0" r="4.1" fill="#277f8e"/><circle cx="385.6" cy="311.9" r="4.1" fill="#277f8e"/><circle cx="327.1" cy="238.1" r="2.9" fill="#277f8e"/><circle cx="301.0" cy="310.0" r="4.1" fill="#277f8e"/><circle cx="296.0" cy="257.5" r="3.0" fill="#277f8e"/><circle cx="339.4" cy="306.7" r="2.9" fill="#277f8e"/><circle cx="289.5" cy="297.8" r="3.7" fill="#277f8e"/><circle cx="312.1" cy="317.0" r="3.1" fill="#277f8e"/><circle cx="260.3" cy="275.0" r="3.1" fill="#277f8e"/><circle cx="308.5" cy="288.4" r="3.0" fill="#277f8e"/><circle cx="389.3" cy="269.5" r="3.1" fill="#277f8e"/><circle cx="333.5" cy="288.4" r="2.5" fill="#277f8e"/><circle cx="310.8" cy="313.2" r="2.3" fill="#277f8e"/><circle cx="380.4" cy="278.4" r="3.7" fill="#277f8e"/><circle cx="354.9" cy="302.0" r="3.3" fill="#277f8e"/><circle cx="350.8" cy="303.3" r="3.5" fill="#277f8e"/><circle cx="394.7" cy="253.8" r="3.8" fill="#277f8e"/><circle cx="315.7" cy="276.1" r="2.7" fill="#277f8e"/><circle cx="268.4" cy="314.7" r="2.7" fill="#277f8e"/><circle cx="391.2" cy="306.9" r="2.8" fill="#277f8e"/><circle cx="370.4" cy="302.4" r="2.8" fill="#277f8e"/><circle cx="339.1" cy="347.3" r="3.7" fill="#277f8e"/><circle cx="328.1" cy="337.8" r="2.9" fill="#277f8e"/><circle cx="321.4" cy="304.8" r="2.8" fill="#277f8e"/><circle cx="340.2" cy="299.3" r="3.5" fill="#277f8e"/><circle cx="350.3" cy="310.1" r="2.6" fill="#277f8e"/><circle cx="382.4" cy="287.7" r="2.4" fill="#277f8e"/><circle cx="261.2" cy="268.1" r="3.6" fill="#277f8e"/><circle cx="284.9" cy="293.7" r="3.7" fill="#277f8e"/><circle cx="342.7" cy="261.2" r="2.8" fill="#277f8e"/><circle cx="332.1" cy="301.2" r="3.5" fill="#277f8e"/><circle cx="338.5" cy="295.6" r="2.3" fill="#277f8e"/><circle cx="344.0" cy="298.6" r="3.0" fill="#277f8e"/><circle cx="365.9" cy="300.3" r="3.4" fill="#277f8e"/><circle cx="259.6" cy="319.2" r="2.7" fill="#277f8e"/><circle cx="334.3" cy="285.8" r="2.9" fill="#277f8e"/><circle cx="314.4" cy="331.4" r="3.4" fill="#277f8e"/><circle cx="331.1" cy="277.0" r="3.4" fill="#277f8e"/><circle cx="320.9" cy="299.2" r="2.5" fill="#277f8e"/><circle cx="285.7" cy="327.8" r="3.6" fill="#277f8e"/><circle cx="330.4" cy="312.8" r="2.4" fill="#277f8e"/><circle cx="295.0" cy="357.0" r="4.1" fill="#277f8e"/><circle cx="353.9" cy="307.2" r="2.6" fill="#277f8e"/><circle cx="305.9" cy="291.0" r="2.7" fill="#277f8e"/></g><g class="cl c0"><circle cx="236.9" cy="338.9" r="2.6" fill="#1fa187"/><circle cx="185.3" cy="334.7" r="3.2" fill="#1fa187"/><circle cx="247.6" cy="339.8" r="2.8" fill="#1fa187"/><circle cx="163.9" cy="317.1" r="2.5" fill="#1fa187"/><circle cx="193.1" cy="351.6" r="2.5" fill="#1fa187"/><circle cx="170.0" cy="344.7" r="3.8" fill="#1fa187"/><circle cx="228.3" cy="348.6" r="4.0" fill="#1fa187"/><circle cx="143.1" cy="325.9" r="2.5" fill="#1fa187"/><circle cx="152.9" cy="342.7" r="2.2" fill="#1fa187"/><circle cx="160.1" cy="345.5" r="2.7" fill="#1fa187"/><circle cx="193.5" cy="269.0" r="2.5" fill="#1fa187"/><circle cx="165.6" cy="342.9" r="2.6" fill="#1fa187"/><circle cx="192.5" cy="321.9" r="3.4" fill="#1fa187"/><circle cx="151.2" cy="343.0" r="3.0" fill="#1fa187"/><circle cx="246.4" cy="335.3" r="3.1" fill="#1fa187"/><circle cx="189.4" cy="327.3" r="2.6" fill="#1fa187"/><circle cx="147.3" cy="323.4" r="3.5" fill="#1fa187"/><circle cx="164.5" cy="357.6" r="2.8" fill="#1fa187"/><circle cx="160.6" cy="279.5" r="3.0" fill="#1fa187"/><circle cx="164.9" cy="324.5" r="3.1" fill="#1fa187"/><circle cx="183.9" cy="286.4" r="4.0" fill="#1fa187"/><circle cx="220.0" cy="331.9" r="2.7" fill="#1fa187"/><circle cx="174.7" cy="312.2" r="3.6" fill="#1fa187"/><circle cx="203.9" cy="322.1" r="2.8" fill="#1fa187"/><circle cx="198.9" cy="326.8" r="4.0" fill="#1fa187"/><circle cx="195.0" cy="357.8" r="3.0" fill="#1fa187"/><circle cx="190.1" cy="308.5" r="3.2" fill="#1fa187"/><circle cx="221.4" cy="335.1" r="4.0" fill="#1fa187"/><circle cx="169.2" cy="356.7" r="3.5" fill="#1fa187"/><circle cx="184.8" cy="356.1" r="2.4" fill="#1fa187"/><circle cx="151.8" cy="274.4" r="2.5" fill="#1fa187"/><circle cx="124.8" cy="337.1" r="4.2" fill="#1fa187"/><circle cx="166.0" cy="327.7" r="2.3" fill="#1fa187"/><circle cx="185.7" cy="292.2" r="2.8" fill="#1fa187"/><circle cx="231.9" cy="303.0" r="4.1" fill="#1fa187"/><circle cx="190.7" cy="295.5" r="2.2" fill="#1fa187"/><circle cx="184.4" cy="346.6" r="2.5" fill="#1fa187"/><circle cx="180.6" cy="312.2" r="2.6" fill="#1fa187"/><circle cx="188.5" cy="318.1" r="2.4" fill="#1fa187"/><circle cx="208.2" cy="381.8" r="3.1" fill="#1fa187"/><circle cx="160.5" cy="313.7" r="3.4" fill="#1fa187"/><circle cx="185.2" cy="328.5" r="2.8" fill="#1fa187"/><circle cx="156.8" cy="342.1" r="2.4" fill="#1fa187"/><circle cx="212.9" cy="334.0" r="3.8" fill="#1fa187"/><circle cx="152.5" cy="365.0" r="3.8" fill="#1fa187"/><circle cx="151.9" cy="346.7" r="3.3" fill="#1fa187"/><circle cx="224.7" cy="298.2" r="2.5" fill="#1fa187"/><circle cx="194.0" cy="361.7" r="3.3" fill="#1fa187"/><circle cx="201.0" cy="306.9" r="3.5" fill="#1fa187"/><circle cx="151.8" cy="341.5" r="3.1" fill="#1fa187"/><circle cx="176.4" cy="312.9" r="3.9" fill="#1fa187"/><circle cx="210.6" cy="320.8" r="3.0" fill="#1fa187"/><circle cx="191.4" cy="343.1" r="3.2" fill="#1fa187"/><circle cx="205.8" cy="327.9" r="2.4" fill="#1fa187"/><circle cx="189.4" cy="343.9" r="3.3" fill="#1fa187"/><circle cx="203.0" cy="302.4" r="3.7" fill="#1fa187"/><circle cx="182.5" cy="308.5" r="3.7" fill="#1fa187"/><circle cx="150.8" cy="316.6" r="2.7" fill="#1fa187"/><circle cx="117.2" cy="352.2" r="4.2" fill="#1fa187"/><circle cx="164.1" cy="338.5" r="3.6" fill="#1fa187"/><circle cx="129.0" cy="290.0" r="3.0" fill="#1fa187"/><circle cx="253.7" cy="352.0" r="3.0" fill="#1fa187"/><circle cx="168.0" cy="311.2" r="3.8" fill="#1fa187"/><circle cx="166.3" cy="332.4" r="2.6" fill="#1fa187"/><circle cx="174.9" cy="314.4" r="3.5" fill="#1fa187"/><circle cx="191.8" cy="304.8" r="3.6" fill="#1fa187"/><circle cx="262.6" cy="312.5" r="3.2" fill="#1fa187"/><circle cx="222.8" cy="305.7" r="3.9" fill="#1fa187"/><circle cx="198.0" cy="351.5" r="3.1" fill="#1fa187"/><circle cx="178.5" cy="352.6" r="3.1" fill="#1fa187"/><circle cx="220.5" cy="367.6" r="2.8" fill="#1fa187"/><circle cx="190.5" cy="317.8" r="4.0" fill="#1fa187"/></g><g class="cl c1"><circle cx="474.2" cy="420.9" r="3.2" fill="#4ac16d"/><circle cx="481.9" cy="353.8" r="3.2" fill="#4ac16d"/><circle cx="447.8" cy="318.1" r="4.2" fill="#4ac16d"/><circle cx="406.1" cy="311.7" r="2.4" fill="#4ac16d"/><circle cx="447.0" cy="363.9" r="3.2" fill="#4ac16d"/><circle cx="490.7" cy="458.6" r="4.0" fill="#4ac16d"/><circle cx="428.2" cy="350.5" r="3.0" fill="#4ac16d"/><circle cx="509.7" cy="411.2" r="2.7" fill="#4ac16d"/><circle cx="450.5" cy="345.7" r="3.3" fill="#4ac16d"/><circle cx="407.1" cy="342.0" r="2.8" fill="#4ac16d"/><circle cx="436.0" cy="283.6" r="4.1" fill="#4ac16d"/><circle cx="468.1" cy="368.0" r="2.4" fill="#4ac16d"/><circle cx="468.8" cy="389.0" r="2.6" fill="#4ac16d"/><circle cx="444.5" cy="386.1" r="2.4" fill="#4ac16d"/><circle cx="421.8" cy="306.0" r="3.6" fill="#4ac16d"/><circle cx="451.5" cy="356.8" r="2.8" fill="#4ac16d"/><circle cx="491.6" cy="376.8" r="4.0" fill="#4ac16d"/><circle cx="441.1" cy="367.2" r="4.0" fill="#4ac16d"/><circle cx="490.3" cy="384.0" r="4.1" fill="#4ac16d"/><circle cx="473.9" cy="478.0" r="2.7" fill="#4ac16d"/><circle cx="431.5" cy="333.0" r="2.2" fill="#4ac16d"/><circle cx="512.3" cy="476.1" r="3.0" fill="#4ac16d"/><circle cx="478.8" cy="385.2" r="4.1" fill="#4ac16d"/><circle cx="461.7" cy="358.8" r="3.7" fill="#4ac16d"/><circle cx="444.0" cy="369.8" r="2.3" fill="#4ac16d"/><circle cx="469.1" cy="361.0" r="3.6" fill="#4ac16d"/><circle cx="443.8" cy="337.8" r="4.0" fill="#4ac16d"/><circle cx="453.1" cy="346.9" r="4.1" fill="#4ac16d"/><circle cx="486.8" cy="420.4" r="3.6" fill="#4ac16d"/><circle cx="474.9" cy="401.7" r="3.9" fill="#4ac16d"/><circle cx="473.7" cy="380.5" r="3.9" fill="#4ac16d"/><circle cx="449.2" cy="378.3" r="2.9" fill="#4ac16d"/><circle cx="421.2" cy="358.4" r="2.4" fill="#4ac16d"/><circle cx="484.4" cy="372.3" r="3.7" fill="#4ac16d"/><circle cx="471.3" cy="355.0" r="2.5" fill="#4ac16d"/><circle cx="486.7" cy="377.0" r="3.0" fill="#4ac16d"/><circle cx="510.0" cy="410.3" r="4.2" fill="#4ac16d"/><circle cx="432.1" cy="292.7" r="3.3" fill="#4ac16d"/><circle cx="425.5" cy="310.0" r="3.2" fill="#4ac16d"/><circle cx="482.1" cy="424.3" r="4.1" fill="#4ac16d"/><circle cx="453.7" cy="324.7" r="2.8" fill="#4ac16d"/><circle cx="504.3" cy="445.3" r="4.2" fill="#4ac16d"/><circle cx="450.9" cy="392.7" r="4.0" fill="#4ac16d"/><circle cx="501.7" cy="480.3" r="2.9" fill="#4ac16d"/><circle cx="466.7" cy="389.0" r="2.9" fill="#4ac16d"/><circle cx="495.1" cy="394.1" r="2.5" fill="#4ac16d"/><circle cx="445.2" cy="344.0" r="4.0" fill="#4ac16d"/><circle cx="449.8" cy="346.5" r="2.6" fill="#4ac16d"/><circle cx="429.5" cy="411.1" r="2.2" fill="#4ac16d"/><circle cx="453.0" cy="349.1" r="4.0" fill="#4ac16d"/><circle cx="458.3" cy="379.5" r="3.4" fill="#4ac16d"/><circle cx="502.5" cy="410.4" r="3.5" fill="#4ac16d"/></g><g class="cl c2"><circle cx="104.4" cy="258.5" r="2.6" fill="#a0da39"/><circle cx="71.1" cy="234.8" r="2.9" fill="#a0da39"/><circle cx="73.2" cy="227.3" r="3.4" fill="#a0da39"/><circle cx="145.6" cy="270.1" r="4.1" fill="#a0da39"/><circle cx="65.8" cy="269.2" r="2.8" fill="#a0da39"/><circle cx="146.1" cy="256.5" r="3.0" fill="#a0da39"/><circle cx="92.3" cy="249.8" r="2.2" fill="#a0da39"/><circle cx="115.9" cy="275.7" r="3.6" fill="#a0da39"/><circle cx="139.1" cy="292.1" r="3.1" fill="#a0da39"/><circle cx="138.7" cy="295.5" r="3.8" fill="#a0da39"/><circle cx="133.1" cy="227.6" r="2.7" fill="#a0da39"/><circle cx="105.4" cy="266.7" r="3.5" fill="#a0da39"/><circle cx="96.6" cy="279.3" r="3.5" fill="#a0da39"/><circle cx="102.8" cy="237.6" r="3.1" fill="#a0da39"/><circle cx="148.1" cy="280.6" r="2.6" fill="#a0da39"/><circle cx="113.2" cy="281.9" r="3.0" fill="#a0da39"/><circle cx="138.5" cy="271.8" r="3.7" fill="#a0da39"/><circle cx="43.8" cy="235.4" r="2.6" fill="#a0da39"/><circle cx="100.3" cy="235.9" r="2.4" fill="#a0da39"/><circle cx="111.9" cy="287.9" r="3.1" fill="#a0da39"/><circle cx="100.0" cy="232.3" r="2.7" fill="#a0da39"/><circle cx="167.7" cy="257.3" r="3.8" fill="#a0da39"/><circle cx="75.0" cy="260.8" r="3.8" fill="#a0da39"/><circle cx="124.0" cy="245.5" r="4.1" fill="#a0da39"/><circle cx="133.4" cy="251.9" r="3.9" fill="#a0da39"/><circle cx="83.8" cy="260.6" r="3.5" fill="#a0da39"/><circle cx="133.4" cy="248.4" r="2.6" fill="#a0da39"/><circle cx="119.5" cy="259.1" r="3.8" fill="#a0da39"/><circle cx="190.6" cy="254.4" r="3.7" fill="#a0da39"/><circle cx="148.6" cy="264.0" r="3.7" fill="#a0da39"/><circle cx="104.3" cy="276.0" r="3.6" fill="#a0da39"/><circle cx="130.9" cy="292.2" r="3.9" fill="#a0da39"/><circle cx="121.0" cy="247.5" r="2.8" fill="#a0da39"/><circle cx="93.5" cy="269.6" r="3.5" fill="#a0da39"/><circle cx="121.8" cy="294.0" r="3.2" fill="#a0da39"/><circle cx="118.4" cy="285.7" r="2.9" fill="#a0da39"/><circle cx="151.6" cy="269.4" r="2.9" fill="#a0da39"/><circle cx="72.4" cy="227.6" r="2.5" fill="#a0da39"/><circle cx="65.2" cy="290.9" r="3.2" fill="#a0da39"/><circle cx="82.7" cy="284.9" r="2.9" fill="#a0da39"/><circle cx="121.0" cy="301.3" r="3.0" fill="#a0da39"/><circle cx="138.2" cy="261.4" r="3.9" fill="#a0da39"/><circle cx="104.2" cy="261.2" r="3.6" fill="#a0da39"/><circle cx="116.5" cy="248.6" r="3.6" fill="#a0da39"/><circle cx="104.1" cy="296.6" r="4.2" fill="#a0da39"/><circle cx="61.9" cy="259.5" r="2.6" fill="#a0da39"/><circle cx="84.2" cy="260.9" r="3.2" fill="#a0da39"/><circle cx="133.5" cy="261.8" r="2.4" fill="#a0da39"/><circle cx="136.4" cy="226.7" r="3.0" fill="#a0da39"/><circle cx="142.6" cy="250.4" r="4.1" fill="#a0da39"/><circle cx="126.7" cy="266.5" r="2.4" fill="#a0da39"/><circle cx="40.5" cy="233.1" r="3.7" fill="#a0da39"/><circle cx="111.3" cy="296.2" r="3.9" fill="#a0da39"/><circle cx="117.2" cy="266.9" r="3.2" fill="#a0da39"/><circle cx="66.4" cy="287.3" r="3.8" fill="#a0da39"/><circle cx="160.1" cy="267.4" r="3.1" fill="#a0da39"/><circle cx="108.9" cy="222.3" r="2.9" fill="#a0da39"/><circle cx="126.2" cy="324.9" r="3.2" fill="#a0da39"/><circle cx="126.0" cy="291.5" r="2.6" fill="#a0da39"/><circle cx="128.1" cy="239.6" r="2.8" fill="#a0da39"/><circle cx="150.9" cy="236.9" r="2.8" fill="#a0da39"/><circle cx="103.3" cy="265.6" r="4.2" fill="#a0da39"/><circle cx="133.2" cy="272.8" r="2.9" fill="#a0da39"/><circle cx="123.1" cy="244.1" r="2.7" fill="#a0da39"/><circle cx="74.0" cy="256.6" r="4.1" fill="#a0da39"/><circle cx="94.3" cy="227.5" r="2.5" fill="#a0da39"/><circle cx="76.4" cy="244.1" r="4.1" fill="#a0da39"/><circle cx="62.7" cy="222.4" r="3.9" fill="#a0da39"/><circle cx="64.0" cy="258.0" r="3.5" fill="#a0da39"/></g><g class="cl c3"><circle cx="369.7" cy="522.3" r="3.3" fill="#fde725"/><circle cx="415.5" cy="481.5" r="2.6" fill="#fde725"/><circle cx="410.5" cy="489.5" r="4.0" fill="#fde725"/><circle cx="400.5" cy="494.8" r="3.7" fill="#fde725"/><circle cx="391.6" cy="480.7" r="3.2" fill="#fde725"/><circle cx="402.9" cy="451.3" r="2.5" fill="#fde725"/><circle cx="395.8" cy="417.4" r="2.6" fill="#fde725"/><circle cx="392.8" cy="427.4" r="3.0" fill="#fde725"/><circle cx="391.7" cy="442.1" r="2.9" fill="#fde725"/><circle cx="427.3" cy="477.8" r="2.3" fill="#fde725"/><circle cx="410.5" cy="442.2" r="3.0" fill="#fde725"/><circle cx="376.0" cy="498.8" r="3.1" fill="#fde725"/><circle cx="411.8" cy="493.8" r="2.8" fill="#fde725"/><circle cx="435.8" cy="507.4" r="3.0" fill="#fde725"/><circle cx="421.4" cy="511.7" r="2.9" fill="#fde725"/><circle cx="335.9" cy="398.2" r="3.0" fill="#fde725"/><circle cx="428.3" cy="512.6" r="3.4" fill="#fde725"/><circle cx="404.8" cy="474.2" r="3.2" fill="#fde725"/><circle cx="426.0" cy="467.2" r="2.6" fill="#fde725"/><circle cx="387.4" cy="451.7" r="3.8" fill="#fde725"/><circle cx="381.1" cy="481.3" r="3.2" fill="#fde725"/><circle cx="360.5" cy="481.6" r="3.1" fill="#fde725"/><circle cx="390.7" cy="449.9" r="3.6" fill="#fde725"/><circle cx="408.3" cy="408.4" r="3.7" fill="#fde725"/><circle cx="425.1" cy="505.6" r="3.9" fill="#fde725"/><circle cx="404.7" cy="485.4" r="3.8" fill="#fde725"/><circle cx="398.8" cy="437.8" r="3.5" fill="#fde725"/><circle cx="404.8" cy="452.9" r="3.6" fill="#fde725"/><circle cx="394.0" cy="494.8" r="2.5" fill="#fde725"/><circle cx="411.5" cy="449.4" r="3.6" fill="#fde725"/><circle cx="403.6" cy="478.0" r="2.7" fill="#fde725"/><circle cx="361.8" cy="510.8" r="2.7" fill="#fde725"/><circle cx="406.3" cy="494.8" r="2.4" fill="#fde725"/><circle cx="413.4" cy="461.5" r="3.0" fill="#fde725"/><circle cx="410.9" cy="439.3" r="2.2" fill="#fde725"/><circle cx="404.6" cy="456.6" r="3.5" fill="#fde725"/><circle cx="411.9" cy="490.4" r="3.7" fill="#fde725"/><circle cx="419.4" cy="459.4" r="3.8" fill="#fde725"/><circle cx="402.6" cy="520.6" r="2.5" fill="#fde725"/><circle cx="398.6" cy="526.0" r="3.5" fill="#fde725"/><circle cx="414.4" cy="513.1" r="3.9" fill="#fde725"/><circle cx="358.8" cy="501.8" r="2.3" fill="#fde725"/><circle cx="371.6" cy="438.5" r="2.6" fill="#fde725"/><circle cx="404.4" cy="521.9" r="2.7" fill="#fde725"/><circle cx="383.4" cy="497.7" r="3.1" fill="#fde725"/><circle cx="388.3" cy="451.8" r="2.5" fill="#fde725"/><circle cx="405.7" cy="441.0" r="3.3" fill="#fde725"/><circle cx="398.2" cy="450.8" r="2.9" fill="#fde725"/><circle cx="393.1" cy="476.2" r="3.5" fill="#fde725"/><circle cx="355.6" cy="435.1" r="3.3" fill="#fde725"/><circle cx="395.4" cy="507.9" r="3.6" fill="#fde725"/><circle cx="399.1" cy="458.8" r="2.7" fill="#fde725"/><circle cx="396.6" cy="488.2" r="3.6" fill="#fde725"/><circle cx="375.3" cy="422.1" r="3.7" fill="#fde725"/><circle cx="452.6" cy="550.9" r="3.6" fill="#fde725"/><circle cx="400.5" cy="501.6" r="2.3" fill="#fde725"/><circle cx="375.2" cy="472.2" r="4.1" fill="#fde725"/><circle cx="388.9" cy="434.8" r="3.4" fill="#fde725"/><circle cx="413.7" cy="513.6" r="2.7" fill="#fde725"/><circle cx="395.1" cy="457.8" r="3.1" fill="#fde725"/><circle cx="369.8" cy="462.7" r="3.2" fill="#fde725"/><circle cx="378.4" cy="446.0" r="3.2" fill="#fde725"/><circle cx="379.5" cy="434.7" r="2.7" fill="#fde725"/><circle cx="444.5" cy="456.4" r="2.7" fill="#fde725"/><circle cx="418.6" cy="465.5" r="2.9" fill="#fde725"/><circle cx="369.9" cy="462.7" r="3.8" fill="#fde725"/><circle cx="410.7" cy="431.8" r="3.1" fill="#fde725"/><circle cx="408.1" cy="514.2" r="2.3" fill="#fde725"/><circle cx="405.1" cy="518.2" r="3.1" fill="#fde725"/><circle cx="395.0" cy="442.9" r="2.6" fill="#fde725"/></g></svg></div>
     </div>
-    <div class="portrait">
-      <div class="ph" role="img" aria-label="Sainath Mamde">SM</div>
+    <div class="stats">
+      <div class="stat"><b>4M+</b><span>single nuclei processed &amp; integrated</span></div>
+      <div class="stat"><b>6</b><span>single-cell assay modalities</span></div>
+      <div class="stat"><b>8 yrs</b><span>in computational biology</span></div>
+      <div class="stat"><b>14</b><span>undergraduate researchers mentored</span></div>
     </div>
-  </section>
-
-  <div class="band" aria-hidden="true">
-    <span style="background:var(--v1)"></span><span style="background:var(--v2)"></span><span style="background:var(--v3)"></span><span style="background:var(--v4)"></span><span style="background:var(--v5)"></span>
   </div>
+</section>
 
-  <section id="research">
+<div class="wrap">
+
+  <section class="block reveal" id="research">
     <p class="label">Research</p>
     <h2>What changes inside a cell as it ages?</h2>
     <p class="intro">I work across tissues and assays, from millions of single nuclei to spatial transcriptomics, and build models that are validated against held-out ground truth and explain their predictions.</p>
     <div class="cards">
-      <article class="card">
-        <div class="mark" style="background:var(--v1)"></div>
+      <article class="card" style="--c:var(--v1)">
+        <div class="num">01 — LIVER</div>
         <h3>Cellular senescence in the aging liver</h3>
-        <p>A spatial and multi-omic atlas of hepatic senescence for NIH SenNet, integrating six single-cell assay types across more than 4 million nuclei, from snRNA-seq and snATAC-seq to snm3C methylation, Paired-Tag histone profiling and snHi-C.</p>
-        <p class="tags">Multi-omics · Epigenomics · 3D genome · MERFISH</p>
+        <p>A spatial and multi-omic atlas of hepatic senescence for NIH SenNet, integrating snRNA-seq, snATAC-seq, snm3C methylation, Paired-Tag histone profiling and snHi-C with MERFISH spatial data.</p>
+        <div class="tags"><span class="tag">Multi-omics</span><span class="tag">Epigenomics</span><span class="tag">3D genome</span><span class="tag">MERFISH</span></div>
       </article>
-      <article class="card">
-        <div class="mark" style="background:var(--v3)"></div>
-        <h3>Brain aging and Alzheimer's disease</h3>
-        <p>Epigenetic and 3D-genome reprogramming in the aging human hippocampus, including evidence that monocytes convert to microglia with age, and genetic risk in Alzheimer's endolysosomal pathways across neural cell types.</p>
-        <p class="tags">Hippocampus · Microglia · Polygenic risk · LDSC</p>
+      <article class="card" style="--c:var(--v3)">
+        <div class="num">02 — BRAIN</div>
+        <h3>Brain aging &amp; Alzheimer's disease</h3>
+        <p>Epigenetic and 3D-genome reprogramming in the aging human hippocampus, including monocytes converting to microglia with age, and Alzheimer's genetic risk in endolysosomal pathways across neural cell types.</p>
+        <div class="tags"><span class="tag">Hippocampus</span><span class="tag">Microglia</span><span class="tag">Polygenic risk</span><span class="tag">LDSC</span></div>
       </article>
-      <article class="card">
-        <div class="mark" style="background:var(--v4)"></div>
+      <article class="card" style="--c:#3aa86a">
+        <div class="num">03 — METHODS</div>
         <h3>Interpretable ML for cell states</h3>
-        <p>SenLearner, a calibrated and SHAP-explained classifier of senescent cells adopted by collaborating SenNet labs as a shared annotation framework, plus generative neural-ODE models (DynaVelo) for in-silico perturbation of disease trajectories.</p>
-        <p class="tags">PyTorch · XGBoost · SHAP · Neural ODEs · scVI</p>
+        <p>SenLearner, a calibrated, SHAP-explained classifier of senescent cells adopted by SenNet labs as a shared annotation framework, plus neural-ODE models (DynaVelo) for in-silico perturbation of disease trajectories.</p>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">Neural ODEs</span><span class="tag">scVI</span></div>
       </article>
     </div>
   </section>
 
-  <section id="publications">
+  <section class="block reveal" id="publications">
     <p class="label">Publications</p>
     <h2>Selected publications</h2>
-    <p class="intro">Bold marks my name. Full list on <a href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">Google Scholar</a>.</p>
-    <div class="pubs">
+    <p class="intro">My name is in bold. The full list is on <a href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">Google Scholar</a>.</p>
 
-      <article class="pub">
-        <div class="yr">2026</div>
-        <div class="body">
-          <h3>Epigenetic and 3D genome reprogramming during the aging of the human hippocampus</h3>
-          <p class="au">Zemke NR, Lee S, <b>Mamde S</b>, et al.</p>
-          <p class="venue"><em>Science</em> 393(6809)<span class="role">Co-first author</span></p>
-          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Epigenetic+and+3D+genome+reprogramming+during+the+aging+of+the+human+hippocampus%22">Paper</a></div>
+    <div class="feature">
+      <div class="ftxt">
+        <p class="kicker">Featured · Science 2026 · Co-first author</p>
+        <h3>Epigenetic and 3D genome reprogramming during the aging of the human hippocampus</h3>
+        <p>Zemke NR, Lee S, <b>Mamde S</b>, et al. — single-nucleus expression, accessibility, methylation and 3D-genome maps across the adult lifespan, revealing that monocytes replace microglia with age.</p>
+        <p class="press">Covered by <a href="https://www.nih.gov/news-events/news-releases/brain-immunity-may-undergo-major-midlife-overhaul">NIH News</a> and <a href="https://www.newsweek.com/scientists-discover-brain-change-that-may-explain-alzheimers-12304039">Newsweek</a></p>
+        <div class="btns">
+          <a class="btn yellow" href="https://doi.org/10.1126/science.adt8307">Read the paper</a>
+          <a class="btn ghost" href="https://doi.org/10.5281/zenodo.19391233">Code</a>
         </div>
-      </article>
+      </div>
+      <div class="fside">
+        <div class="big">Science<small>393(6809), July 2026</small></div>
+      </div>
+    </div>
 
+    <div class="pubs">
       <article class="pub">
         <div class="yr">2026</div>
-        <div class="body">
+        <div>
           <h3>Spatial and epigenetic programs underlie heterogeneous cellular senescence in the aging liver</h3>
           <p class="au"><b>Mamde S</b>, Li KY, Teneche MG, et al.</p>
-          <p class="venue"><em>bioRxiv</em><span class="role">First author</span></p>
-          <div class="chips">
-            <a class="chip" href="https://scholar.google.com/scholar?q=%22Spatial+and+epigenetic+programs+underlie+heterogeneous+cellular+senescence+in+the+aging+liver%22">Preprint</a>
-            <a class="chip" href="https://github.com/sainathmamde/Spatial-and-epigenetic-programs-underlie-heterogeneous-cellular-senescence-in-the-aging-liver">Code</a>
-          </div>
+          <div class="meta"><span class="j" style="--jc:#6b6b75">bioRxiv</span><span class="role">First author</span><a class="chip" href="https://scholar.google.com/scholar?q=%22Spatial+and+epigenetic+programs+underlie+heterogeneous+cellular+senescence+in+the+aging+liver%22">Preprint<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="chip" href="https://github.com/sainathmamde/Spatial-and-epigenetic-programs-underlie-heterogeneous-cellular-senescence-in-the-aging-liver">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 16-4-4 4-4M16 8l4 4-4 4"/></svg></a></div>
         </div>
       </article>
-
-
       <article class="pub">
         <div class="yr">2026</div>
-        <div class="body">
-          <h3>Single-cell epigenomics uncovers heterochromatin instability and transcription factor dysfunction during mouse brain aging</h3>
-          <p class="au">Amaral ML, <b>Mamde S</b>, Miller M, et al.</p>
-          <p class="venue"><em>Cell Reports</em> 45(3)</p>
-          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Single-cell+epigenomics+uncovers+heterochromatin+instability%22">Paper</a></div>
-        </div>
-      </article>
-
-      <article class="pub">
-        <div class="yr">2026</div>
-        <div class="body">
+        <div>
           <h3>Single-cell multiomics and chromatin structure reveal gene-regulatory dynamics in heart failure</h3>
           <p class="au">Xie Y, Tucciarone L, Farah EN, … <b>Mamde S</b>, et al.</p>
-          <p class="venue"><em>Science</em> 393(6809)</p>
-          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Single-cell+multiomics+and+chromatin+structure+reveal+gene-regulatory+dynamics+in+heart+failure%22">Paper</a></div>
+          <div class="meta"><span class="j" style="--jc:#440154">Science</span><span style="font-size:13px;color:var(--muted)">393(6809)</span><a class="chip" href="https://scholar.google.com/scholar?q=%22Single+cell+multiomics+and+chromatin+structure+reveal+gene+regulatory+dynamics+in+heart+failure%22">Paper<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="chip" href="https://zenodo.org/records/19543923">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 16-4-4 4-4M16 8l4 4-4 4"/></svg></a></div>
         </div>
       </article>
-
+      <article class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <h3>Single-cell epigenomics uncovers heterochromatin instability and transcription factor dysfunction during mouse brain aging</h3>
+          <p class="au">Amaral ML, <b>Mamde S</b>, Miller M, et al.</p>
+          <div class="meta"><span class="j" style="--jc:#1f8a6e">Cell Reports</span><span style="font-size:13px;color:var(--muted)">45(3)</span><span class="role">Second author</span><a class="chip" href="https://doi.org/10.1101/2025.04.21.649585">Preprint<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        </div>
+      </article>
       <article class="pub">
         <div class="yr">2025</div>
-        <div class="body">
+        <div>
           <h3>Genetic risk implicating endolysosomal network genes correlates with endolysosomal dysfunction across neural cell types in Alzheimer's disease</h3>
           <p class="au"><b>Mamde S</b>, Rose SE, Prater KE, et al.</p>
-          <p class="venue"><em>bioRxiv</em><span class="role">Co-first author</span></p>
-          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Genetic+risk+implicating+endolysosomal+network+genes%22">Preprint</a></div>
+          <div class="meta"><span class="j" style="--jc:#6b6b75">bioRxiv</span><span class="role">Co-first author</span><a class="chip" href="https://doi.org/10.1101/2025.03.16.643481">Preprint<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
         </div>
       </article>
-
       <article class="pub">
         <div class="yr">2023</div>
-        <div class="body">
+        <div>
           <h3>Single-cell analysis of chromatin accessibility in the adult mouse brain</h3>
           <p class="au">Zu S, Li YE, Wang K, Armand EJ, <b>Mamde S</b>, et al.</p>
-          <p class="venue"><em>Nature</em> 624(7991):378–389</p>
-          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Single-cell+analysis+of+chromatin+accessibility+in+the+adult+mouse+brain%22">Paper</a></div>
+          <div class="meta"><span class="j" style="--jc:#3b528b">Nature</span><span style="font-size:13px;color:var(--muted)">624:378–389</span><a class="chip" href="https://doi.org/10.1038/s41586-023-06824-9">Paper<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="chip" href="https://github.com/beyondpie/CEMBA_wmb_snATAC">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 16-4-4 4-4M16 8l4 4-4 4"/></svg></a></div>
         </div>
       </article>
-
       <article class="pub">
         <div class="yr">2023</div>
-        <div class="body">
+        <div>
           <h3>Human microglia show unique transcriptional changes in Alzheimer's disease</h3>
           <p class="au">Prater KE, Green KJ, <b>Mamde S</b>, et al.</p>
-          <p class="venue"><em>Nature Aging</em> 3(7):894–907</p>
-          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Human+microglia+show+unique+transcriptional+changes+in+Alzheimer%27s+disease%22">Paper</a></div>
+          <div class="meta"><span class="j" style="--jc:#277f8e">Nature Aging</span><span style="font-size:13px;color:var(--muted)">3:894–907</span><a class="chip" href="https://doi.org/10.1038/s43587-023-00424-y">Paper<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
         </div>
       </article>
-
       <article class="pub">
         <div class="yr">2022</div>
-        <div class="body">
+        <div>
           <h3>Hijacking of transcriptional condensates by endogenous retroviruses</h3>
           <p class="au">Asimi V, Sampath Kumar A, Niskanen H, … <b>Mamde S</b>, et al.</p>
-          <p class="venue"><em>Nature Genetics</em> 54(8):1238–1247</p>
-          <div class="chips"><a class="chip" href="https://scholar.google.com/scholar?q=%22Hijacking+of+transcriptional+condensates+by+endogenous+retroviruses%22">Paper</a></div>
+          <div class="meta"><span class="j" style="--jc:#277f8e">Nature Genetics</span><span style="font-size:13px;color:var(--muted)">54:1238–1247</span><a class="chip" href="https://doi.org/10.1038/s41588-022-01132-w">Paper<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
         </div>
       </article>
-
     </div>
-    <p class="more"><a href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">See all publications on Google Scholar →</a></p>
+    <p class="more"><a class="btn line" href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">All publications on Google Scholar →</a></p>
   </section>
 
-  <section id="experience">
+  <section class="block reveal" id="experience">
     <p class="label">Experience</p>
-    <h2>Experience &amp; education</h2>
-    <p class="intro">Eight years of computational biology across academia, a startup and international institutes.</p>
-    <div class="xp">
-      <div class="item">
-        <div class="row"><h3>Graduate Student Researcher · Computational Lead</h3><span class="when">2022 – present</span></div>
-        <p class="where">Bing Ren Lab, UC San Diego · NIH SenNet &amp; 4DN</p>
-        <p>Lead single-cell multi-omic analysis of aging across liver, brain and heart; built SenLearner; mentored 14 undergraduate researchers.</p>
+    <h2>Where I've worked</h2>
+    <p class="intro">Eight years of computational biology across academia, an ML startup and international research institutes.</p>
+    <div class="timeline">
+      <div class="ti" style="--c:var(--v1)">
+        <div class="row"><h3>Graduate Student Researcher · Computational Lead</h3><span class="when">2022 – Present</span></div>
+        <p class="where">Bing Ren Lab, UC San Diego · NIH SenNet &amp; 4D Nucleome</p>
+        <p>Own processing and integration of six single-cell assay types across 4M+ nuclei; co-led the aging human hippocampus study; built SenLearner, adopted by collaborating SenNet labs; set QC and release criteria for consortium data; mentored 14 undergraduates.</p>
       </div>
-      <div class="item">
+      <div class="ti" style="--c:var(--v2)">
         <div class="row"><h3>Research Associate</h3><span class="when">2021 – 2022</span></div>
         <p class="where">Max Planck Institute for Molecular Genetics, Berlin</p>
-        <p>scRNA-seq and image analysis on how endogenous retroviruses hijack transcriptional condensates; automated AlphaFold pipeline.</p>
+        <p>scRNA-seq and quantitative image analysis supporting the discovery that endogenous retroviruses hijack transcriptional condensates; built an automated AlphaFold pipeline.</p>
       </div>
-      <div class="item">
+      <div class="ti" style="--c:var(--v3)">
         <div class="row"><h3>Machine Learning Engineer</h3><span class="when">2021</span></div>
-        <p class="where">Arrive Bio, San Francisco / Singapore</p>
-        <p>Deep networks predicting cellular age from microscopy images on AWS; benchmarked segmentation architectures in PyTorch.</p>
+        <p class="where">Arrive Bio · San Francisco / Singapore</p>
+        <p>Built deep networks predicting cellular age from microscopy on AWS; benchmarked U-Net, Mask R-CNN, DeepLab and DenseNet in PyTorch.</p>
       </div>
-      <div class="item">
+      <div class="ti" style="--c:#2fa180">
         <div class="row"><h3>Consultant, Single-Cell Genomics</h3><span class="when">2021</span></div>
         <p class="where">University College London</p>
-        <p>Built a single-cell RNA-seq pipeline for an external research group and advised on experimental design.</p>
+        <p>Built a single-cell RNA-seq analysis pipeline for an external research group and advised on experimental design.</p>
       </div>
-      <div class="item">
+      <div class="ti" style="--c:var(--v4)">
         <div class="row"><h3>Junior Specialist</h3><span class="when">2018 – 2020</span></div>
         <p class="where">UC San Francisco · Pollen Lab &amp; Brack Lab</p>
-        <p>scRNA-seq of the developing primate brain and cross-species integration; time-lapse pipeline for muscle stem cell activation.</p>
+        <p>Large-scale scRNA-seq of the developing primate brain with cross-species VAE integration; time-lapse pipeline showing the integrated stress response is required for muscle stem cell activation.</p>
       </div>
-      <div class="item">
+      <div class="ti" style="--c:#c9d92d">
         <div class="row"><h3>Research Intern, Cancer Metabolism</h3><span class="when">2018</span></div>
         <p class="where">Chandrasekaran Lab, University of Michigan</p>
-        <p>Improved MetOncoFit, a model predicting cancer gene essentiality and drug response from TCGA and CCLE data.</p>
+        <p>Improved MetOncoFit, a model integrating 142 metabolic features across TCGA and CCLE to predict cancer gene essentiality.</p>
       </div>
-      <div class="item">
-        <div class="row"><h3>Ph.D., Bioengineering</h3><span class="when">2022 – 2027 (exp.)</span></div>
-        <p class="where">University of California, San Diego · Advisor: Prof. Bing Ren</p>
-      </div>
-      <div class="item">
-        <div class="row"><h3>B.E., Chemical Engineering</h3><span class="when">2014 – 2018</span></div>
-        <p class="where">BITS Pilani · Minor in Finance</p>
-      </div>
+    </div>
+    <div class="edu">
+      <div><h3>Ph.D., Bioengineering</h3><p>UC San Diego · Advisor: Prof. Bing Ren · 2022 – 2027 (expected)</p></div>
+      <div><h3>B.E., Chemical Engineering</h3><p>BITS Pilani · Minor in Finance · 2014 – 2018</p></div>
     </div>
   </section>
 
-  <section id="skills">
+  <section class="block reveal" id="skills">
     <p class="label">Skills</p>
     <h2>Toolkit</h2>
     <p class="intro">Rigorous validation and reproducible pipelines, from raw reads to biological interpretation.</p>
     <div class="skills">
-      <div><h3>Machine learning</h3><p>PyTorch, TensorFlow; VAEs, contrastive learning, neural ODEs, ChromBPNet, scVI; XGBoost, mixed-effects models; calibration and SHAP.</p></div>
-      <div><h3>Single-cell &amp; spatial</h3><p>snRNA-seq, snATAC-seq, multiome, snm3C-seq, Paired-Tag, snHi-C, MERFISH, Perturb-seq; Scanpy, Seurat/Signac, ALLCools, SCENIC, CellChat.</p></div>
-      <div><h3>Engineering</h3><p>Python, R, Bash, C; Snakemake, Docker, Git; Linux HPC (SLURM), AWS, multi-GPU training; SQL.</p></div>
-      <div><h3>Biology</h3><p>Chromatin and gene regulation, 3D genome, human genetics, senescence and aging, neurodegeneration, immune cell states.</p></div>
-    </div>
-  </section>
-
-  <section id="contact" aria-label="Contact">
-    <div class="contact">
-      <div>
-        <h2>Let's talk</h2>
-        <p>Open to industry roles in computational biology and machine learning starting 2027, and always happy to discuss collaborations.</p>
-      </div>
-      <div class="btns">
-        <a class="btn primary" href="mailto:smamde@ucsd.edu">smamde@ucsd.edu</a>
-        <a class="btn" href="mailto:sainathmamde@gmail.com">sainathmamde@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/sainath-mamde-539138110/">LinkedIn</a>
-      </div>
+      <div class="sk" style="--c:var(--v1)"><h3><i></i>Machine learning</h3><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">VAEs</span><span class="tag">Contrastive learning</span><span class="tag">Neural ODEs</span><span class="tag">ChromBPNet</span><span class="tag">scVI</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">Calibration</span></div></div>
+      <div class="sk" style="--c:var(--v3)"><h3><i></i>Single-cell &amp; spatial</h3><div class="tags"><span class="tag">snRNA-seq</span><span class="tag">snATAC-seq</span><span class="tag">Multiome</span><span class="tag">snm3C-seq</span><span class="tag">Paired-Tag</span><span class="tag">snHi-C</span><span class="tag">MERFISH</span><span class="tag">Perturb-seq</span><span class="tag">Scanpy</span><span class="tag">Seurat/Signac</span><span class="tag">ALLCools</span></div></div>
+      <div class="sk" style="--c:#3aa86a"><h3><i></i>Engineering</h3><div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">Bash</span><span class="tag">Snakemake</span><span class="tag">Docker</span><span class="tag">Git</span><span class="tag">SLURM / HPC</span><span class="tag">AWS</span><span class="tag">Multi-GPU</span><span class="tag">SQL</span></div></div>
+      <div class="sk" style="--c:#c9b400"><h3><i></i>Biology</h3><div class="tags"><span class="tag">Gene regulation</span><span class="tag">3D genome</span><span class="tag">DNA methylation</span><span class="tag">Human genetics</span><span class="tag">Senescence</span><span class="tag">Neurodegeneration</span><span class="tag">Immune states</span></div></div>
     </div>
   </section>
 
 </div>
+
+<section class="contact" id="contact" aria-label="Contact">
+  <div class="wrap">
+    <div>
+      <p class="label" style="color:var(--v4)">Contact</p>
+      <h2>Let's build something together.</h2>
+      <p>Open to industry roles in computational biology and machine learning starting 2027, and always happy to talk science and collaborations.</p>
+    </div>
+    <div class="btns">
+      <a class="btn yellow" href="mailto:smamde@ucsd.edu">smamde@ucsd.edu</a>
+      <a class="btn ghost" href="mailto:sainathmamde@gmail.com">sainathmamde@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/sainath-mamde-539138110/">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap">
     <span>© 2026 Sainath Mamde · San Diego, CA</span>
-    <span><a href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">Scholar</a> · <a href="https://github.com/sainathmamde">GitHub</a> · <a href="https://www.linkedin.com/in/sainath-mamde-539138110/">LinkedIn</a></span>
+    <span><a href="https://scholar.google.com/citations?user=3cO9kjEAAAAJ&amp;hl=en">Scholar</a> · <a href="https://github.com/sainathmamde">GitHub</a> · <a href="https://www.linkedin.com/in/sainath-mamde-539138110/">LinkedIn</a> · <a href="Sainath_Mamde_CV.pdf">CV</a></span>
   </div>
 </footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:0.08});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
