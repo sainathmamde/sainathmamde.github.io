@@ -169,3 +169,5 @@ footer a{color:var(--ink)}
 .post-head .eyebrow{color:var(--accent,#1f7a6e)}
 @media (max-width:640px){header nav:after{background:linear-gradient(90deg,rgba(251,250,247,0),#fbfaf7 80%)}}
 @media (max-width:640px){header{background:#fbfaf7}header nav:after{background:linear-gradient(90deg,rgba(251,250,247,0),#fbfaf7 80%)}}
+.prose .pfig{border-color:var(--rule)}
+.prose .pfig figcaption{font-size:13.5px;line-height:1.5;font-family:Inter,system-ui,sans-serif}
