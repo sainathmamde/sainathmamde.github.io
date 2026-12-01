@@ -34,12 +34,12 @@
   var BRIDGES = [[0, 4, 0.008], [8, 2, 0.010], [5, 6, 0.008], [3, 1, 0.006]];
 
   function build(n) {
-    var r = rng(20260127), pos = new Float32Array(n * 3), col = new Float32Array(n * 3), siz = new Float32Array(n), k = 0, SEN = hex('#ff5a3c');
+    var r = rng(20260127), pos = new Float32Array(n * 3), col = new Float32Array(n * 3), siz = new Float32Array(n), k = 0, SEN = hex('#ff5a3c'), senPts = [];
     var bridgeShare = BRIDGES.reduce(function (s, b) { return s + b[2]; }, 0);
     var total = TYPES.reduce(function (s, t) { return s + t[5]; }, 0) + bridgeShare;
     function put(x, y, z, c, dim, big) {
       if (k >= n) return;
-      siz[k] = big ? 1.9 : 1.0;
+      siz[k] = big ? 1.55 : 1.0;
       pos[k * 3] = x; pos[k * 3 + 1] = y; pos[k * 3 + 2] = z;
       col[k * 3] = c[0] * dim; col[k * 3 + 1] = c[1] * dim; col[k * 3 + 2] = c[2] * dim; k++;
     }
@@ -49,13 +49,14 @@
       var px = [-ax[1], ax[0], 0]; var pl = Math.hypot(px[0], px[1]) || 1; px = [px[0] / pl, px[1] / pl, 0];
       var side = r() < 0.5 ? 1 : -1;
       for (var i = 0; i < m; i++) {
-        var sen = r() < (t[5] > 0.2 ? 0.02 : 0.035);
-        var u = sen ? side * (0.7 + gauss(r) * (t[3] > 0.6 ? 0.035 : 0.07)) : Math.max(-1, Math.min(1, gauss(r) * 0.42));
+        var sen = r() < (t[5] > 0.2 ? 0.0035 : 0.007);
+        var u = Math.max(-1, Math.min(1, gauss(r) * 0.42));
         var s = u * t[3], bend = t[7] * (u * u * 4 - 0.5) * t[3];
-        var w = t[4] * (1 - Math.min(Math.abs(u), 1) * 0.45) * (sen ? 0.7 : 1);
-        put(t[1][0] + ax[0] * s + px[0] * bend + gauss(r) * w,
-            t[1][1] + ax[1] * s + px[1] * bend + gauss(r) * w,
-            t[1][2] + ax[2] * s + gauss(r) * w, sen ? SEN : c, sen ? 1.15 : 0.75 + r() * 0.35, sen);
+        var w = t[4] * (1 - Math.min(Math.abs(u), 1) * 0.45) * (sen ? 1.05 : 1);
+        var X = t[1][0] + ax[0] * s + px[0] * bend + gauss(r) * w,
+            Y = t[1][1] + ax[1] * s + px[1] * bend + gauss(r) * w,
+            Z = t[1][2] + ax[2] * s + gauss(r) * w;
+        if (sen) senPts.push([X, Y, Z]); else put(X, Y, Z, c, 0.75 + r() * 0.35, false);
       }
     });
     BRIDGES.forEach(function (b) {
@@ -68,8 +69,10 @@
             A[1][2] + (B[1][2] - A[1][2]) * f + gauss(r) * 0.025, c, 0.6);
       }
     });
-    while (k < n) { var j = Math.floor(r() * TYPES.length), t = TYPES[j]; put(t[1][0] + gauss(r) * t[4] * 2, t[1][1] + gauss(r) * t[4] * 2, t[1][2] + gauss(r) * t[4] * 2, hex(t[6]), 0.45); }
-    return { pos: pos, col: col, siz: siz };
+    var nSen = senPts.length, limit = n - nSen;
+    while (k < limit) { var j = Math.floor(r() * TYPES.length), t = TYPES[j]; put(t[1][0] + gauss(r) * t[4] * 2, t[1][1] + gauss(r) * t[4] * 2, t[1][2] + gauss(r) * t[4] * 2, hex(t[6]), 0.45); }
+    var senStart = k; senPts.forEach(function (q) { put(q[0], q[1], q[2], SEN, 1.0, true); });
+    return { pos: pos, col: col, siz: siz, senStart: senStart };
   }
 
   var canvas = document.createElement('canvas');
@@ -94,8 +97,9 @@
     'float ct=cos(t),st=sin(t);q=vec3(q.x,ct*q.y-st*q.z,st*q.y+ct*q.z);' +
     'float d=3.4;float s=d/(d-q.z);gl_Position=vec4(q.x*s*0.64/asp,q.y*s*0.64,0.0,1.0);' +
     'gl_PointSize=sz*s*z;vc=c;va=0.35+0.65*clamp((q.z+1.3)/2.6,0.0,1.0);}';
-  var fs = 'precision mediump float;varying vec3 vc;varying float va;void main(){vec2 d=gl_PointCoord-0.5;float r=length(d);if(r>0.5)discard;' +
-    'float g=(1.0-smoothstep(0.0,0.5,r));g=g*g;float al=g*va*0.15;gl_FragColor=vec4(vc*al,al);}';
+  var fs = 'precision mediump float;uniform float cr;varying vec3 vc;varying float va;void main(){vec2 d=gl_PointCoord-0.5;float r=length(d);if(r>0.5)discard;' +
+    'if(cr>0.5){float core=1.0-smoothstep(0.28,0.42,r);float halo=(1.0-smoothstep(0.0,0.5,r))*0.25;float al=max(core,halo)*(0.55+0.45*va);gl_FragColor=vec4(mix(vc,vec3(1.0,0.85,0.75),core*0.25)*al,al);}' +
+    'else{float g=(1.0-smoothstep(0.0,0.5,r));g=g*g;float al=g*va*0.15;gl_FragColor=vec4(vc*al,al);}}';
   function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
   var prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
@@ -108,7 +112,7 @@
   buf(data.pos, 'p'); buf(data.col, 'c');
   var bz = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bz); gl.bufferData(gl.ARRAY_BUFFER, data.siz, gl.STATIC_DRAW);
   var lz = gl.getAttribLocation(prog, 'z'); gl.enableVertexAttribArray(lz); gl.vertexAttribPointer(lz, 1, gl.FLOAT, false, 0, 0);
-  var uA = gl.getUniformLocation(prog, 'a'), uT = gl.getUniformLocation(prog, 't'),
+  var uCr = gl.getUniformLocation(prog, 'cr'), uA = gl.getUniformLocation(prog, 'a'), uT = gl.getUniformLocation(prog, 't'),
       uAsp = gl.getUniformLocation(prog, 'asp'), uSz = gl.getUniformLocation(prog, 'sz');
   gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
   gl.clearColor(0, 0, 0, 0);
@@ -145,7 +149,8 @@
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uA, angle); gl.uniform1f(uT, tilt); gl.uniform1f(uAsp, W / H);
     gl.uniform1f(uSz, (small ? 3.0 : 3.6) * dpr);
-    gl.drawArrays(gl.POINTS, 0, N);
+    gl.blendFunc(gl.ONE, gl.ONE); gl.uniform1f(uCr, 0); gl.drawArrays(gl.POINTS, 0, data.senStart);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(uCr, 1); gl.drawArrays(gl.POINTS, data.senStart, N - data.senStart);
     if (showLabels) {
       items.forEach(function (it) {
         var q = project(it.c), vx = q[0] - W / 2, vy = q[1] - H / 2, L = Math.hypot(vx, vy) || 1;
