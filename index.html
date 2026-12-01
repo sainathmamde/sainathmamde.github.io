@@ -18,7 +18,7 @@
 <meta name="description" content="Sainath Mamde builds machine learning and single-cell multi-omic methods to study aging, cellular senescence and gene regulation. PhD candidate, UC San Diego.">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1796059452">
+<link rel="stylesheet" href="style.css?v=1796158452">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,7 +50,7 @@
           <div class="avatar"><img src="headshot.jpg" alt="Sainath Mamde" width="84" height="84"></div>
           <div class="meta"><b>PhD Candidate, Bioengineering</b>UC San Diego · Ren Lab</div>
         </div>
-        <p class="eyebrow">Computational Biologist · Single-Cell Multi-Omics · ML</p>
+        <p class="eyebrow">Computational Biologist · Single-Cell Multi-Omics · ML Systems &amp; Evaluation</p>
         <h1>Machine learning for <span class="hl">single-cell</span> biology.</h1>
         <p class="lead">I turn large, multimodal single-cell datasets into interpretable models and biological insight, from integrating millions of nuclei across six assay types to building classifiers that other labs adopt as a standard. My work spans aging, neurodegeneration, heart failure and Alzheimer's disease, at UC San Diego and previously as a machine learning engineer at an early-stage biotech.</p>
         <p class="status"><span class="dot" aria-hidden="true"></span><b>Available early 2027</b><span class="sep" aria-hidden="true"></span><span>Industry roles in computational biology &amp; ML</span></p>
@@ -111,6 +111,36 @@
     </div>
   </section>
 
+  <section class="block reveal" id="scagent">
+    <div class="spot spot-agent">
+      <div class="spot-text">
+        <p class="kicker">Featured tool · Open source · Working prototype</p>
+        <h2>scAgent</h2>
+        <p class="spot-lead">A multi-agent, tool-using LLM system that runs a single-cell RNA-seq analysis from a plain-language goal.</p>
+        <p>A planner writes a step plan with acceptance criteria, an executor carries it out with 11 Scanpy tools, a reviewer approves each step against those criteria or sends it back, and a writer produces the report. The reviewer checks invariants the analysis has to satisfy rather than judging output by eye.</p>
+        <p>An evaluation harness scores finished runs against published cell labels. On PBMC 3k, against the published 8-type annotation, Sonnet agents with an Opus reviewer reached 95.0% label accuracy and 0.934 macro-F1, above the best hand-tuned fixed pipeline (93.8%), choosing their own QC thresholds, resolution and markers. That is a single run; repeat runs with error bars are next. It runs on Claude or on open-weight models through an OpenAI-compatible endpoint, and 15 tests plus an offline demo run without an API key.</p>
+        <p class="spot-next"><b>Next:</b> benchmarks on annotations from my own published datasets and on held-out data released after the models' training cutoff, then batch integration, multiome and SLURM execution.</p>
+        <div class="btns">
+          <a class="btn yellow" href="https://github.com/sainathmamde/scagent">View on GitHub</a>
+          <a class="btn ghost" href="projects/scagent.html">How it works</a>
+        </div>
+      </div>
+      <div class="agent-panel" aria-label="How scAgent works">
+        <ol class="agent-flow">
+          <li><b>Planner</b><span>Step plan + checkable acceptance criteria</span></li>
+          <li><b>Executor</b><span>11 typed Scanpy tools, no free-form code</span></li>
+          <li class="rev"><b>Reviewer</b><span>Approves against the criteria, or sends work back</span><i aria-hidden="true">↺ revise</i></li>
+          <li><b>Writer</b><span>Report built only from logged tool outputs</span></li>
+        </ol>
+        <div class="agent-stats">
+          <div><b>95.0%</b><span>label accuracy, PBMC 3k (single run)</span></div>
+          <div><b>0.934</b><span>macro-F1 vs. 0.926 best fixed pipeline</span></div>
+          <div><b>15</b><span>tests, run offline</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block reveal" id="senlearner">
     <div class="spot spot-wide">
       <div class="spot-text">
@@ -132,20 +162,6 @@
       </ol>
       <figure class="spot-fig"><img src="img/senlearner-overview.svg" alt="SenLearner workflow: score, label, learn, calibrate, explain" width="1400" height="560" loading="lazy"></figure>
     </div>
-  </section>
-
-  <section class="block reveal" id="building">
-    <a class="build" href="projects/scagent.html">
-      <div class="build-l">
-        <p class="kicker"><span class="live"></span>Currently building</p>
-        <h3>scAgent</h3>
-        <p>A multi-agent LLM system that runs single-cell analysis from a plain-language goal. A planner writes the plan, an executor runs it with typed Scanpy tools, a reviewer checks the results and sends work back, and a writer drafts the report, with every step logged.</p>
-      </div>
-      <div class="build-r">
-        <span class="chips"><span>LLM agents</span><span>Tool use</span><span>Scanpy</span><span>Python</span></span>
-        <span class="go">See the project →</span>
-      </div>
-    </a>
   </section>
 
   <section class="block reveal" id="toolkit">
