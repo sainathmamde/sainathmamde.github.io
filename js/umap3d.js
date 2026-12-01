@@ -39,7 +39,7 @@
     var total = TYPES.reduce(function (s, t) { return s + t[5]; }, 0) + bridgeShare;
     function put(x, y, z, c, dim, big) {
       if (k >= n) return;
-      siz[k] = big ? 1.55 : 1.0;
+      siz[k] = big ? 1.25 : 1.0;
       pos[k * 3] = x; pos[k * 3 + 1] = y; pos[k * 3 + 2] = z;
       col[k * 3] = c[0] * dim; col[k * 3 + 1] = c[1] * dim; col[k * 3 + 2] = c[2] * dim; k++;
     }
