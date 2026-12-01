@@ -453,3 +453,16 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .btable th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .btable tr.hl td{font-weight:700;background:rgba(231,111,81,.08)}
 .agent-svg{display:block;width:100%;height:auto}
+
+/* 3D embedding */
+.umap3d{position:relative;width:100%;max-width:560px;aspect-ratio:1/1;cursor:grab;touch-action:pan-y}
+.umap3d:active{cursor:grabbing}
+.umap3d-canvas,.umap3d-lines{position:absolute;inset:0;width:100%;height:100%}
+.umap3d-lines{overflow:visible;pointer-events:none}
+.umap3d-lines line{stroke-width:1}
+.umap3d-labels{position:absolute;inset:0;pointer-events:none}
+.umap3d-labels span{position:absolute;left:0;top:0;font-size:12.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;text-shadow:0 0 10px rgba(12,10,18,.9),0 0 3px rgba(12,10,18,.9);will-change:transform,opacity}
+@media (max-width:640px){.umap3d{width:340px}}
+.art:has(.umap3d){flex-direction:column;align-items:center}
+.umap3d-cap{margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.42);letter-spacing:.02em;text-align:center}
+@media (max-width:640px){.umap3d-cap{display:none}}
