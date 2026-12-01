@@ -118,8 +118,8 @@
         <h2>scAgent</h2>
         <p class="spot-lead">A multi-agent, tool-using LLM system that runs a single-cell RNA-seq analysis from a plain-language goal.</p>
         <p>A planner writes a step plan with acceptance criteria, an executor carries it out with 11 Scanpy tools, a reviewer approves each step against those criteria or sends it back, and a writer produces the report. The reviewer checks invariants the analysis has to satisfy rather than judging output by eye.</p>
-        <p>An evaluation harness scores finished runs against published cell labels. On PBMC 3k, against the published 8-type annotation, Sonnet agents with an Opus reviewer reached 95.0% label accuracy and 0.934 macro-F1, against 93.8% and 0.926 for the best hand-tuned fixed pipeline, choosing their own QC thresholds, resolution and markers. That is a single run; repeat runs with error bars are next. It runs on Claude or on open-weight models through an OpenAI-compatible endpoint, and 15 tests plus an offline demo run without an API key.</p>
-        <p class="spot-next"><b>Next:</b> benchmarks on annotations from my own published datasets and on held-out data released after the models' training cutoff, then batch integration, multiome and SLURM execution.</p>
+        <p>An evaluation harness scores finished runs against published cell labels. On PBMC 3k, against the published 8-type annotation, Sonnet agents with an Opus reviewer averaged 94.7% ± 0.5% label accuracy over five runs (range 94.1–95.2%), against 93.8% for the best hand-tuned fixed pipeline, choosing their own QC thresholds, resolution and markers, at about $0.50 a run. Without the Opus reviewer, accuracy averaged 92.8% and varied eight times as much. It runs on Claude or on open-weight models through an OpenAI-compatible endpoint, and 15 tests plus an offline demo run without an API key.</p>
+        <p class="spot-next"><b>Next:</b> a reviewer tool that checks each label against marker expression, benchmarks on annotations from my own published datasets and on held-out data released after the models' training cutoff, then batch integration, multiome and SLURM execution.</p>
         <div class="btns">
           <a class="btn yellow" href="https://github.com/sainathmamde/scagent">View on GitHub</a>
           <a class="btn ghost" href="projects/scagent.html">How it works</a>
@@ -182,9 +182,9 @@
           </g>
         </svg>
         <div class="agent-stats">
-          <div><b>95.0%</b><span>label accuracy, PBMC 3k (single run)</span></div>
-          <div><b>0.934</b><span>macro-F1 vs. 0.926 best fixed pipeline</span></div>
-          <div><b>15</b><span>tests, run offline</span></div>
+          <div><b>94.7%</b><span>label accuracy, PBMC 3k (± 0.5%, 5 runs)</span></div>
+          <div><b>8×</b><span>less run-to-run spread with an Opus reviewer</span></div>
+          <div><b>$0.50</b><span>average cost per full run</span></div>
         </div>
       </div>
     </div>
@@ -283,7 +283,7 @@
 })();
 </script>
 <script>document.querySelectorAll("a[data-u]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();window.location.href="mailto:"+a.dataset.u+"@"+a.dataset.d;});});</script>
-<script src="js/umap3d.js?v=12"></script>
+<script src="js/umap3d.js?v=13"></script>
 <script src="js/umap.js?v=3"></script>
 <script data-goatcounter="https://sainathmamde.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

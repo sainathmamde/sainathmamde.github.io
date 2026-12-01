@@ -51,8 +51,8 @@
   <div class="facts">
     <div class="fact"><b>4</b><span>agents with separate roles</span></div>
     <div class="fact"><b>11</b><span>typed Scanpy tools</span></div>
-    <div class="fact"><b>95.0%</b><span>label accuracy on PBMC 3k (single run)</span></div>
-    <div class="fact"><b>15</b><span>tests, run offline</span></div>
+    <div class="fact"><b>94.7%</b><span>label accuracy on PBMC 3k (± 0.5%, 5 runs)</span></div>
+    <div class="fact"><b>$0.50</b><span>average cost per run</span></div>
   </div>
 
   <h2>The idea</h2>
@@ -75,20 +75,28 @@
     <li><b>Testable offline.</b> A scripted stand-in for the model lets the whole multi-agent workflow run in tests without an API key, including a case where the reviewer rejects over-split clusters and the executor fixes them.</li>
   </ul>
 
-  <h2>First benchmark: PBMC 3k</h2>
-  <p>An evaluation harness scores finished runs against published cell labels, using cell retention, ARI and NMI, label accuracy, macro-F1 and per-class recall. The first case is the 10x PBMC 3k dataset, scored against the published 8-type annotation. The agents got only a goal sentence, with no clustering resolution, marker panel or QC thresholds.</p>
+  <h2>Benchmark: PBMC 3k</h2>
+  <p>An evaluation harness scores finished runs against published cell labels, using cell retention, ARI and NMI, label accuracy, macro-F1 and per-class recall. The first case is the 10x PBMC 3k dataset, scored against the published 8-type annotation. The agents get only a goal sentence, with no clustering resolution, marker panel or QC thresholds. Each setup was run five times.</p>
   <div class="tablewrap"><table class="btable">
-    <thead><tr><th>Setup</th><th>Label accuracy</th><th>Macro-F1</th><th>ARI</th><th>Cells kept</th></tr></thead>
+    <thead><tr><th>Setup</th><th>Label accuracy</th><th>Macro-F1</th><th>ARI</th><th>Approved</th><th>Cost/run</th></tr></thead>
     <tbody>
-      <tr><td>Best fixed pipeline (hand-tuned)</td><td>93.8%</td><td>0.926</td><td>0.628</td><td>100%</td></tr>
-      <tr><td>Sonnet 5.5, all agents</td><td>93.9%</td><td>0.810</td><td>0.629</td><td>99.0%</td></tr>
-      <tr class="hl"><td>Sonnet 5.5 + Opus 5.5 reviewer</td><td>95.0%</td><td>0.934</td><td>0.655</td><td>99.3%</td></tr>
+      <tr><td>Best fixed pipeline (hand-tuned)</td><td>93.8%</td><td>0.926</td><td>0.628</td><td>–</td><td>$0</td></tr>
+      <tr><td>Sonnet 5.5, all agents</td><td>92.8% ± 4.0</td><td>0.902 ± 0.069</td><td>0.684 ± 0.103</td><td>2 of 5</td><td>$0.47</td></tr>
+      <tr class="hl"><td>Sonnet 5.5 + Opus 5.5 reviewer</td><td>94.7% ± 0.5</td><td>0.909 ± 0.051</td><td>0.647 ± 0.024</td><td>4 of 5</td><td>$0.50</td></tr>
     </tbody>
   </table></div>
-  <p>Both agent setups picked QC thresholds from the data and landed on nine clusters on their own. The Sonnet-only run missed the small megakaryocyte population (15 cells), which pulled its macro-F1 down; the run with an Opus reviewer kept it and named it correctly. These are single runs from December 1, 2026. LLM runs vary, so repeated runs with error bars come next. The first run also surfaced three tool bugs, and the reviewer caught the first one: it refused to approve a cluster labelled CD4 T cells whose top markers were ribosomal genes.</p>
+  <p>Mean ± SD over five runs each, December 1, 2026. Ten full runs cost $4.85 in total.</p>
+
+  <h2>What the runs showed</h2>
+  <ul>
+    <li><b>A stronger reviewer makes the system consistent.</b> With an Opus reviewer, all five runs landed between 94.1% and 95.2% accuracy. Sonnet alone averaged a little lower and varied eight times as much, mostly because of one run that mislabeled a cluster.</li>
+    <li><b>The reviewer's verdict doesn't yet predict accuracy.</b> Sonnet reviewing Sonnet rejected three runs that scored 94–95% and approved one that scored 86%. The run Opus rejected had the highest accuracy but lost a rare cell type, which is why its macro-F1 dropped. The reviewer can check thresholds and invariants, but it has no tool to check a label against marker expression yet. That's the next thing I'm adding.</li>
+    <li><b>Scoring free-form labels is its own problem.</b> Three runs first scored around 72% only because the agent wrote names like "CD14 Mono". I fixed the scorer to match abbreviations and re-scored the saved runs, and new benchmark cases now give the agents the published label names, with free naming kept as a separate, harder test.</li>
+    <li><b>The first run found real bugs.</b> It surfaced three tool bugs, and the reviewer caught the first one: it refused to approve a cluster labelled CD4 T cells whose top markers were ribosomal genes.</li>
+  </ul>
 
   <h2>Where it's going</h2>
-  <p>Next: repeated runs with error bars, benchmarks on annotations from my own published datasets and on held-out datasets released after the models' training cutoff, so the labels can't have been memorized. After that come batch integration, ATAC and multiome through a modality-agnostic tool registry, and SLURM execution for running on a cluster.</p>
+  <p>Next: a reviewer tool that checks each label against marker expression, benchmarks on annotations from my own published datasets, and held-out datasets released after the models' training cutoff, so the labels can't have been memorized. After that come batch integration, ATAC and multiome through a modality-agnostic tool registry, and SLURM execution for running on a cluster.</p>
 
   <h2>Why I'm building it</h2>
   <p>Most of my PhD has been single-cell multi-omics analysis at scale, and a lot of that work is careful, repetitive decision-making. I wanted to see how far a set of agents with clear roles, real tools and a strict reviewer can take that, and where they still need a person.</p>
