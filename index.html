@@ -18,7 +18,7 @@
 <meta name="description" content="Sainath Mamde builds machine learning and single-cell multi-omic methods to study aging, cellular senescence and gene regulation. PhD candidate, UC San Diego.">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1796158452">
+<link rel="stylesheet" href="style.css?v=1796158890">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -126,12 +126,61 @@
         </div>
       </div>
       <div class="agent-panel" aria-label="How scAgent works">
-        <ol class="agent-flow">
-          <li><b>Planner</b><span>Step plan + checkable acceptance criteria</span></li>
-          <li><b>Executor</b><span>11 typed Scanpy tools, no free-form code</span></li>
-          <li class="rev"><b>Reviewer</b><span>Approves against the criteria, or sends work back</span><i aria-hidden="true">↺ revise</i></li>
-          <li><b>Writer</b><span>Report built only from logged tool outputs</span></li>
-        </ol>
+        <svg class="agent-svg" viewBox="0 0 420 486" role="img" aria-labelledby="agt agd">
+          <title id="agt">How scAgent works</title>
+          <desc id="agd">A goal and dataset go to the Planner, which writes a plan with acceptance criteria. The Executor runs it with 11 Scanpy tools and passes tool outputs to the read-only Reviewer, which either sends the work back with fixes or approves it. The Writer then produces a report, UMAPs, the processed data and a full trace.</desc>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f4a261"/></marker>
+            <marker id="ahr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker>
+          </defs>
+          <g font-family="inherit">
+            <rect x="95" y="2" width="230" height="40" rx="20" fill="rgba(244,162,97,.14)" stroke="#f4a261" stroke-opacity=".55"/>
+            <text x="210" y="20" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Goal + dataset</text>
+            <text x="210" y="34" text-anchor="middle" fill="rgba(255,255,255,.65)" font-size="10.5">“QC, cluster and annotate”</text>
+            <line x1="210" y1="44" x2="210" y2="68" stroke="#f4a261" stroke-width="1.6" marker-end="url(#ah)"/>
+
+            <rect x="1" y="72" width="418" height="62" rx="12" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.16)"/>
+            <text x="18" y="97" fill="#fff" font-size="15" font-weight="700">Planner</text>
+            <text x="18" y="118" fill="rgba(255,255,255,.72)" font-size="12">Step plan + checkable acceptance criteria</text>
+            <rect x="344" y="86" width="62" height="20" rx="10" fill="rgba(255,255,255,.08)"/><text x="375" y="100" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="10.5">no tools</text>
+            <line x1="105" y1="136" x2="105" y2="172" stroke="#f4a261" stroke-width="1.6" marker-end="url(#ah)"/>
+            <text x="114" y="158" fill="rgba(255,255,255,.55)" font-size="10.5">plan</text>
+
+            <rect x="1" y="176" width="184" height="112" rx="12" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.16)"/>
+            <text x="16" y="201" fill="#fff" font-size="15" font-weight="700">Executor</text>
+            <text x="16" y="222" fill="rgba(255,255,255,.72)" font-size="12">11 typed Scanpy tools</text>
+            <text x="16" y="239" fill="rgba(255,255,255,.72)" font-size="12">no free-form code</text>
+            <rect x="16" y="254" width="84" height="20" rx="10" fill="rgba(244,162,97,.16)"/><text x="58" y="268" text-anchor="middle" fill="#f4a261" font-size="10.5">changes data</text>
+
+            <rect x="235" y="176" width="184" height="112" rx="12" fill="rgba(231,111,81,.1)" stroke="#e76f51" stroke-opacity=".7"/>
+            <text x="250" y="201" fill="#fff" font-size="15" font-weight="700">Reviewer</text>
+            <text x="250" y="222" fill="rgba(255,255,255,.72)" font-size="12">checks every criterion</text>
+            <text x="250" y="239" fill="rgba(255,255,255,.72)" font-size="12">against tool outputs</text>
+            <rect x="250" y="254" width="70" height="20" rx="10" fill="rgba(255,255,255,.08)"/><text x="285" y="268" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="10.5">read-only</text>
+
+            <line x1="187" y1="208" x2="231" y2="208" stroke="#f4a261" stroke-width="1.6" marker-end="url(#ah)"/>
+            <text x="210" y="200" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="10">results</text>
+            <line x1="233" y1="254" x2="189" y2="254" stroke="#e76f51" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ahr)"/>
+            <text x="210" y="272" text-anchor="middle" fill="#e76f51" font-size="10.5" font-weight="700">revise</text>
+
+            <line x1="327" y1="290" x2="327" y2="326" stroke="#f4a261" stroke-width="1.6" marker-end="url(#ah)"/>
+            <text x="336" y="312" fill="rgba(255,255,255,.55)" font-size="10.5">approve</text>
+
+            <rect x="1" y="330" width="418" height="62" rx="12" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.16)"/>
+            <text x="18" y="355" fill="#fff" font-size="15" font-weight="700">Writer</text>
+            <text x="18" y="376" fill="rgba(255,255,255,.72)" font-size="12">Report built only from logged tool outputs</text>
+            <rect x="344" y="344" width="62" height="20" rx="10" fill="rgba(255,255,255,.08)"/><text x="375" y="358" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="10.5">no tools</text>
+            <line x1="210" y1="394" x2="210" y2="418" stroke="#f4a261" stroke-width="1.6" marker-end="url(#ah)"/>
+
+            <g font-size="11" fill="rgba(255,255,255,.85)" text-anchor="middle">
+              <rect x="1" y="424" width="96" height="26" rx="13" fill="rgba(255,255,255,.08)"/><text x="49" y="441">report.md</text>
+              <rect x="107" y="424" width="96" height="26" rx="13" fill="rgba(255,255,255,.08)"/><text x="155" y="441">UMAPs</text>
+              <rect x="213" y="424" width="102" height="26" rx="13" fill="rgba(255,255,255,.08)"/><text x="264" y="441">processed.h5ad</text>
+              <rect x="325" y="424" width="94" height="26" rx="13" fill="rgba(255,255,255,.08)"/><text x="372" y="441">trace.jsonl</text>
+            </g>
+            <text x="210" y="476" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="10.5">Every model turn, tool call and review verdict is logged</text>
+          </g>
+        </svg>
         <div class="agent-stats">
           <div><b>95.0%</b><span>label accuracy, PBMC 3k (single run)</span></div>
           <div><b>0.934</b><span>macro-F1 vs. 0.926 best fixed pipeline</span></div>

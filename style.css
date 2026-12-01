@@ -452,3 +452,4 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .btable th,.btable td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 .btable th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .btable tr.hl td{font-weight:700;background:rgba(231,111,81,.08)}
+.agent-svg{display:block;width:100%;height:auto}
