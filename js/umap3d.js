@@ -29,17 +29,17 @@
     ['B cells',          [-0.78,  0.98,  0.55], [ 0.5,  0.8,   0.2], 0.20, 0.04, 0.06, '#f2a7c3', 0.0],
     ['Monocytes',        [-0.38,  0.12, -0.90], [ 0.9,  0.1,   0.4], 0.28, 0.045, 0.06, '#f0b08a', 0.15],
     ['Neutrophils',      [ 0.62,  0.88,  0.65], [ 0.3,  0.9,   0.3], 0.15, 0.04, 0.03, '#b8c46a', 0.0],
-    ['Plasma cells',     [-1.08,  0.35,  0.90], [ 0.2,  0.4,   1.0], 0.09, 0.03, 0.015, '#d7a8f0', 0.0],
-    ['Senescent cells',  [ 0.38, -0.80, -0.60], [ 0.5,  0.2,   0.9], 0.11, 0.035, 0.02, '#ff7a59', 0.0]
+    ['Plasma cells',     [-1.08,  0.35,  0.90], [ 0.2,  0.4,   1.0], 0.09, 0.03, 0.015, '#d7a8f0', 0.0]
   ];
-  var BRIDGES = [[0, 11, 0.012], [0, 4, 0.008], [8, 2, 0.010], [5, 6, 0.008], [3, 1, 0.006]];
+  var BRIDGES = [[0, 4, 0.008], [8, 2, 0.010], [5, 6, 0.008], [3, 1, 0.006]];
 
   function build(n) {
-    var r = rng(20260127), pos = new Float32Array(n * 3), col = new Float32Array(n * 3), k = 0;
+    var r = rng(20260127), pos = new Float32Array(n * 3), col = new Float32Array(n * 3), siz = new Float32Array(n), k = 0, SEN = hex('#ff5a3c');
     var bridgeShare = BRIDGES.reduce(function (s, b) { return s + b[2]; }, 0);
     var total = TYPES.reduce(function (s, t) { return s + t[5]; }, 0) + bridgeShare;
-    function put(x, y, z, c, dim) {
+    function put(x, y, z, c, dim, big) {
       if (k >= n) return;
+      siz[k] = big ? 1.9 : 1.0;
       pos[k * 3] = x; pos[k * 3 + 1] = y; pos[k * 3 + 2] = z;
       col[k * 3] = c[0] * dim; col[k * 3 + 1] = c[1] * dim; col[k * 3 + 2] = c[2] * dim; k++;
     }
@@ -47,12 +47,15 @@
       var m = Math.round(n * t[5] / total), a = t[2], L = Math.hypot(a[0], a[1], a[2]);
       var ax = [a[0] / L, a[1] / L, a[2] / L], c = hex(t[6]);
       var px = [-ax[1], ax[0], 0]; var pl = Math.hypot(px[0], px[1]) || 1; px = [px[0] / pl, px[1] / pl, 0];
+      var side = r() < 0.5 ? 1 : -1;
       for (var i = 0; i < m; i++) {
-        var u = Math.max(-1, Math.min(1, gauss(r) * 0.42)), s = u * t[3], bend = t[7] * (u * u * 4 - 0.5) * t[3];
-        var w = t[4] * (1 - Math.min(Math.abs(u), 1) * 0.45);
+        var sen = r() < (t[5] > 0.2 ? 0.02 : 0.035);
+        var u = sen ? side * (0.7 + gauss(r) * (t[3] > 0.6 ? 0.035 : 0.07)) : Math.max(-1, Math.min(1, gauss(r) * 0.42));
+        var s = u * t[3], bend = t[7] * (u * u * 4 - 0.5) * t[3];
+        var w = t[4] * (1 - Math.min(Math.abs(u), 1) * 0.45) * (sen ? 0.7 : 1);
         put(t[1][0] + ax[0] * s + px[0] * bend + gauss(r) * w,
             t[1][1] + ax[1] * s + px[1] * bend + gauss(r) * w,
-            t[1][2] + ax[2] * s + gauss(r) * w, c, 0.75 + r() * 0.35);
+            t[1][2] + ax[2] * s + gauss(r) * w, sen ? SEN : c, sen ? 1.15 : 0.75 + r() * 0.35, sen);
       }
     });
     BRIDGES.forEach(function (b) {
@@ -66,7 +69,7 @@
       }
     });
     while (k < n) { var j = Math.floor(r() * TYPES.length), t = TYPES[j]; put(t[1][0] + gauss(r) * t[4] * 2, t[1][1] + gauss(r) * t[4] * 2, t[1][2] + gauss(r) * t[4] * 2, hex(t[6]), 0.45); }
-    return { pos: pos, col: col };
+    return { pos: pos, col: col, siz: siz };
   }
 
   var canvas = document.createElement('canvas');
@@ -80,17 +83,17 @@
   var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'umap3d-lines');
   var labels = document.createElement('div'); labels.className = 'umap3d-labels';
   stage.appendChild(canvas); stage.appendChild(svg); stage.appendChild(labels); host.appendChild(stage);
-  var cap = document.createElement('p'); cap.className = 'umap3d-cap'; cap.textContent = 'Illustrative cell atlas of the aging liver · drag to rotate'; host.appendChild(cap);
+  var cap = document.createElement('p'); cap.className = 'umap3d-cap'; cap.innerHTML = '<span class="sen-dot"></span>Senescent cells in every cell type · illustrative liver atlas · drag to rotate'; host.appendChild(cap);
 
   var small = window.matchMedia('(max-width: 640px)').matches;
   var N = small ? 24000 : 70000;
   var data = build(N);
 
-  var vs = 'attribute vec3 p;attribute vec3 c;uniform float a;uniform float t;uniform float asp;uniform float sz;varying vec3 vc;varying float va;' +
+  var vs = 'attribute vec3 p;attribute vec3 c;attribute float z;uniform float a;uniform float t;uniform float asp;uniform float sz;varying vec3 vc;varying float va;' +
     'void main(){float ca=cos(a),sa=sin(a);vec3 q=vec3(ca*p.x+sa*p.z,p.y,-sa*p.x+ca*p.z);' +
     'float ct=cos(t),st=sin(t);q=vec3(q.x,ct*q.y-st*q.z,st*q.y+ct*q.z);' +
     'float d=3.4;float s=d/(d-q.z);gl_Position=vec4(q.x*s*0.64/asp,q.y*s*0.64,0.0,1.0);' +
-    'gl_PointSize=sz*s;vc=c;va=0.35+0.65*clamp((q.z+1.3)/2.6,0.0,1.0);}';
+    'gl_PointSize=sz*s*z;vc=c;va=0.35+0.65*clamp((q.z+1.3)/2.6,0.0,1.0);}';
   var fs = 'precision mediump float;varying vec3 vc;varying float va;void main(){vec2 d=gl_PointCoord-0.5;float r=length(d);if(r>0.5)discard;' +
     'float g=(1.0-smoothstep(0.0,0.5,r));g=g*g;float al=g*va*0.15;gl_FragColor=vec4(vc*al,al);}';
   function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
@@ -103,6 +106,8 @@
     var loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
   }
   buf(data.pos, 'p'); buf(data.col, 'c');
+  var bz = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bz); gl.bufferData(gl.ARRAY_BUFFER, data.siz, gl.STATIC_DRAW);
+  var lz = gl.getAttribLocation(prog, 'z'); gl.enableVertexAttribArray(lz); gl.vertexAttribPointer(lz, 1, gl.FLOAT, false, 0, 0);
   var uA = gl.getUniformLocation(prog, 'a'), uT = gl.getUniformLocation(prog, 't'),
       uAsp = gl.getUniformLocation(prog, 'asp'), uSz = gl.getUniformLocation(prog, 'sz');
   gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
