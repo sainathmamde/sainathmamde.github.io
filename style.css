@@ -469,3 +469,4 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .umap3d-cap .sen-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 8px #ff5a3c;margin-right:7px;vertical-align:0}
 .btable-wrap th,.btable-wrap td{white-space:normal;vertical-align:top}
 .btable-wrap td:nth-child(3),.btable-wrap td:nth-child(4){font-variant-numeric:tabular-nums;min-width:150px}
+@media (min-width:980px){.tgrid{grid-template-columns:repeat(4,1fr)}}
