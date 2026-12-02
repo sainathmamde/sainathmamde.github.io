@@ -115,19 +115,19 @@
     <div class="spot spot-agent">
       <div class="spot-text">
         <p class="kicker">Featured tool · Open source · Working prototype</p>
-        <h2>scAgent</h2>
+        <h2>scOmicsAgent</h2>
         <p class="spot-lead">A multi-agent, tool-using LLM system that runs a single-cell RNA-seq analysis from a plain-language goal.</p>
         <p>A planner writes a step plan with acceptance criteria, an executor carries it out with 17 typed tools that follow single-cell best practices (MAD-based QC, doublet detection, five batch-correction methods, resolution scans), a reviewer approves each step against those criteria or sends it back, and a writer produces the report. The reviewer checks invariants the analysis has to satisfy rather than judging output by eye.</p>
         <p>An evaluation harness scores finished runs against published cell labels. On PBMC 3k, Sonnet agents with an Opus reviewer averaged 94.7% ± 0.5% label accuracy over five runs, against 93.8% for the best hand-tuned fixed pipeline. On a held-out human liver atlas published after the models' training cutoff (30,000 cells, 13 types), so the labels can't have been memorized, Opus agents came within a point of the expert baseline's accuracy in 3 of 4 runs and beat it on both accuracy and macro-F1 in one. Each round of fixes came from auditing the agents' traces. It runs on Claude or on open-weight models through an OpenAI-compatible endpoint, and 39 tests plus an offline demo run without an API key.</p>
         <p class="spot-next"><b>Next:</b> recalibrating the reviewer so its approval tracks marker evidence, five or more runs per setup on the liver benchmark, R-backed tools (scDblFinder, Seurat RPCA, SingleR), then multiome and SLURM execution.</p>
         <div class="btns">
           <a class="btn yellow" href="https://github.com/sainathmamde/scagent">View on GitHub</a>
-          <a class="btn ghost" href="projects/scagent.html">How it works</a>
+          <a class="btn ghost" href="projects/scomicsagent.html">How it works</a>
         </div>
       </div>
-      <div class="agent-panel" aria-label="How scAgent works">
+      <div class="agent-panel" aria-label="How scOmicsAgent works">
         <svg class="agent-svg" viewBox="0 0 420 486" role="img" aria-labelledby="agt agd">
-          <title id="agt">How scAgent works</title>
+          <title id="agt">How scOmicsAgent works</title>
           <desc id="agd">A goal and dataset go to the Planner, which writes a plan with acceptance criteria. The Executor runs it with 17 typed tools and passes tool outputs to the read-only Reviewer, which either sends the work back with fixes or approves it. The Writer then produces a report, UMAPs, the processed data and a full trace.</desc>
           <defs>
             <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f4a261"/></marker>
