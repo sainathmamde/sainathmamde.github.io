@@ -18,7 +18,7 @@
 <meta name="description" content="Sainath Mamde builds machine learning and single-cell multi-omic methods to study aging, cellular senescence and gene regulation. PhD candidate, UC San Diego.">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1796947752">
+<link rel="stylesheet" href="style.css?v=1796948097">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -127,9 +127,9 @@
         </div>
       </div>
       <div class="agent-panel" aria-label="How scOmicsAgent works">
-        <svg class="agent-svg" viewBox="0 0 420 486" role="img" aria-labelledby="agt agd">
+        <svg class="agent-svg" viewBox="0 0 420 503" role="img" aria-labelledby="agt agd">
           <title id="agt">How scOmicsAgent works</title>
-          <desc id="agd">A goal and dataset go to the Planner, which writes a plan with acceptance criteria. The Executor runs it with 17 typed tools and passes tool outputs to the read-only Reviewer, which either sends the work back with fixes or approves it. The Writer then produces a report, UMAPs, the processed data and a full trace.</desc>
+          <desc id="agd">A goal and dataset go to the Planner, which writes a plan with acceptance criteria. The Executor runs it with 28 typed tools, cross-checking labels against independent sources, and passes tool outputs to the read-only Reviewer, which scores the result with an evidence scorecard and either sends the work back with fixes or approves it. The Writer then produces a report, UMAPs, the processed data and a full trace.</desc>
           <defs>
             <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f4a261"/></marker>
             <marker id="ahr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker>
@@ -147,23 +147,26 @@
             <line x1="105" y1="136" x2="105" y2="172" stroke="#f4a261" stroke-width="1.6" marker-end="url(#ah)"/>
             <text x="114" y="158" fill="rgba(255,255,255,.55)" font-size="10.5">plan</text>
 
-            <rect x="1" y="176" width="184" height="112" rx="12" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.16)"/>
+            <rect x="1" y="176" width="184" height="129" rx="12" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.16)"/>
             <text x="16" y="201" fill="#fff" font-size="15" font-weight="700">Executor</text>
             <text x="16" y="222" fill="rgba(255,255,255,.72)" font-size="12">28 typed analysis tools</text>
             <text x="16" y="239" fill="rgba(255,255,255,.72)" font-size="12">no free-form code</text>
-            <rect x="16" y="254" width="84" height="20" rx="10" fill="rgba(244,162,97,.16)"/><text x="58" y="268" text-anchor="middle" fill="#f4a261" font-size="10.5">changes data</text>
+            <text x="16" y="256" fill="rgba(255,255,255,.72)" font-size="12">labels cross-checked</text>
+            <rect x="16" y="271" width="84" height="20" rx="10" fill="rgba(244,162,97,.16)"/><text x="58" y="285" text-anchor="middle" fill="#f4a261" font-size="10.5">changes data</text>
 
-            <rect x="235" y="176" width="184" height="112" rx="12" fill="rgba(231,111,81,.1)" stroke="#e76f51" stroke-opacity=".7"/>
+            <rect x="235" y="176" width="184" height="129" rx="12" fill="rgba(231,111,81,.1)" stroke="#e76f51" stroke-opacity=".7"/>
             <text x="250" y="201" fill="#fff" font-size="15" font-weight="700">Reviewer</text>
-            <text x="250" y="222" fill="rgba(255,255,255,.72)" font-size="12">checks criteria and</text>
-            <text x="250" y="239" fill="rgba(255,255,255,.72)" font-size="12">marker evidence</text>
-            <rect x="250" y="254" width="70" height="20" rx="10" fill="rgba(255,255,255,.08)"/><text x="285" y="268" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="10.5">read-only</text>
+            <text x="250" y="222" fill="rgba(255,255,255,.72)" font-size="12">evidence scorecard</text>
+            <text x="250" y="239" fill="rgba(255,255,255,.72)" font-size="12">marker support ≥ 0.90</text>
+            <text x="250" y="256" fill="rgba(255,255,255,.72)" font-size="12">blocking vs advisory</text>
+            <rect x="250" y="271" width="70" height="20" rx="10" fill="rgba(255,255,255,.08)"/><text x="285" y="285" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="10.5">read-only</text>
 
             <line x1="187" y1="208" x2="231" y2="208" stroke="#f4a261" stroke-width="1.6" marker-end="url(#ah)"/>
             <text x="210" y="200" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="10">results</text>
-            <line x1="233" y1="254" x2="189" y2="254" stroke="#e76f51" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ahr)"/>
-            <text x="210" y="272" text-anchor="middle" fill="#e76f51" font-size="10.5" font-weight="700">revise</text>
+            <line x1="233" y1="262" x2="189" y2="262" stroke="#e76f51" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ahr)"/>
+            <text x="210" y="280" text-anchor="middle" fill="#e76f51" font-size="10.5" font-weight="700">revise</text>
 
+            <g transform="translate(0,17)">
             <line x1="327" y1="290" x2="327" y2="326" stroke="#f4a261" stroke-width="1.6" marker-end="url(#ah)"/>
             <text x="336" y="312" fill="rgba(255,255,255,.55)" font-size="10.5">approve</text>
 
@@ -179,6 +182,7 @@
               <rect x="213" y="424" width="102" height="26" rx="13" fill="rgba(255,255,255,.08)"/><text x="264" y="441">processed.h5ad</text>
               <rect x="325" y="424" width="94" height="26" rx="13" fill="rgba(255,255,255,.08)"/><text x="372" y="441">trace.jsonl</text>
             </g>
+          </g>
             <text x="210" y="476" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="10.5">Every model turn, tool call and review verdict is logged</text>
           </g>
         </svg>
