@@ -18,7 +18,7 @@
 <meta name="description" content="A multi-agent, tool-using LLM system that runs single-cell analysis from a plain-language goal, with a planner, executor, reviewer and writer.">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../../style.css?v=1796178641">
+<link rel="stylesheet" href="../../style.css?v=1796947752">
 <link rel="stylesheet" href="../editorial.css?v=1795826831">
 </head>
 <body>
@@ -44,16 +44,16 @@
     <p class="eyebrow">Open source · Working prototype · 2026</p>
     <h1>scOmicsAgent: a multi-agent LLM system for single-cell analysis</h1>
     <p class="au">Formerly scAgent · Python · Claude or open-weight models via an OpenAI-compatible endpoint · Scanpy</p>
-    <div class="btns"><a class="btn yellow" href="https://github.com/sainathmamde/scagent">View on GitHub</a></div>
+    <div class="btns"><a class="btn yellow" href="https://github.com/sainathmamde/scOmicsAgent">View on GitHub</a></div>
   </div>
 </section>
 <div class="wrap">
 <article class="pbody">
   <div class="facts">
     <div class="fact"><b>4</b><span>agents with separate roles</span></div>
-    <div class="fact"><b>17</b><span>typed analysis tools</span></div>
+    <div class="fact"><b>28</b><span>typed analysis tools</span></div>
     <div class="fact"><b>94.7%</b><span>label accuracy on PBMC 3k (± 0.5%, 5 runs)</span></div>
-    <div class="fact"><b>39</b><span>tests, run offline</span></div>
+    <div class="fact"><b>13/13</b><span>good runs approved by the calibrated reviewer</span></div>
   </div>
 
   <h2>The idea</h2>
@@ -62,8 +62,8 @@
   <h2>How it works</h2>
   <ul>
     <li><b>Planner.</b> Looks at a preview of the data, works out the species and mitochondrial gene prefix, and writes a step-by-step plan with acceptance criteria that can actually be checked, such as "keeps at least 70% of cells" or "no cluster under 0.5% of cells".</li>
-    <li><b>Executor.</b> Carries out the plan using 17 typed tools that follow single-cell best practices: MAD-based QC, doublet detection, deviance-based gene selection, batch correction (Harmony, MNN, ComBat, Scanorama or BBKNN, each with a batch-mixing check), resolution scans, and splitting of mixed clusters. It picks thresholds from the observed distributions rather than defaults.</li>
-    <li><b>Reviewer.</b> Has read-only access. It checks every criterion against the exact tool outputs, and can pull a marker table to check whether a label fits the cluster's expression. It either approves or sends the work back with specific fixes, and can run on a different model for a second opinion.</li>
+    <li><b>Executor.</b> Carries out the plan using typed tools that follow single-cell best practices: MAD-based QC, doublet detection, deviance-based gene selection, batch correction (Harmony, MNN, ComBat, Scanorama or BBKNN, each with a batch-mixing check), resolution scans, and splitting of mixed clusters. It picks thresholds from the observed distributions rather than defaults.</li>
+    <li><b>Reviewer.</b> Has read-only access. It scores the result with an evidence scorecard, checks every acceptance criterion against the exact tool outputs, and either approves or sends the work back with specific fixes. It can run on a different model for a second opinion.</li>
     <li><b>Writer.</b> Writes the methods and results using only numbers that appear in the evidence log.</li>
   </ul>
 
@@ -73,7 +73,7 @@
     <li><b>Summaries, not matrices.</b> Tools return quantiles, cluster sizes, silhouette scores and marker lists, the same numbers a person would look at, which keeps the model's context small.</li>
     <li><b>Permissions enforced in code.</b> The reviewer can't change data and the planner and writer can't call tools. That's enforced in the loop, not just written in a prompt.</li>
     <li><b>Full tracing.</b> Every model turn, tool call, result and review verdict is written to a log, so a run can be audited or replayed.</li>
-    <li><b>Testable offline.</b> A scripted stand-in for the model lets all 39 tests, including the whole multi-agent workflow, run without an API key, including a case where the reviewer rejects over-split clusters and the executor fixes them.</li>
+    <li><b>Testable offline.</b> A scripted stand-in for the model lets the whole test suite, including the full multi-agent workflow, run without an API key. A separate regression suite fails if the pipeline's accuracy drifts or a previously fixed failure comes back.</li>
   </ul>
 
   <h2>Benchmark: PBMC 3k</h2>
@@ -91,7 +91,7 @@
   <h2>What the runs showed</h2>
   <ul>
     <li><b>A stronger reviewer makes the system consistent.</b> With an Opus reviewer, all five runs landed between 94.1% and 95.2% accuracy. Sonnet alone averaged a little lower and varied eight times as much, mostly because of one run that mislabeled a cluster.</li>
-    <li><b>The reviewer's verdict doesn't yet predict accuracy.</b> Sonnet reviewing Sonnet rejected three runs that scored 94–95% and approved one that scored 86%. The run Opus rejected had the highest accuracy but lost a rare cell type, which is why its macro-F1 dropped. The reviewer can check thresholds and invariants, but it has no tool to check a label against marker expression yet. That's the next thing I'm adding.</li>
+    <li><b>The reviewer's own judgment didn't predict accuracy.</b> Sonnet reviewing Sonnet rejected three runs that scored 94–95% and approved one that scored 86%. The run Opus rejected had the highest accuracy but lost a rare cell type, which is why its macro-F1 dropped. The reviewer can check thresholds and invariants, but it has no tool to check a label against marker expression yet. That gap led to the scorecard below.</li>
     <li><b>Scoring free-form labels is its own problem.</b> Three runs first scored around 72% only because the agent wrote names like "CD14 Mono". I fixed the scorer to match abbreviations and re-scored the saved runs, and new benchmark cases now give the agents the published label names, with free naming kept as a separate, harder test.</li>
     <li><b>The first run found real bugs.</b> It surfaced three tool bugs, and the reviewer caught the first one: it refused to approve a cluster labelled CD4 T cells whose top markers were ribosomal genes.</li>
   </ul>
@@ -113,12 +113,37 @@
     <li><b>On unseen data, the executor's model matters most.</b> Opus agents came within a point of the baseline's accuracy in 3 of 4 runs, and one run beat it on both accuracy and macro-F1. Sonnet mostly stayed 4–10 points below, even though it was enough on PBMC 3k.</li>
     <li><b>Reading the traces drove every fix.</b> The logs showed round-1 agents lowering the resolution until they had one cluster per expected cell type (one run called the clustering tool 38 times), every run reaching for a blood-cell marker panel first, and Opus inventing labels outside the allowed 13. Each of those became a tool or prompt change.</li>
     <li><b>Better clustering doesn't guarantee better labels.</b> In round 1 the agents' clusters matched the published groups better than the baseline's, but accuracy was lower, because one label per cluster loses the minority type when a cluster mixes two. Letting agents split mixed clusters fixed most of that.</li>
-    <li><b>The reviewer is now too strict.</b> It approved none of the 15 liver runs, including the one that beat the baseline, so its approval needs recalibrating against marker evidence.</li>
+    <li><b>The reviewer was too strict.</b> Its own judgment approved none of the 15 liver runs, including the one that beat the baseline. That led to the evidence-based scorecard described below.</li>
     <li><b>The scoring had a gap.</b> One run ended with no labels and had been left out of the averages, which made them look better. Unlabeled runs now score zero.</li>
   </ul>
 
+  <h2>An evidence-based reviewer</h2>
+  <p>Those runs showed that an LLM reviewer's judgment didn't track accuracy, so the reviewer now decides from a scorecard. Problems are split into blocking ones, where the labels are likely wrong, and advisory ones that are worth fixing but no reason to reject. A label only counts as supported if its markers are detected and enriched in its cluster and fit at least as well as any other cell type's. The reviewer approves when nothing is blocking, unless it finds a specific error the scorecard missed.</p>
+  <p>I calibrated the threshold offline on all 27 saved runs from both benchmarks, counting a run as good if its accuracy was within 2 points of that dataset's baseline:</p>
+  <div class="tablewrap"><table class="btable">
+    <thead><tr><th>Approval rule</th><th>Balanced accuracy</th><th>Good runs approved</th><th>Bad runs rejected</th></tr></thead>
+    <tbody>
+      <tr><td>LLM judgment (before)</td><td>0.657</td><td>5 / 13</td><td>13 / 14</td></tr>
+      <tr><td>Scorecard, marker support ≥ 0.80</td><td>0.714</td><td>13 / 13</td><td>6 / 14</td></tr>
+      <tr class="hl"><td>Scorecard, marker support ≥ 0.90 (default)</td><td>0.857</td><td>13 / 13</td><td>10 / 14</td></tr>
+    </tbody>
+  </table></div>
+  <p>The share of cells with marker-backed labels tracks accuracy closely (Spearman ρ = 0.88). Two caveats: the threshold was chosen on these same runs, so new runs are the real test, and marker support can't catch clusters that mix types differently from the published annotation. One PBMC run had 100% marker support at 86% accuracy.</p>
+
+  <h2>Beyond a single run</h2>
+  <ul>
+    <li><b>Several lines of evidence for labels.</b> The executor can check its labels against PanglaoDB marker enrichment, label transfer from an independent labelled reference, and CellTypist, then compare them cluster by cluster. With no tissue hint, the PanglaoDB check ranks the right cell type first for 7 of 9 PBMC clusters, and label transfer between halves of PBMC 3k gets 94% of cells right.</li>
+    <li><b>A failure taxonomy.</b> Twelve known failure classes, such as falling back to a default marker panel, reloading data, inventing labels or thrashing over clustering, are detected automatically from run traces.</li>
+    <li><b>A label-free reward.</b> Runs are scored without ground truth from marker support, cluster stability, resolved share and batch mixing, which makes best-of-N selection between runs possible.</li>
+    <li><b>Trap tests.</b> A trap suite plants artifact clusters next to a real rare cell state, to check that the agents keep the real one and flag the fake ones.</li>
+    <li><b>An MCP server.</b> All the tools are exposed over MCP, so Claude Desktop, Claude Code or any other MCP client can run an analysis step by step with the same checks the agents use.</li>
+  </ul>
+
+  <h2>Senescence mode</h2>
+  <p>A separate mode runs <a href="https://github.com/sainathmamde/SenLearner">SenLearner</a> on already-annotated data to find senescent cells in each cell type. Because SenLearner's training labels come from a signature score, high cross-validated AUC only shows the model can relearn its own labels, so the reviewer is told never to cite it. Instead, calls are accepted only if they pass checks the labels can't contain: more calls in old than young samples, held-out senescence genes higher in called cells, calls spread across samples, no QC confound and no proliferation. In the tests, a trap dataset whose "senescent" cells are really low-quality cells still gets a cross-validated AUC above 0.9, and the validation step rejects it.</p>
+
   <h2>Where it's going</h2>
-  <p>Next: recalibrating the reviewer so its approval tracks marker evidence, five or more Opus runs on the liver benchmark for a stable estimate, R-backed tools (scDblFinder, Seurat RPCA, SingleR), a cross-agent comparison on scBench, benchmarks on annotations from my own published datasets, and then multiome and SLURM execution.</p>
+  <p>Next: testing the calibrated reviewer on new runs it wasn't tuned on, more held-out datasets, R-backed tools (scDblFinder, Seurat RPCA, SingleR), multiome tools so the agents can handle snATAC, and running tools as SLURM jobs on a cluster.</p>
 
   <h2>Why I'm building it</h2>
   <p>Most of my PhD has been single-cell multi-omics analysis at scale, and a lot of that work is careful, repetitive decision-making. I wanted to see how far a set of agents with clear roles, real tools and a strict reviewer can take that, and where they still need a person.</p>

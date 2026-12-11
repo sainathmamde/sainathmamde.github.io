@@ -18,7 +18,7 @@
 <meta name="description" content="Sainath Mamde builds machine learning and single-cell multi-omic methods to study aging, cellular senescence and gene regulation. PhD candidate, UC San Diego.">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1796178641">
+<link rel="stylesheet" href="style.css?v=1796947752">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -117,11 +117,12 @@
         <p class="kicker">Featured tool · Open source · Working prototype</p>
         <h2>scOmicsAgent</h2>
         <p class="spot-lead">A multi-agent, tool-using LLM system that runs a single-cell RNA-seq analysis from a plain-language goal.</p>
-        <p>A planner writes a step plan with acceptance criteria, an executor carries it out with 17 typed tools that follow single-cell best practices (MAD-based QC, doublet detection, five batch-correction methods, resolution scans), a reviewer approves each step against those criteria or sends it back, and a writer produces the report. The reviewer checks invariants the analysis has to satisfy rather than judging output by eye.</p>
-        <p>An evaluation harness scores finished runs against published cell labels. On PBMC 3k, Sonnet agents with an Opus reviewer averaged 94.7% ± 0.5% label accuracy over five runs, against 93.8% for the best hand-tuned fixed pipeline. On a held-out human liver atlas published after the models' training cutoff (30,000 cells, 13 types), so the labels can't have been memorized, Opus agents came within a point of the expert baseline's accuracy in 3 of 4 runs and beat it on both accuracy and macro-F1 in one. Each round of fixes came from auditing the agents' traces. It runs on Claude or on open-weight models through an OpenAI-compatible endpoint, and 39 tests plus an offline demo run without an API key.</p>
-        <p class="spot-next"><b>Next:</b> recalibrating the reviewer so its approval tracks marker evidence, five or more runs per setup on the liver benchmark, R-backed tools (scDblFinder, Seurat RPCA, SingleR), then multiome and SLURM execution.</p>
+        <p>A planner writes a step plan with acceptance criteria, an executor carries it out with 28 typed tools that follow single-cell best practices, a reviewer approves each step or sends it back, and a writer produces the report. The reviewer decides from an evidence scorecard rather than by eye: a label only counts if its markers are detected and enriched in its cluster. Calibrated on 27 runs with known accuracy, the scorecard approves 13 of 13 good runs and rejects 10 of 14 bad ones, where the model's own judgment approved only 5 of 13.</p>
+        <p>An evaluation harness scores finished runs against published cell labels. On PBMC 3k, Sonnet agents with an Opus reviewer averaged 94.7% ± 0.5% label accuracy over five runs, against 93.8% for the best hand-tuned fixed pipeline. On a held-out human liver atlas published after the models' training cutoff (30,000 cells, 13 types), Opus agents came within a point of the expert baseline's accuracy in 3 of 4 runs and beat it on both accuracy and macro-F1 in one.</p>
+        <p>It also cross-checks labels against PanglaoDB, label transfer and CellTypist, detects 12 known failure classes from run traces, scores runs with a label-free reward, and exposes its tools as an MCP server. A senescence mode built on SenLearner only accepts calls that pass checks the training labels can't fake. It runs on Claude or open-weight models, with an offline test suite and a regression suite.</p>
+        <p class="spot-next"><b>Next:</b> testing the calibrated reviewer on new runs it wasn't tuned on, multiome tools for snATAC, and running tools as SLURM jobs on a cluster.</p>
         <div class="btns">
-          <a class="btn yellow" href="https://github.com/sainathmamde/scagent">View on GitHub</a>
+          <a class="btn yellow" href="https://github.com/sainathmamde/scOmicsAgent">View on GitHub</a>
           <a class="btn ghost" href="projects/scomicsagent.html">How it works</a>
         </div>
       </div>
@@ -148,7 +149,7 @@
 
             <rect x="1" y="176" width="184" height="112" rx="12" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.16)"/>
             <text x="16" y="201" fill="#fff" font-size="15" font-weight="700">Executor</text>
-            <text x="16" y="222" fill="rgba(255,255,255,.72)" font-size="12">17 typed analysis tools</text>
+            <text x="16" y="222" fill="rgba(255,255,255,.72)" font-size="12">28 typed analysis tools</text>
             <text x="16" y="239" fill="rgba(255,255,255,.72)" font-size="12">no free-form code</text>
             <rect x="16" y="254" width="84" height="20" rx="10" fill="rgba(244,162,97,.16)"/><text x="58" y="268" text-anchor="middle" fill="#f4a261" font-size="10.5">changes data</text>
 
@@ -184,7 +185,7 @@
         <div class="agent-stats">
           <div><b>94.7%</b><span>label accuracy, PBMC 3k (± 0.5%, 5 runs)</span></div>
           <div><b>3 of 4</b><span>held-out liver runs within a point of the expert baseline</span></div>
-          <div><b>39</b><span>tests, run offline</span></div>
+          <div><b>13/13</b><span>good runs approved by the calibrated reviewer</span></div>
         </div>
       </div>
     </div>
