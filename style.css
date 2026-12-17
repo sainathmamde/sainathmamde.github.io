@@ -762,3 +762,10 @@ h1 .hl{padding-right:.12em;margin-right:-.06em}
 @media (max-width:900px){.howstrip{grid-template-columns:1fr}.howstrip .hs:after{display:none}.qgrid{grid-template-columns:1fr}.publine{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.publine{grid-template-columns:1fr}}
 .sl-svg{display:block;width:100%;height:auto}
+/* SenLearner diagram on phones: same figure, swipe sideways */
+@media (max-width:900px){
+  .spot-fig:has(.sl-svg),.sl-fig:has(.sl-svg){display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;margin-top:14px;scroll-snap-type:x proximity}
+  .spot-fig .sl-svg,.sl-fig .sl-svg{width:auto;min-width:880px;height:auto}
+  .pipe-m{display:none!important}
+  .spot-fig:has(.sl-svg):after,.sl-fig:has(.sl-svg):after{content:"Swipe to see all five steps →";display:block;font-size:12px;opacity:.6;padding:8px 2px 0;position:sticky;left:0}
+}
