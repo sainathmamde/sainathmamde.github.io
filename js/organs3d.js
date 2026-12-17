@@ -30,7 +30,7 @@
   var C = {
     hep: hex('#49c1b3'), endo: hex('#4d6fa8'), stel: hex('#4d6fa8'), chol: hex('#4d6fa8'), mye: hex('#ffbe0b'), lym: hex('#ffbe0b'),
     sen: hex('#ff4b2b'), grey: hex('#6b6680'),
-    neu: hex('#a58bf0'), ast: hex('#49c1b3'), oli: hex('#4d6fa8'), mic: hex('#ffbe0b'), mono: hex('#ff4b2b'), ves: hex('#b8324a'), shell: hex('#8a84a8'), lsh: hex('#b06a5e')
+    neu: hex('#a58bf0'), ast: hex('#49c1b3'), oli: hex('#4d6fa8'), mic: hex('#ffbe0b'), mono: hex('#ff4b2b'), mdm: hex('#fff176'), ves: hex('#b8324a'), shell: hex('#8a84a8'), lsh: hex('#b06a5e')
   };
 
   /* ---------- shapes ---------- */
@@ -184,19 +184,19 @@
     if (br === 'shell') return [p.bp, C.shell, 0.2, 0.9];
     if (br === 'ctx') return [p.bp, C.neu, 0.4, 1.0];
     if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
-    if (br === 'mono') return [p.bv, C.mono, 0.9, 1.1];
+    if (br === 'mono') return [p.bv, C.mono, 1, 1.35];
     var c = { neu: C.neu, ast: C.ast, astLost: C.ast, oli: C.oli, mic: C.mic, micLost: C.mic }[br];
-    return [p.bp, c, br === 'neu' ? 0.85 : 0.9, br === 'mic' || br === 'micLost' ? 1.4 : 1.1];
+    return [p.bp, c, br === 'neu' ? 0.85 : 0.9, br === 'mic' || br === 'micLost' ? 1.15 : 1.1];
   });
   V[3] = view(function (p) { // aging hippocampus, old state
     var br = p.br;
     if (br === 'shell') return [p.bp, C.shell, 0.2, 0.9];
     if (br === 'ctx') return [p.bp, C.neu, 0.4, 1.0];
     if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
-    if (br === 'mono') return [p.bp, C.mono, 1, 1.4];
+    if (br === 'mono') return [p.bp, C.mdm, 1, 2.7];
     if (br === 'astLost' || br === 'micLost') return [p.bp, br === 'astLost' ? C.ast : C.mic, 0, 0];
     var c = { neu: C.neu, ast: C.ast, oli: C.oli, mic: C.mic }[br];
-    return [p.bp, c, br === 'neu' ? 0.85 : 0.9, br === 'mic' ? 1.4 : 1.1];
+    return [p.bp, c, br === 'neu' ? 0.85 : 0.9, br === 'mic' ? 1.15 : 1.1];
   });
   V[4] = view(function (p) { // SenLearner on the old liver
     if (p.lr === 'hepLost') return [p.lp, C.grey, 0, 0];
@@ -233,10 +233,10 @@
     if (br === 'shell') return [p.bp, C.shell, 0.2, 0.9];
     if (br === 'ctx') return [p.bp, C.neu, 0.4, 1.0];
     if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
-    if (br === 'mono') return [p.bv, C.mono, 0.9, 1.1];
+    if (br === 'mono') return [[p.bv[0] + (p.bp[0] - p.bv[0]) * 0.55, p.bv[1] + (p.bp[1] - p.bv[1]) * 0.55, p.bv[2] + (p.bp[2] - p.bv[2]) * 0.55], C.mono, 1, 1.6];
     if (br === 'astLost') return [p.bp, C.ast, 0, 0];
     var c = { neu: C.neu, ast: C.ast, oli: C.oli, mic: C.mic, micLost: C.mic }[br];
-    return [p.bp, c, br === 'neu' ? 0.85 : 0.9, br === 'mic' || br === 'micLost' ? 1.4 : 1.1];
+    return [p.bp, c, br === 'neu' ? 0.85 : 0.9, br === 'mic' || br === 'micLost' ? 1.15 : 1.1];
   });
 
   var mkr = rng(515);
@@ -364,7 +364,7 @@
   var BASE = { chrom: 0, liver: 0, brain: 0.55, agent: 0.3, sen: 0 };
   var LEG = {
     liver: '<span><i style="background:#49c1b3"></i>hepatocytes</span><span><i style="background:#ffbe0b"></i>immune cells</span><span><i style="background:#4d6fa8"></i>other liver cells</span><span><i style="background:#ff4b2b"></i>senescent</span>',
-    brain: '<span><i style="background:#a58bf0"></i>neurons</span><span><i style="background:#49c1b3"></i>astrocytes</span><span><i style="background:#ffbe0b"></i>microglia</span><span><i style="background:#ff4b2b"></i>monocyte-derived</span>',
+    brain: '<span><i style="background:#49c1b3"></i>astrocytes</span><span><i style="background:#ffbe0b"></i>resident microglia</span><span><i style="background:#ff4b2b"></i>blood monocytes</span><span><i class="big" style="background:#fff176"></i>monocyte-derived microglia</span>',
     agent: '<span><i style="background:#8a84a8"></i>cells</span><span><i style="background:#ff4b2b"></i>fails quality control</span>',
     agent3: '<span><i style="background:linear-gradient(90deg,#49c1b3,#ffbe0b,#3a86ff,#8f6cf0)"></i>clusters, each a different color</span>',
 chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style="background:#f07d1a"></i>acetyl marks</span><span><i style="background:#e9e6f2"></i>methylation</span><span><i style="background:#6a4fb3"></i>RNA polymerase</span>',
