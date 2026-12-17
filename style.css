@@ -682,3 +682,7 @@ html{scroll-behavior:smooth}
 .story-labels.chrom span{background:rgba(12,10,18,.8);font-size:12.5px;padding:4px 10px}
 .story-labels.chrom span.teal{background:#1f8f83}.story-labels.chrom span.red{background:#d2452b}
 .story-frame.chrom-on .story-hud{opacity:0}
+
+.story-frame .story-chrom{position:absolute;left:12px;top:76px;width:calc(100% - 24px);height:calc(100% - 140px);opacity:0;transition:opacity .45s;pointer-events:none}
+.story-frame.chrom-on canvas:not(.story-chrom){opacity:0}
+.story-frame.chrom-on .story-chrom{opacity:1}

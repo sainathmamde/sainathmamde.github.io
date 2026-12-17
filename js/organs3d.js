@@ -367,7 +367,7 @@
     brain: '<span><i style="background:#a58bf0"></i>neurons</span><span><i style="background:#49c1b3"></i>astrocytes</span><span><i style="background:#ffbe0b"></i>microglia</span><span><i style="background:#ff4b2b"></i>monocyte-derived</span>',
     agent: '<span><i style="background:#8a84a8"></i>cells</span><span><i style="background:#ff4b2b"></i>fails quality control</span>',
     agent3: '<span><i style="background:linear-gradient(90deg,#49c1b3,#ffbe0b,#3a86ff,#8f6cf0)"></i>clusters, each a different color</span>',
-    chrom: '<span><i style="background:#b98cf0"></i>DNA</span><span><i style="background:#2bb3c0"></i>histones</span><span><i style="background:#ff9a3c"></i>acetyl marks</span><span><i style="background:#f2f2f2"></i>methyl groups</span>',
+chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style="background:#f07d1a"></i>acetyl marks</span><span><i style="background:#e9e6f2"></i>methylation</span><span><i style="background:#6a4fb3"></i>RNA polymerase</span>',
     gene: '<span><i style="background:#49c1b3"></i>open chromatin</span><span><i style="background:#ffbe0b"></i>active mark</span><span><i style="background:#a58bf0"></i>methylated CpG</span><span><i style="background:#ff5a3c"></i>stress factor sites</span>',
     net: '<span><i style="background:#7fb1e0"></i>closes in senescent cells</span><span><i style="background:#ff6a4d"></i>opens in senescent cells</span><span><i style="background:#666"></i>edges: ABC enhancer–gene links</span>',
     marker: '<span><i style="background:#fde725"></i>p16 detected</span><span><i style="background:#3b528b"></i>not detected</span>',
@@ -521,6 +521,101 @@
     });
     netEl.innerHTML = svg + '</svg>';
   }
+
+  /* ---------- chromatin illustration (clean, BioRender-like) ----------
+     One DNA fibre with two genes: a liver identity gene (top) and a stress-response gene (bottom).
+     Open = nucleosomes slide aside, the enhancer and promoter are bound, RNA polymerase makes RNA.
+     c = 0 young (liver gene open, stress gene closed) ... c = 1 old (the reverse). */
+  var chEl = root.querySelector('.story-chrom'), chCtx = chEl ? chEl.getContext('2d') : null, chLast = -1;
+  var NAVY = '#2e2a72', FONT = 'Inter, Helvetica, Arial, sans-serif';
+  function ss(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function rr(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+  function tag(c, x, y, txt, fill, stroke, col, a, rot) {
+    if (a <= 0.01) return; c.save(); c.globalAlpha = a; c.translate(x, y); c.rotate(rot || 0);
+    c.font = '600 14px ' + FONT; var w = c.measureText(txt).width + 22;
+    rr(c, -w / 2, -13, w, 26, 13); c.fillStyle = fill; c.fill(); c.lineWidth = 2; c.strokeStyle = stroke; c.stroke();
+    c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, 0, 1); c.restore();
+  }
+  function nucleosome(c, x, y, tilt, s) {
+    c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s);
+    var w = 26, h = 40;
+    // body
+    c.fillStyle = '#2a9bb4'; rr(c, -w / 2, -h / 2, w, h, 6); c.fill();
+    // back cap shading + front face
+    var g = c.createLinearGradient(-w / 2, 0, w / 2, 0); g.addColorStop(0, '#1d7f96'); g.addColorStop(0.5, '#33b0c8'); g.addColorStop(1, '#5fd0e0');
+    c.fillStyle = g; c.beginPath(); c.ellipse(w / 2, 0, 9, h / 2, 0, 0, 6.2832); c.fill();
+    c.fillStyle = '#7ee0ec'; c.beginPath(); c.ellipse(w / 2, 0, 6, h / 2 - 4, 0, 0, 6.2832); c.fill();
+    // two DNA wraps
+    c.strokeStyle = NAVY; c.lineWidth = 3;
+    [-5, 4].forEach(function (dx) { c.beginPath(); c.ellipse(dx, 0, 4, h / 2 + 1, 0, -Math.PI / 2, Math.PI / 2); c.stroke(); });
+    c.restore();
+  }
+  function lolli(c, x, y, col, a, label) {
+    if (a <= 0.01) return; c.globalAlpha = a; c.strokeStyle = '#5a5470'; c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + 4, y - 16); c.stroke();
+    c.fillStyle = col; c.beginPath(); c.arc(x + 4, y - 19, 5, 0, 6.2832); c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(0,0,0,.25)'; c.stroke();
+    if (label) { c.fillStyle = '#3a3450'; c.font = '700 9px ' + FONT; c.textAlign = 'center'; c.fillText(label, x + 4, y - 28); }
+    c.globalAlpha = 1;
+  }
+  function polII(c, x, y, a) {
+    if (a <= 0.01) return; c.save(); c.globalAlpha = a; c.translate(x, y);
+    c.fillStyle = '#6a4fb3'; c.beginPath();
+    c.moveTo(-26, -6); c.bezierCurveTo(-30, -30, -6, -36, 4, -26); c.bezierCurveTo(10, -34, 24, -30, 22, -16);
+    c.bezierCurveTo(32, -8, 30, 14, 16, 22); c.bezierCurveTo(6, 34, -18, 32, -24, 18); c.bezierCurveTo(-32, 10, -30, 0, -26, -6); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.ellipse(6, 2, 7, 4, 0, 0, 6.2832); c.fill();
+    c.restore();
+  }
+  function tfComplex(c, x, y, cols, a, lab) {
+    if (a <= 0.01) return; c.save(); c.globalAlpha = a;
+    [[-16, 6, 17, 0], [6, -8, 19, 1], [18, 12, 16, 2], [-2, 18, 15, 3]].forEach(function (b) {
+      var g = c.createRadialGradient(x + b[0] - 5, y + b[1] - 6, 2, x + b[0], y + b[1], b[2]);
+      g.addColorStop(0, cols[b[3]][0]); g.addColorStop(1, cols[b[3]][1]); c.fillStyle = g;
+      c.beginPath(); c.arc(x + b[0], y + b[1], b[2], 0, 6.2832); c.fill();
+    });
+    c.restore(); tag(c, x + 2, y - 40, lab, cols[1][1], cols[1][1], '#fff', a);
+  }
+  function region(c, y, o, title, tfLab, tfCols, onCol) {
+    var x0 = 110, x1 = 900, N = 9, sh = ss(o);
+    c.font = '700 17px ' + FONT; c.fillStyle = '#1e1b2e'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(title, x0, y - 92);
+    tag(c, x0 + c.measureText(title).width + 52, y - 98, sh > 0.5 ? 'gene on' : 'gene off', sh > 0.5 ? onCol : '#e9e7ef', sh > 0.5 ? onCol : '#cfcbdc', sh > 0.5 ? '#fff' : '#4a4560', 1);
+    // enhancer & promoter elements (exposed when open)
+    tag(c, 190, y + 34, 'Enhancer', '#fbf1d9', '#c9a35a', '#6b5320', 0.25 + 0.75 * sh, 0.15);
+    tag(c, 330, y + 34, 'Promoter', '#e8f5dc', '#7fae5a', '#3d5c25', 0.25 + 0.75 * sh, -0.1);
+    tfComplex(c, 250, y - 32, tfCols, ss((o - 0.45) / 0.45), tfLab);
+    // RNA polymerases with RNA
+    [420, 500].forEach(function (px, k) {
+      var a = ss((o - 0.2 - k * 0.1) / 0.6);
+      polII(c, px, y - 2, a);
+      if (a > 0.01) { c.globalAlpha = a; c.strokeStyle = '#d0453c'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(px + 4, y - 30);
+        for (var t = 0; t <= 1.001; t += 0.1) c.lineTo(px + 4 + t * 40 * a, y - 30 - t * 55 * a + 4 * Math.sin(t * 9)); c.stroke(); c.globalAlpha = 1; }
+    });
+    if (sh > 0.5) { c.globalAlpha = (sh - 0.5) * 2; c.fillStyle = '#d0453c'; c.font = '600 14px ' + FONT; c.fillText('RNA', 540, y - 80); c.globalAlpha = 1; }
+    // nucleosomes: compact zigzag over the promoter when closed, spread out downstream when open
+    for (var i = 0; i < N; i++) {
+      var cx = 175 + i * 46, cy = y + (i % 2 ? -18 : 18), ox = 600 + i * 36, oy = y;
+      var x = cx + (ox - cx) * sh, yy = cy + (oy - cy) * sh, tilt = (1 - sh) * (i % 2 ? -0.5 : 0.5);
+      nucleosome(c, x, yy, tilt, 0.95);
+      if (i < 3) lolli(c, x - 4, yy - 18, '#f07d1a', sh, 'Ac');
+      if (i % 3 === 1) lolli(c, x + 6, yy - 18, '#ffffff', 1 - sh, 'Me');
+    }
+  }
+  function drawChrom(cv2) {
+    if (!chCtx) return;
+    var b = chEl.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    if (chEl.width !== Math.round(b.width * d)) { chEl.width = Math.round(b.width * d); chEl.height = Math.round(b.height * d); chLast = -1; }
+    if (Math.abs(cv2 - chLast) < 0.003) return; chLast = cv2;
+    var c = chCtx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, chEl.width, chEl.height);
+    var S = Math.min(b.width / 1000, b.height / 620);
+    c.setTransform(d * S, 0, 0, d * S, d * (b.width - 1000 * S) / 2, d * (b.height - 620 * S) / 2);
+    // light figure panel
+    c.fillStyle = '#f6f8fb'; rr(c, 10, 10, 980, 600, 22); c.fill();
+    // DNA fibre: in from the left, along the top gene, loop down on the right, back along the bottom gene
+    var yT = 220, yB = 480;
+    c.strokeStyle = NAVY; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath();
+    c.moveTo(40, yT); c.lineTo(900, yT); c.bezierCurveTo(985, yT, 985, yB, 900, yB); c.lineTo(40, yB); c.stroke();
+    region(c, yT, 1 - cv2, 'Liver identity gene', 'HNF4A', [['#a9f0dc', '#2fae8c'], ['#7fd7c4', '#14836b'], ['#b9e9f5', '#3a9fbd'], ['#9fd1c0', '#2b7d6a']], '#1f8f83');
+    region(c, yB, cv2, 'Stress-response gene', 'AP-1', [['#ffc2b5', '#e0573d'], ['#ff9f8a', '#c0331d'], ['#ffd2a8', '#e08a3d'], ['#f5b3c0', '#c4486a']], '#d2452b');
+  }
   function fromScroll() {
     var mid = window.innerHeight * (small ? 0.68 : 0.5), i, k = 0, t = 0;
     var cs = stops.map(function (s) { var r = s.getBoundingClientRect(); return r.top + r.height / 2; });
@@ -546,8 +641,8 @@
     var lon = near.dataset.l === 'agent2' && tt > 0.4 || (sa.dataset.l === 'agent2' && sb.dataset.l === 'agent2');
     lab.classList.toggle('on', !!(near.dataset.l === 'agent2'));
     hudUpdate(key, sa, sb, tt, near);
-    var con = near.dataset.l === 'chrom'; clab.classList.toggle('on', con); frame.classList.toggle('chrom-on', con);
-    if (con) { var cst = +(near.dataset.c || 0); clabs.forEach(function (l) { l.el.style.display = l.st === cst ? '' : 'none'; }); }
+    var con = near.dataset.l === 'chrom'; frame.classList.toggle('chrom-on', con);
+    if (con) { var ca = sa.dataset.c != null ? +sa.dataset.c : 0, cb = sb.dataset.c != null ? +sb.dataset.c : ca; drawChrom(ca + (cb - ca) * tt); }
     var non = near.dataset.net != null;
     frame.classList.toggle('net-on', non);
     if (non) { var na2 = sa.dataset.net != null ? +sa.dataset.net : 0, nb2 = sb.dataset.net != null ? +sb.dataset.net : na2; drawNet(na2 + (nb2 - na2) * tt); }
