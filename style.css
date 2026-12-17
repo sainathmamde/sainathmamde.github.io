@@ -761,3 +761,4 @@ h1 .hl{padding-right:.12em;margin-right:-.06em}
 .publine span{font-size:12.5px;color:var(--muted)}
 @media (max-width:900px){.howstrip{grid-template-columns:1fr}.howstrip .hs:after{display:none}.qgrid{grid-template-columns:1fr}.publine{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.publine{grid-template-columns:1fr}}
+.sl-svg{display:block;width:100%;height:auto}
