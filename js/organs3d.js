@@ -292,6 +292,7 @@
     agent: '<span><i style="background:#8a84a8"></i>cells</span><span><i style="background:#ff4b2b"></i>fails quality control</span>',
     agent3: '<span><i style="background:linear-gradient(90deg,#49c1b3,#ffbe0b,#3a86ff,#8f6cf0)"></i>clusters, each a different color</span>',
     gene: '<span><i style="background:#49c1b3"></i>open chromatin</span><span><i style="background:#ffbe0b"></i>active mark</span><span><i style="background:#a58bf0"></i>methylated CpG</span><span><i style="background:#ff5a3c"></i>stress factor sites</span>',
+    net: '<span><i style="background:#7fb1e0"></i>closes in senescent cells</span><span><i style="background:#ff6a4d"></i>opens in senescent cells</span><span><i style="background:#666"></i>edges: ABC enhancer–gene links</span>',
     agent2: '<span><i class="ok">✓</i>label backed by its markers</span>'
   };
   function zoomOf(v) { return v <= 1 || v === 4 || v === 9 || v === 10 ? 0.86 : (v <= 3 || v === 11) ? 0.9 : (small ? 0.8 : 0.88); }
@@ -379,6 +380,67 @@
     });
     tracks.innerHTML = svg + '</svg>';
   }
+
+  /* gene regulatory network: hepatocyte senescence DARs (closing vs opening), from the liver study */
+  var netEl = root.querySelector('.story-net'), nLast = -1, NET = null;
+  function buildNet() {
+    var hubs = {
+      HNF4a: [330, 330, '#d0453c', 0], PPARa: [210, 320, '#2a5b86', 0], CEBP: [200, 150, '#b8964a', 0],
+      AP1: [610, 320, '#d0453c', 1], STAT1: [740, 210, '#2d7a5f', 1], IRF1: [870, 240, '#2a5b86', 1], NFkB: [880, 420, '#b8964a', 1], p53: [720, 470, '#6b4c9a', 1]
+    };
+    var E = {
+      HNF4a: ['Gsta3', 'Msh3', 'Cyp2c67', 'Akr1c14', 'Hao1', 'Car5a', 'Cyp2c38', 'Mgst1', 'Ddah1', 'Ces3a', 'Car3'],
+      PPARa: ['Adipor2', 'Fam13a', 'Adh4', 'Car3', 'Hao1', 'Gm4756', 'Ddah1'],
+      CEBP: ['Aldh1a1', 'Bbox1', 'Gm4756', 'Adh4'],
+      AP1: ['Epha2', 'Nr2f6', 'Trf', 'Ctsa', 'Krt18', 'Mt2', 'Mt1', 'Cdkn1a', 'Eif2ak3', 'Il18', 'Fetub'],
+      STAT1: ['Clu', 'Bcl3', 'Il18', 'Serpina1d', 'Iigp1', 'Irgm2', 'Parp14', 'Fgg', 'Tgm2'],
+      IRF1: ['Hp', 'Rnf213', 'Irgm2', 'Parp14', 'Iigp1'],
+      NFkB: ['Abhd2', 'Map3k1', 'Tgm2', 'Fgg'],
+      p53: ['Cdkn1a', 'Cyp2d10', 'Pml', 'Actb', 'Mt1']
+    };
+    var SHOW = { Cdkn1a: 1, Il18: 1, Bcl3: 1, Mt1: 1, Clu: 1, Pml: 1, Map3k1: 1, Krt18: 1, Cyp2c38: 1, Hao1: 1, Car3: 1, Aldh1a1: 1, Adh4: 1, Gsta3: 1, Cyp2c67: 1, Ces3a: 1 };
+    var tg = {}, rr = rng(91);
+    Object.keys(E).forEach(function (h) { E[h].forEach(function (t, i) { (tg[t] = tg[t] || []).push(h); }); });
+    var cnt = {};
+    var nodes = Object.keys(tg).map(function (t) {
+      var hs = tg[t], x = 0, y = 0;
+      hs.forEach(function (h) { x += hubs[h][0]; y += hubs[h][1]; }); x /= hs.length; y /= hs.length;
+      if (hs.length === 1) {
+        var h = hs[0], n = E[h].length, idx = (cnt[h] = (cnt[h] || 0) + 1) - 1, side = hubs[h][3];
+        var cx = side ? 760 : 250, cy = 320, base = Math.atan2(hubs[h][1] - cy, hubs[h][0] - cx);
+        var ang = base + (idx / Math.max(1, n - 1) - 0.5) * 3.4, r = 105 + (idx % 2) * 55 + rr() * 15;
+        x = hubs[h][0] + Math.cos(ang) * r; y = hubs[h][1] + Math.sin(ang) * r * 0.85;
+      } else { x += (rr() - 0.5) * 50; y += (rr() - 0.5) * 50 + 30; }
+      x = Math.max(30, Math.min(970, x)); y = Math.max(70, Math.min(560, y));
+      return { t: t, x: x, y: y, hs: hs, side: hubs[hs[0]][3] };
+    });
+    NET = { hubs: hubs, nodes: nodes, show: SHOW };
+  }
+  function drawNet(g) {
+    if (!NET) buildNet();
+    if (Math.abs(g - nLast) < 0.004) return; nLast = g;
+    var H = NET.hubs, svg = '<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">';
+    var wL = 1 - g, wR = g;
+    svg += '<text x="250" y="40" text-anchor="middle" class="nh" opacity="' + (0.4 + 0.6 * wL).toFixed(2) + '">Liver identity program</text>';
+    svg += '<text x="760" y="40" text-anchor="middle" class="nh" opacity="' + (0.4 + 0.6 * wR).toFixed(2) + '">Stress and senescence program</text>';
+    NET.nodes.forEach(function (n) {
+      n.hs.forEach(function (h) {
+        var w = H[h][3] ? wR : wL, col = H[h][3] ? '#ff6a4d' : '#7fb1e0';
+        svg += '<path d="M' + H[h][0] + ',' + H[h][1] + ' Q' + ((H[h][0] + n.x) / 2 + 20) + ',' + ((H[h][1] + n.y) / 2 - 20) + ' ' + n.x.toFixed(1) + ',' + n.y.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + (0.6 + 3 * w).toFixed(2) + '" stroke-opacity="' + (0.12 + 0.6 * w).toFixed(2) + '"/>';
+      });
+    });
+    NET.nodes.forEach(function (n) {
+      var w = n.side ? wR : wL;
+      svg += '<circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + (5 + 3 * w).toFixed(1) + '" fill="' + (n.side ? '#ff6a4d' : '#7fb1e0') + '" fill-opacity="' + (0.25 + 0.75 * w).toFixed(2) + '"/>';
+      if (NET.show[n.t]) svg += '<text x="' + n.x.toFixed(1) + '" y="' + (n.y - 12).toFixed(1) + '" text-anchor="middle" class="ng" opacity="' + (0.3 + 0.7 * w).toFixed(2) + '">' + n.t + '</text>';
+    });
+    Object.keys(H).forEach(function (h) {
+      var w = H[h][3] ? wR : wL, lab = h === 'PPARa' ? 'PPARα' : h === 'AP1' ? 'AP-1' : h === 'NFkB' ? 'NF-κB' : h === 'HNF4a' ? 'HNF4A' : h;
+      var wd = lab.length * 13 + 22;
+      svg += '<g opacity="' + (0.35 + 0.65 * w).toFixed(2) + '"><rect x="' + (H[h][0] - wd / 2) + '" y="' + (H[h][1] - 17) + '" width="' + wd + '" height="34" rx="8" fill="' + H[h][2] + '"/><text x="' + H[h][0] + '" y="' + (H[h][1] + 7) + '" text-anchor="middle" class="nt">' + lab + '</text></g>';
+    });
+    netEl.innerHTML = svg + '</svg>';
+  }
   function fromScroll() {
     var mid = window.innerHeight * (small ? 0.68 : 0.5), i, k = 0, t = 0;
     var cs = stops.map(function (s) { var r = s.getBoundingClientRect(); return r.top + r.height / 2; });
@@ -404,6 +466,9 @@
     var lon = near.dataset.l === 'agent2' && tt > 0.4 || (sa.dataset.l === 'agent2' && sb.dataset.l === 'agent2');
     lab.classList.toggle('on', !!(near.dataset.l === 'agent2'));
     hudUpdate(key, sa, sb, tt, near);
+    var non = near.dataset.net != null;
+    frame.classList.toggle('net-on', non);
+    if (non) { var na2 = sa.dataset.net != null ? +sa.dataset.net : 0, nb2 = sb.dataset.net != null ? +sb.dataset.net : na2; drawNet(na2 + (nb2 - na2) * tt); }
     var gon = near.dataset.g != null;
     frame.classList.toggle('gene-on', gon);
     if (gon) { var ga = sa.dataset.g != null ? +sa.dataset.g : 0, gb = sb.dataset.g != null ? +sb.dataset.g : ga; drawTracks(ga + (gb - ga) * tt); }
