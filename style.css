@@ -699,3 +699,4 @@ html{scroll-behavior:smooth}
 .edu-i .org-logo{grid-row:1 / span 2}
 @media (max-width:560px){.ti:has(.org-logo){grid-template-columns:42px minmax(0,1fr);gap:0 12px}.ti .org-logo{width:42px;height:42px;border-radius:10px;font-size:calc(var(--lfs,14px) * .85)}}
 @media (max-width:900px){.story-hud .tlx span:first-child,.story-hud .tlx span:last-child{display:none}}
+img.org-logo{display:block;object-fit:cover;padding:0;background:#fff;border:1px solid rgba(0,0,0,.08)}
