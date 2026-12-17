@@ -18,7 +18,7 @@
 <meta name="description" content="How aging changes cells across organs: single-cell multi-omics and machine learning research by Sainath Mamde.">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../style.css?v=1797535745">
+<link rel="stylesheet" href="../style.css?v=1797542816">
 <link rel="stylesheet" href="editorial.css?v=1797497538">
 </head>
 <body>
@@ -82,7 +82,7 @@
   </section>
 
   <section class="block chapter" id="approach">
-    <p class="chnum">03 · My approach</p>
+    <p class="chnum">03 · How I work</p>
     <h2>Reading every regulatory layer, one cell at a time</h2>
     <p class="intro">Whether a gene is switched on depends on chromatin accessibility, transcription factor binding, histone modifications, DNA methylation and how the genome folds in 3D. Bulk measurements average all of this across every cell in a tissue and hide the rare stressed and senescent states that matter most.</p>
     <figure class="fig wide"><img src="../img/aging-regulation-v2.jpg" alt="Gene expression is controlled by chromatin accessibility, transcription factor binding, histone modifications and DNA methylation at candidate cis-regulatory elements" width="1800" height="1116" loading="lazy"><figcaption>What regulates the aging transcriptome? The layers we measure in single cells.</figcaption></figure>
@@ -102,30 +102,54 @@
         <p>On top of the data, I build interpretable machine learning models that identify senescent cells in every cell type and explain which genes drive each call.</p>
       </div>
     </div>
+    <div class="howstrip">
+      <div class="hs"><span>1</span><b>Measure every layer</b><p>Expression, chromatin, DNA methylation, histone marks, 3D genome and location, read in the same cell types.</p></div>
+      <div class="hs"><span>2</span><b>Find the cells that matter</b><p>Interpretable machine learning, like SenLearner, that picks out rare states such as senescence and explains each call.</p></div>
+      <div class="hs"><span>3</span><b>Make it repeatable</b><p>Pipelines other labs run on their own data, and agents that automate preprocessing and annotation.</p></div>
+    </div>
+    <p class="storylink"><a href="index.html#story">See it as a 3D story, from the whole organ down to chromatin →</a></p>
+  </section>
+
+  <section class="block chapter" id="next">
+    <p class="chnum">04 · Where I'm going next</p>
+    <h2>Open questions I want to answer</h2>
+    <p class="intro">Mapping aging cell by cell raises sharper questions than it answers. These are the ones I'm building toward.</p>
+    <div class="qgrid">
+      <article class="q" style="--c:#ff5a3c">
+        <p class="qk">Question 1</p>
+        <h3>Is senescence one program or many?</h3>
+        <p><b>Why it matters.</b> Senescent cells look different in every cell type, tissue and species, yet drugs that clear them assume a shared target.</p>
+        <p><b>How.</b> Learn senescence states across tissues and from mouse to human, building on SenLearner, to separate a common core from tissue-specific programs.</p>
+      </article>
+      <article class="q" style="--c:#ffbe0b">
+        <p class="qk">Question 2</p>
+        <h3>Which senescent cells actually harm the tissue?</h3>
+        <p><b>Why it matters.</b> Not every senescent cell is damaging, and some may help with repair. Removing the wrong ones could do harm.</p>
+        <p><b>How.</b> Place each senescent state in its spatial neighborhood and link it to what happens to the cells around it.</p>
+      </article>
+      <article class="q" style="--c:#49c1b3">
+        <p class="qk">Question 3</p>
+        <h3>What slows the clock, and in which cells?</h3>
+        <p><b>Why it matters.</b> Exercise, diet and drugs change how we age, but we rarely know which cells respond or how.</p>
+        <p><b>How.</b> Read out interventions such as exercise or senescence-targeting drugs cell by cell, across regulatory layers.</p>
+      </article>
+      <article class="q" style="--c:#8f6cf0">
+        <p class="qk">Question 4</p>
+        <h3>Can analysis keep up with the data?</h3>
+        <p><b>Why it matters.</b> Multi-omic atlases now hold millions of cells, and hand-run pipelines make every study slow and hard to compare.</p>
+        <p><b>How.</b> Agents that run and check single-cell analysis end to end, from RNA to chromatin, benchmarked against published labels.</p>
+      </article>
+    </div>
   </section>
 
   <section class="block chapter" id="findings">
-    <p class="chnum">04 · What we've found</p>
-    <h2>Highlights so far</h2>
-    <div class="cards">
-      <a class="card link" href="projects/human-hippocampus.html" style="--c:var(--v1)">
-        <div class="num">HUMAN HIPPOCAMPUS</div>
-        <h3>Brain aging starts in midlife</h3>
-        <p>Astrocyte loss linked to reduced NRF1 activity, an age-associated inflammatory microglia state, and global erosion of 3D genome architecture.</p>
-        <span class="go">Read project →</span>
-      </a>
-      <a class="card link" href="projects/aging-liver.html" style="--c:var(--v3)">
-        <div class="num">MOUSE LIVER</div>
-        <h3>The liver loses its identity</h3>
-        <p>Hepatocytes fall from about 75% to 45% of cells by 30 months as immune cells expand, and stress factors such as AP-1, STAT and NF-κB replace liver identity factors like HNF4A.</p>
-        <span class="go">Read project →</span>
-      </a>
-      <a class="card link" href="projects/aging-liver.html" style="--c:#3aa86a">
-        <div class="num">MACHINE LEARNING</div>
-        <h3>A shared senescence signature</h3>
-        <p>Senescent cells rise with age in hepatocytes, myeloid cells, cholangiocytes and T cells, sharing a core signature that includes <i>Cdkn1a</i>, <i>Stat1</i> and <i>Irf1</i>.</p>
-        <span class="go">Read project →</span>
-      </a>
+    <p class="chnum">05 · Published so far</p>
+    <div class="publine">
+      <a href="projects/human-hippocampus.html"><b>Human hippocampus</b><span>Science 2026</span></a>
+      <a href="projects/aging-liver.html"><b>Aging liver senescence</b><span>bioRxiv 2026</span></a>
+      <a href="projects/mouse-brain-aging.html"><b>Mouse brain aging</b><span>Cell Reports 2026</span></a>
+      <a href="projects/human-microglia.html"><b>Microglia in Alzheimer's</b><span>Nature Aging 2023</span></a>
+      <a href="projects/alzheimers-endolysosomal.html"><b>Alzheimer's genetic risk</b><span>bioRxiv 2025</span></a>
     </div>
   </section>
 

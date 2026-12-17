@@ -737,3 +737,27 @@ h1 .hl{font-style:italic;font-weight:500}
 .facts .fact b{font-size:26px}
 .pbody>.vabs:first-child{margin-top:36px}
 h1 .hl{padding-right:.12em;margin-right:-.06em}
+
+/* research page: how I work strip, open questions, published line */
+.howstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:36px 0 10px;counter-reset:hs}
+.howstrip .hs{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px}
+.howstrip .hs span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-family:Fraunces,Georgia,serif;font-size:15px;margin-bottom:12px}
+.howstrip .hs b{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:20px;margin-bottom:6px;color:var(--text)}
+.howstrip .hs p{margin:0;font-size:15px;line-height:1.55;color:var(--body)}
+.howstrip .hs:not(:last-child):after{content:"→";position:absolute;right:-13px;top:24px;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted);z-index:1}
+.storylink{margin:14px 0 0;font-size:15px;font-weight:600}
+.storylink a{color:var(--accent)}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.q{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;overflow:hidden}
+.q:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.q .qk{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.q h3{margin:0 0 14px;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:24px;line-height:1.2}
+.q p{margin:0 0 10px;font-size:15.5px;line-height:1.6;color:var(--body)}
+.q p b{color:var(--text)}
+.publine{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.publine a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
+.publine a:hover{border-color:var(--text);transform:translateY(-2px)}
+.publine b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:16px;line-height:1.25}
+.publine span{font-size:12.5px;color:var(--muted)}
+@media (max-width:900px){.howstrip{grid-template-columns:1fr}.howstrip .hs:after{display:none}.qgrid{grid-template-columns:1fr}.publine{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.publine{grid-template-columns:1fr}}
