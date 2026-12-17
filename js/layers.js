@@ -9,3 +9,15 @@
     if (window.matchMedia('(hover:hover)').matches) r.addEventListener('mouseenter', function () { pick(r.dataset.k); });
   });
 })();
+(function () {
+  var fb = [].slice.call(document.querySelectorAll('.lm-filter button')), rows = [].slice.call(document.querySelectorAll('.lm-row'));
+  fb.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.f;
+      fb.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      rows.forEach(function (r) { r.hidden = f !== 'all' && r.dataset.sp !== f; });
+      var sel = document.querySelector('.lm-row.sel');
+      if (sel && sel.hidden) { var first = rows.filter(function (r) { return !r.hidden; })[0]; if (first) first.click(); }
+    });
+  });
+})();
