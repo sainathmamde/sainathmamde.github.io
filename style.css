@@ -736,3 +736,4 @@ h1 .hl{font-style:italic;font-weight:500}
 .pbody figcaption:before{content:"Fig. " counter(fig) " | ";font-weight:700;color:var(--text,#1a1a1a)}
 .facts .fact b{font-size:26px}
 .pbody>.vabs:first-child{margin-top:36px}
+h1 .hl{padding-right:.12em;margin-right:-.06em}
