@@ -78,36 +78,60 @@
   function nearVessel(sd) { var v = vpts[(r() * vpts.length) | 0]; return [v[0] + g() * sd, v[1] + g() * sd, v[2] + g() * sd]; }
 
   // brain: two hemispheres with folded surface, cerebellum, brainstem; hippocampus inside
+  /* brain: each hemisphere is a union of lobes (frontal, parietal, occipital, temporal), plus cerebellum and
+     brainstem; points sit on the outer surface and are pushed in or out by a ridge pattern so gyri and sulci read */
+  var LOBES = [
+    [[0.42, 0.10, 0.30], [0.56, 0.46, 0.30]],   // frontal
+    [[-0.16, 0.22, 0.31], [0.52, 0.44, 0.31]],  // parietal
+    [[-0.62, 0.02, 0.27], [0.36, 0.36, 0.27]],  // occipital
+    [[0.08, -0.20, 0.36], [0.50, 0.22, 0.24]]   // temporal
+  ];
+  var lastShade = 1;
+  function brainF(x, y, z) {                                   // smooth union of lobes (signed, ~0 on the surface)
+    var side = z < 0 ? -1 : 1, acc = 0, k = 0.12;
+    for (var i = 0; i < LOBES.length; i++) {
+      var c = LOBES[i][0], s = LOBES[i][1], dx = (x - c[0]) / s[0], dy = (y - c[1]) / s[1], dz = (z - side * c[2]) / s[2];
+      acc += Math.exp(-(Math.sqrt(dx * dx + dy * dy + dz * dz) - 1) / k);
+    }
+    return -k * Math.log(acc);
+  }
+  function gyrus(x, y, z) {                                    // winding lines on the surface
+    return Math.abs(Math.sin(10 * x + 3 * Math.sin(7 * y + 1.0) + 2 * Math.sin(5 * z)) + Math.sin(11 * y + 3 * Math.sin(6 * z + 0.5) + 1.5 * Math.sin(8 * x)));
+  }
   function brainShell() {
     var k = r();
-    if (k < 0.8) {
+    if (k < 0.86) {
+      var wantLine = r() < 0.72;
       for (;;) {
-        var u = r() * 2 - 1, th = r() * 6.2832, s = Math.sqrt(1 - u * u), dx = s * Math.cos(th), dy = u, dz = s * Math.sin(th);
-        var fold = 1 + 0.045 * Math.sin(11 * dx + 3 * dz) * Math.sin(9 * dy + 2 * dx) + 0.03 * Math.sin(17 * dz + 5 * dy);
-        var rr = (0.93 + r() * 0.07) * fold;
-        var x = dx * 1.0 * rr, y = dy * 0.66 * rr + 0.08, z = dz * 0.78 * rr;
-        if (Math.abs(z) < 0.035 && y > -0.1) continue;                     // midline fissure
-        if (y < -0.32 && x > -0.2) continue;                                // flat-ish base, front
+        var x = -1.0 + r() * 2.0, y = -0.45 + r() * 0.95, z = (r() < 0.5 ? -1 : 1) * (0.03 + r() * 0.65);
+        if (Math.abs(brainF(x, y, z)) > 0.022) continue;
+        var gl2 = gyrus(x, y, z);
+        if (wantLine) { if (gl2 > 0.22) continue; lastShade = 1; }
+        else lastShade = 0.32;
         return [x, y, z];
       }
-    } else if (k < 0.93) {
-      var a = r() * 6.2832, b = Math.acos(2 * r() - 1), q = 0.9 + r() * 0.1;
-      var fo = 1 + 0.06 * Math.sin(24 * b);
-      return [-0.72 + 0.34 * Math.sin(b) * Math.cos(a) * q * fo, -0.5 + 0.2 * Math.cos(b) * q * fo, 0.48 * Math.sin(b) * Math.sin(a) * q];
+    } else if (k < 0.95) {                                    // cerebellum with fine horizontal folia
+      for (;;) {
+        var sd = r() < 0.5 ? -1 : 1, a2 = r() * 6.2832, b2 = Math.acos(2 * r() - 1);
+        var px = -0.5 + 0.3 * Math.sin(b2) * Math.cos(a2), py = -0.4 + 0.16 * Math.cos(b2), pz = sd * (0.04 + 0.26 * Math.abs(Math.sin(b2) * Math.sin(a2)));
+        if (Math.abs(Math.sin(py * 60)) > 0.35) continue;
+        if (py > -0.28 && px > -0.62) continue;
+        lastShade = 0.8; return [px, py, pz];
+      }
     }
-    var t = r(), an = r() * 6.2832;
-    return [-0.25 - 0.12 * t + 0.09 * Math.cos(an) * 0.9, -0.35 - 0.45 * t, 0.1 * Math.sin(an)];
+    var t = r(), an = r() * 6.2832; lastShade = 0.55;              // brainstem
+    return [-0.22 - 0.1 * t + 0.08 * Math.cos(an), -0.32 - 0.42 * t, 0.08 * Math.sin(an)];
   }
-  function hippoAxis(t, side) {          // seahorse-shaped arc in the medial temporal lobe
-    return [-0.55 + 0.78 * t, -0.02 - 0.26 * Math.sin(t * 2.6) + 0.1 * t, side * (0.36 + 0.06 * Math.sin(t * 3.1))];
+  function hippoAxis(t, side) {          // seahorse-shaped arc tucked into the medial temporal lobe
+    return [-0.38 + 0.62 * t, -0.04 - 0.2 * t - 0.07 * Math.sin(t * 3.1), side * (0.24 + 0.035 * Math.sin(t * 3.1))];
   }
   function hippoPoint(rad) {
-    var side = r() < 0.5 ? -1 : 1, t = r(), c = hippoAxis(t, side), w = rad * (0.75 + 0.5 * Math.sin(t * 3.1));
-    return [c[0] + g() * w, c[1] + g() * w * 0.8, c[2] + g() * w];
+    var side = r() < 0.5 ? -1 : 1, t = r(), c = hippoAxis(t, side), w = rad * (0.7 + 0.6 * Math.sin(t * 3.1));
+    return [c[0] + g() * w, c[1] + g() * w * 0.75, c[2] + g() * w];
   }
   var bvess = [];
   for (var bi = 0; bi < 7; bi++) {
-    var side = bi % 2 ? -1 : 1, t0 = 0.1 + r() * 0.8, end = hippoAxis(t0, side), st = [end[0] + 0.1 + g() * 0.1, -0.62, side * (0.18 + r() * 0.15)], line = [];
+    var side = bi % 2 ? -1 : 1, t0 = 0.1 + r() * 0.8, end = hippoAxis(t0, side), st = [end[0] + 0.05 + g() * 0.06, -0.66, side * (0.12 + r() * 0.08)], line = [];
     for (var k = 0; k <= 30; k++) { var f = k / 30; line.push([st[0] + (end[0] - st[0]) * f + Math.sin(f * 6 + bi) * 0.02, st[1] + (end[1] - st[1]) * f, st[2] + (end[2] - st[2]) * f]); }
     bvess.push(line);
   }
@@ -119,7 +143,7 @@
   var LW = [450, 300, 120, 40, 20, 25, 25, 25, 100, 40, 90, 90, 260];
   // brain: shell, hippocampal neurons, astrocytes kept/lost, oligodendrocytes, microglia kept/lost, monocyte-derived (enter from vessels), vessel
   var BR = ['shell', 'neu', 'ast', 'astLost', 'oli', 'mic', 'micLost', 'mono', 'bves', 'ctx'];
-  var BW = [620, 150, 60, 40, 45, 22, 22, 24, 45, 300];
+  var BW = [900, 150, 60, 40, 45, 22, 22, 24, 40, 160];
 
   var P = [];
   for (var i = 0; i < N; i++) {
@@ -136,7 +160,7 @@
     p.senY = ty === 'hep' && r() < 0.003;
     p.senO = (ty === 'hep' && lr === 'hep' && r() < 0.025) || (ty === 'chol' && r() < 0.06) || (ty === 'mye' && r() < 0.04) || (ty === 'lym' && r() < 0.02);
     // brain positions
-    if (br === 'shell') p.bp = brainShell();
+    if (br === 'shell') { p.bp = brainShell(); p.bsh = lastShade; }
     else if (br === 'ctx') p.bp = (function () { for (;;) { var q = brainShell(); if (q[1] > -0.3 && q[0] > -0.6 || q[1] > 0) return [q[0] * 0.97, q[1] * 0.97, q[2] * 0.97]; } })();
     else if (br === 'bves') p.bp = (function () { var v = bvpts[(r() * bvpts.length) | 0]; return [v[0] + g() * 0.008, v[1] + g() * 0.008, v[2] + g() * 0.008]; })();
     else p.bp = hippoPoint(br === 'neu' ? 0.036 : 0.048);
@@ -181,7 +205,7 @@
   });
   V[2] = view(function (p) { // aging hippocampus, young state (animated to V3 on entry)
     var br = p.br;
-    if (br === 'shell') return [p.bp, C.shell, 0.2, 0.9];
+    if (br === 'shell') return [p.bp, [C.shell[0] * p.bsh, C.shell[1] * p.bsh, C.shell[2] * p.bsh], 0.06 + 0.34 * p.bsh, 0.85 + 0.25 * p.bsh];
     if (br === 'ctx') return [p.bp, C.neu, 0.4, 1.0];
     if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
     if (br === 'mono') return [p.bv, C.mono, 1, 1.35];
@@ -190,7 +214,7 @@
   });
   V[3] = view(function (p) { // aging hippocampus, old state
     var br = p.br;
-    if (br === 'shell') return [p.bp, C.shell, 0.2, 0.9];
+    if (br === 'shell') return [p.bp, [C.shell[0] * p.bsh, C.shell[1] * p.bsh, C.shell[2] * p.bsh], 0.06 + 0.34 * p.bsh, 0.85 + 0.25 * p.bsh];
     if (br === 'ctx') return [p.bp, C.neu, 0.4, 1.0];
     if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
     if (br === 'mono') return [p.bp, C.mdm, 1, 2.7];
@@ -230,7 +254,7 @@
   });
   V[11] = view(function (p) { // hippocampus: astrocytes lost, microglia not yet replaced
     var br = p.br;
-    if (br === 'shell') return [p.bp, C.shell, 0.2, 0.9];
+    if (br === 'shell') return [p.bp, [C.shell[0] * p.bsh, C.shell[1] * p.bsh, C.shell[2] * p.bsh], 0.06 + 0.34 * p.bsh, 0.85 + 0.25 * p.bsh];
     if (br === 'ctx') return [p.bp, C.neu, 0.4, 1.0];
     if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
     if (br === 'mono') return [[p.bv[0] + (p.bp[0] - p.bv[0]) * 0.55, p.bv[1] + (p.bp[1] - p.bv[1]) * 0.55, p.bv[2] + (p.bp[2] - p.bv[2]) * 0.55], C.mono, 1, 1.6];
@@ -361,7 +385,7 @@
      Every .step (and each chapter heading) is a stop with a view. The scene is the blend of the two
      stops around the middle of the screen, so scrolling drives the change and scrolling back reverses it. */
   var stops = [].slice.call(root.querySelectorAll('[data-v]'));
-  var BASE = { chrom: 0, liver: 0, brain: 0.55, agent: 0.3, sen: 0 };
+  var BASE = { chrom: 0, liver: 0, brain: 0.85, agent: 0.3, sen: 0 };
   var LEG = {
     liver: '<span><i style="background:#49c1b3"></i>hepatocytes</span><span><i style="background:#ffbe0b"></i>immune cells</span><span><i style="background:#4d6fa8"></i>other liver cells</span><span><i style="background:#ff4b2b"></i>senescent</span>',
     brain: '<span><i style="background:#49c1b3"></i>astrocytes</span><span><i style="background:#ffbe0b"></i>resident microglia</span><span><i style="background:#ff4b2b"></i>blood monocytes</span><span><i class="big" style="background:#fff176"></i>monocyte-derived microglia</span>',
