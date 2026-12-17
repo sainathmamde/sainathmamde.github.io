@@ -219,3 +219,32 @@ footer a{color:var(--ink)}
 .e-sw p{font-size:16px;line-height:1.65;color:var(--body);margin:0 0 18px}
 .e-sw .sw-go{margin-top:auto;font-size:14px;font-weight:600;color:var(--accent)}
 .story.light .chap .step .c-chr{color:#178a96}.story.light .chap .step .c-ac{color:#c96a10}
+
+/* visual abstract on paper pages */
+.vabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:8px 0 40px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff}
+.vabs .va{position:relative;padding:22px 20px 20px;border-left:1px solid var(--rule);opacity:0;transform:translateY(10px);animation:vaIn .6s ease forwards}
+.vabs .va:first-child{border-left:0}
+.vabs .va:nth-child(2){animation-delay:.12s}.vabs .va:nth-child(3){animation-delay:.24s}.vabs .va:nth-child(4){animation-delay:.36s}
+.vabs .vn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-family:Fraunces,Georgia,serif;font-size:15px;margin-bottom:12px}
+.vabs .va.me{background:#f3f8f6}.vabs .va.me .vn{background:var(--accent)}
+.vabs b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.vabs p{margin:0;font-size:15px;line-height:1.55;color:var(--body)}
+.vabs .va:not(:last-child):after{content:"→";position:absolute;right:-9px;top:26px;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid var(--rule);font-size:11px;display:grid;place-items:center;color:var(--muted);z-index:1}
+@keyframes vaIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.vabs .va{animation:none;opacity:1;transform:none}}
+@media (max-width:860px){.vabs{grid-template-columns:1fr 1fr}.vabs .va:nth-child(3){border-left:0}.vabs .va:nth-child(n+3){border-top:1px solid var(--rule)}.vabs .va:after{display:none}}
+@media (max-width:520px){.vabs{grid-template-columns:1fr}.vabs .va{border-left:0!important;border-top:1px solid var(--rule)}.vabs .va:first-child{border-top:0}}
+/* numbered figures, journal style */
+.pbody{counter-reset:fig}
+.pbody figure{counter-increment:fig}
+.pbody figcaption:before{content:"Fig. " counter(fig) " | ";font-weight:700;color:var(--ink)}
+/* cite */
+.cite-btn{font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;margin-left:8px}
+.cite-btn.on,.cite-btn:hover{border-color:var(--ink)}
+.phero .cite-btn{padding:12px 20px;font-size:15px;background:transparent;color:inherit;border-color:currentColor}
+.cite-box{margin:12px 0 4px;background:#14121a;border-radius:10px;padding:14px 16px;max-width:760px}
+.cite-box pre{margin:0 0 10px;color:#e7e3f2;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.cite-copy{font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:8px;border:0;background:#fde725;color:#14121a;cursor:pointer}
+/* "Now" line */
+.e-now{font-size:14px;line-height:1.5;color:var(--body);margin:14px 0 6px;padding:10px 14px;border-left:3px solid var(--accent);background:#fff}
+.e-now b{color:var(--accent);margin-right:6px;text-transform:uppercase;letter-spacing:.12em;font-size:11.5px}
