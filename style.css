@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap");
 :root{
   --ink:#0c0a12; --ink2:#15121e; --text:#1a1a1a; --body:#3d3d3d; --muted:#5f5f66; --line:#e7e7ea; --soft:#f6f6f8;
   --v1:#440154; --v2:#3b528b; --v3:#21918c; --v4:#5ec962; --v5:#fde725; --accent:#1f6f6b;
@@ -706,3 +707,32 @@ img.org-logo{display:block;object-fit:cover;padding:0;background:#fff;border:1px
 .timeline:has(.org-logo) .ti:before{display:none}
 .timeline:has(.org-logo) .org-logo{position:relative;z-index:1;box-shadow:0 0 0 6px var(--bg,#fff),0 8px 18px -10px rgba(0,0,0,.35)}
 @media (max-width:560px){.timeline:has(.org-logo):before{left:20px;top:21px}}
+
+/* ===== typography: Fraunces for display, Inter for text (same pairing as the academic site) ===== */
+body{font-family:Inter,Helvetica,"Helvetica Neue",Arial,sans-serif}
+h1,h2,.story-h,.chap .chead h3,.spot h2,.ti h3,.card h3,.proj h3,.pub h3,.postcard h3,.lm-d h3,.cta h2,.phero h1,.prose h2,.post h1{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.015em}
+h1{letter-spacing:-.025em;line-height:1.04}
+h1 .hl{font-style:italic;font-weight:500}
+.stat b,.hero-stats .stat b,.agent-stats b,.fact b,.facts b,.kn b,.lm-d .lm-sp+h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.chap .step p,.cintro,.story-lede{font-family:Inter,Helvetica,Arial,sans-serif}
+.chap .bignum{font-family:Fraunces,Georgia,serif;font-weight:400}
+
+/* visual abstract + numbered figures (shared by both sites) */
+.vabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 40px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.vabs .va{position:relative;padding:22px 20px 20px;border-left:1px solid var(--line);opacity:0;transform:translateY(10px);animation:vaIn .6s ease forwards}
+.vabs .va:first-child{border-left:0}
+.vabs .va:nth-child(2){animation-delay:.12s}.vabs .va:nth-child(3){animation-delay:.24s}.vabs .va:nth-child(4){animation-delay:.36s}
+.vabs .vn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-family:Fraunces,Georgia,serif;font-size:15px;margin-bottom:12px}
+.vabs .va.me{background:#f2f8f6}.vabs .va.me .vn{background:var(--accent)}
+.vabs b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.vabs p{margin:0;font-size:15px;line-height:1.55;color:var(--body)}
+.vabs .va:not(:last-child):after{content:"→";position:absolute;right:-9px;top:26px;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:11px;display:grid;place-items:center;color:var(--muted);z-index:1}
+@keyframes vaIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.vabs .va{animation:none;opacity:1;transform:none}}
+@media (max-width:860px){.vabs{grid-template-columns:1fr 1fr}.vabs .va:nth-child(3){border-left:0}.vabs .va:nth-child(n+3){border-top:1px solid var(--line)}.vabs .va:after{display:none}}
+@media (max-width:520px){.vabs{grid-template-columns:1fr}.vabs .va{border-left:0!important;border-top:1px solid var(--line)}.vabs .va:first-child{border-top:0}}
+.pbody{counter-reset:fig}
+.pbody figure{counter-increment:fig}
+.pbody figcaption:before{content:"Fig. " counter(fig) " | ";font-weight:700;color:var(--text,#1a1a1a)}
+.facts .fact b{font-size:26px}
+.pbody>.vabs:first-child{margin-top:36px}
