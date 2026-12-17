@@ -18,7 +18,7 @@
 <meta name="description" content="Sainath Mamde builds machine learning and single-cell multi-omic methods to study aging, cellular senescence and gene regulation. PhD candidate, UC San Diego.">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1797491038">
+<link rel="stylesheet" href="style.css?v=1797491340">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -75,41 +75,48 @@
   </div>
 </section>
 
-<section class="story" id="story" aria-label="My work in four steps">
+<section class="story" id="story" aria-label="What aging does to tissues, and how I study it">
   <div class="wrap"><p class="label">The short version</p>
-  <h2 class="story-h">Why I hunt for a few unusual cells</h2></div>
+  <h2 class="story-h">What aging does to a tissue, one cell at a time</h2></div>
   <div class="wrap story-grid">
     <div class="story-text">
       <article class="chap">
-        <p class="cnum">01 · The cells</p>
-        <h3>A few cells stop dividing and never leave</h3>
-        <p>Senescent cells have stopped dividing but don't die. They make up a small fraction of a tissue and turn up in almost every cell type. As we age they build up and send out inflammatory signals that wear down the tissue around them. Clearing them in mice delays many signs of aging.</p>
+        <p class="cnum">01 · A young liver</p>
+        <h3>Mostly hepatocytes, and almost no senescent cells</h3>
+        <p>In a 4-month-old mouse, about three in four cells in the liver are hepatocytes, the cells that do its metabolic work. Senescent cells, which have stopped dividing but refuse to die, are hard to find.</p>
       </article>
       <article class="chap">
-        <p class="cnum">02 · The problem</p>
-        <h3>No single marker finds them</h3>
-        <p>The textbook marker, p16, is barely detected in single-cell data, and healthy cells switch it on too. Senescence also looks different in a liver cell than in an immune cell. Color the cells by one marker and you mostly see noise.</p>
+        <p class="cnum">02 · The same liver at 30 months</p>
+        <h3>Hepatocytes are lost, immune cells move in</h3>
+        <p>By 30 months, hepatocytes fall to about 45% of cells as immune cells expand. Senescent cells rise in hepatocytes, cholangiocytes, myeloid cells and T cells, and liver identity factors like HNF4A lose ground to stress factors such as AP-1 and NF-κB.</p>
       </article>
       <article class="chap">
-        <p class="cnum">03 · My approach</p>
-        <h3>Learn senescence one cell type at a time</h3>
-        <p>I built <a href="#senlearner">SenLearner</a> to train a small, interpretable model inside each cell type. Every cell gets a calibrated probability, along with the genes behind the call. Collaborating SenNet labs now use it as a shared standard.</p>
+        <p class="cnum">03 · The aging human brain</p>
+        <h3>Astrocytes are lost, and blood-derived cells replace microglia</h3>
+        <p>In our study of the human hippocampus in 40 donors aged 20 to 100, astrocytes were among the cells lost most with age. The brain's resident immune cells, microglia, were increasingly replaced by cells derived from blood monocytes, and many of these changes begin around age 50.</p>
       </article>
       <article class="chap">
-        <p class="cnum">04 · What I'm building now</p>
+        <p class="cnum">04 · Finding the few that matter</p>
+        <h3>Senescence, learned one cell type at a time</h3>
+        <p>Senescent cells are rare, look different in every cell type, and no single marker finds them. I built <a href="#senlearner">SenLearner</a> to learn senescence inside each cell type and give every cell a calibrated probability, with the genes behind the call. Collaborating SenNet labs now use it as a shared standard.</p>
+      </article>
+      <article class="chap">
+        <p class="cnum">05 · What I'm building now</p>
         <h3>Agents that run the analysis and check their work</h3>
-        <p><a href="#scagent">scOmicsAgent</a> plans, runs and reviews a single-cell analysis from a plain-language goal. It only accepts a cell-type label when that type's markers back it up. On a standard benchmark it labels 94.7% of cells correctly.</p>
+        <p><a href="#scagent">scOmicsAgent</a> takes a dataset and a plain-language goal, then plans, runs and reviews the analysis, from raw cells to labelled cell types. It only accepts a label when that type's markers back it up, and on a standard benchmark it labels 94.7% of cells correctly.</p>
       </article>
     </div>
     <div class="story-vis">
       <div class="story-frame">
         <canvas aria-hidden="true"></canvas>
+        <div class="story-age" aria-hidden="true"></div>
+        <button type="button" class="story-replay" title="Replay aging">↻ Replay</button>
         <div class="story-legend" aria-hidden="true"></div>
       </div>
       <div class="story-tabs" role="group" aria-label="Choose a view">
-        <button type="button" aria-pressed="true">Cells</button><button type="button" aria-pressed="false">One marker</button><button type="button" aria-pressed="false">SenLearner</button><button type="button" aria-pressed="false">Agent labels</button>
+        <button type="button" aria-pressed="true">Young liver</button><button type="button" aria-pressed="false">Old liver</button><button type="button" aria-pressed="false">Brain</button><button type="button" aria-pressed="false">SenLearner</button><button type="button" aria-pressed="false">Agent</button>
       </div>
-      <p class="story-note">Illustrative data, generated to show the idea.</p>
+      <p class="story-note">Illustrative 3D models; liver cell proportions follow our data. Drag to rotate.</p>
     </div>
   </div>
 </section>
@@ -399,7 +406,7 @@
 })();
 </script>
 <script>document.querySelectorAll("a[data-u]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();window.location.href="mailto:"+a.dataset.u+"@"+a.dataset.d;});});</script>
-<script src="js/story.js?v=1" defer></script>
+<script src="js/organs3d.js?v=5" defer></script>
 <script src="js/layers.js?v=2" defer></script>
 <script src="js/umap3d.js?v=13"></script>
 <script src="js/umap.js?v=3"></script>

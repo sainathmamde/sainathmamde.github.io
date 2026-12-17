@@ -1,0 +1,342 @@
+/* Scroll story in 3D: a mouse liver aging from 4 to 30 months, the human hippocampus aging,
+   then SenLearner's view and the agent's labelled clusters. One pool of points morphs between
+   views. Illustrative models: liver proportions follow our data; the rest is schematic. */
+(function () {
+  var root = document.querySelector('.story');
+  if (!root) return;
+  var frame = root.querySelector('.story-frame'), cv = frame.querySelector('canvas');
+  var chaps = [].slice.call(root.querySelectorAll('.chap'));
+  var tabs = [].slice.call(root.querySelectorAll('.story-tabs button'));
+  var legend = root.querySelector('.story-legend'), badge = root.querySelector('.story-age');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = window.matchMedia('(max-width: 700px)').matches;
+  var gl = cv.getContext('webgl', { antialias: true, premultipliedAlpha: true, alpha: true });
+  if (!gl) { frame.classList.add('nogl'); return; }
+
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  var r = rng(4230);
+  function g() { var u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185 * v); }
+  function hex(h) { return [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255]; }
+  function pick(w) { var s = 0, i, x = r() * w.reduce(function (a, b) { return a + b; }, 0); for (i = 0; i < w.length; i++) { s += w[i]; if (x < s) return i; } return w.length - 1; }
+
+  var N = small ? 7000 : 15000;
+  var C = {
+    hep: hex('#49c1b3'), endo: hex('#3a86ff'), stel: hex('#e573da'), chol: hex('#ed217c'), mye: hex('#ffbe0b'), lym: hex('#8f6cf0'),
+    sen: hex('#ff4b2b'), grey: hex('#6b6680'),
+    neu: hex('#9b7be0'), ast: hex('#49c1b3'), oli: hex('#3a86ff'), mic: hex('#ffbe0b'), mono: hex('#ff4b2b'), ves: hex('#b8324a'), shell: hex('#8a84a8'), lsh: hex('#b06a5e')
+  };
+
+  /* ---------- shapes ---------- */
+  function lprof(x) {
+    var t = Math.max(0, 1 - Math.pow((x + 0.18) / 1.02, 2));
+    var top = 0.04 + 0.38 * Math.pow(t, 0.55) - 0.16 * Math.max(0, x - 0.15);
+    var bot = -0.30 + 0.26 * Math.min(1, Math.max(0, (x + 0.2) / 1.1)) + 0.10 * Math.exp(-Math.pow((x - 0.12) / 0.07, 2)) - 0.05 * Math.exp(-Math.pow((x + 0.55) / 0.3, 2));
+    var w = 0.62 * Math.pow(t, 0.5) * (x > 0.2 ? 1 - 0.35 * (x - 0.2) : 1);
+    return [top, bot, w];
+  }
+  function lmetric(x, y, z) {
+    if (x < -1.2 || x > 0.84) return 9;
+    var p = lprof(x), yc = (p[0] + p[1]) / 2, hy = (p[0] - p[1]) / 2;
+    if (hy <= 0.01 || p[2] <= 0.01) return 9;
+    var a = (y - yc) / hy, b = z / p[2]; return a * a + b * b;
+  }
+  function inLiver(x, y, z) { return lmetric(x, y, z) < 1; }
+  function liverPoint(surf) {
+    for (;;) {
+      var x = -1.2 + r() * 2.04, y = -0.4 + r() * 0.85, z = -0.65 + r() * 1.3, m = lmetric(x, y, z);
+      if (m < 1 && (!surf || m > 0.78)) return [x, y, z];
+    }
+  }
+  // portal tree: a few branching curves running through the liver
+  var vessels = [];
+  (function () {
+    var roots = [[-0.05, -0.18, 0.05]];
+    function branch(p, dir, len, depth) {
+      var pts = [], q = p.slice(), d = dir.slice();
+      for (var i = 0; i < 26; i++) {
+        d[0] += g() * 0.08; d[1] += g() * 0.05; d[2] += g() * 0.08;
+        var L = Math.hypot(d[0], d[1], d[2]); d = [d[0] / L, d[1] / L, d[2] / L];
+        q = [q[0] + d[0] * len / 26, q[1] + d[1] * len / 26, q[2] + d[2] * len / 26];
+        if (!inLiver(q[0], q[1], q[2])) break;
+        pts.push(q.slice());
+        if (depth < 2 && i % 9 === 8) branch(q, [d[0] + g() * 0.9, d[1] + g() * 0.3, d[2] + g() * 0.9], len * 0.6, depth + 1);
+      }
+      if (pts.length > 3) vessels.push(pts);
+    }
+    roots.forEach(function (p) {
+      [[-1, 0.25, 0.2], [-0.8, 0.2, -0.6], [1, 0.3, 0.1], [0.2, 0.35, 0.9], [-0.3, 0.4, -0.9]].forEach(function (d) { branch(p, d, 0.85, 0); });
+    });
+  })();
+  var vpts = [].concat.apply([], vessels);
+  function nearVessel(sd) { var v = vpts[(r() * vpts.length) | 0]; return [v[0] + g() * sd, v[1] + g() * sd, v[2] + g() * sd]; }
+
+  // brain: two hemispheres with folded surface, cerebellum, brainstem; hippocampus inside
+  function brainShell() {
+    var k = r();
+    if (k < 0.8) {
+      for (;;) {
+        var u = r() * 2 - 1, th = r() * 6.2832, s = Math.sqrt(1 - u * u), dx = s * Math.cos(th), dy = u, dz = s * Math.sin(th);
+        var fold = 1 + 0.045 * Math.sin(11 * dx + 3 * dz) * Math.sin(9 * dy + 2 * dx) + 0.03 * Math.sin(17 * dz + 5 * dy);
+        var rr = (0.93 + r() * 0.07) * fold;
+        var x = dx * 1.0 * rr, y = dy * 0.66 * rr + 0.08, z = dz * 0.78 * rr;
+        if (Math.abs(z) < 0.035 && y > -0.1) continue;                     // midline fissure
+        if (y < -0.32 && x > -0.2) continue;                                // flat-ish base, front
+        return [x, y, z];
+      }
+    } else if (k < 0.93) {
+      var a = r() * 6.2832, b = Math.acos(2 * r() - 1), q = 0.9 + r() * 0.1;
+      var fo = 1 + 0.06 * Math.sin(24 * b);
+      return [-0.72 + 0.34 * Math.sin(b) * Math.cos(a) * q * fo, -0.5 + 0.2 * Math.cos(b) * q * fo, 0.48 * Math.sin(b) * Math.sin(a) * q];
+    }
+    var t = r(), an = r() * 6.2832;
+    return [-0.25 - 0.12 * t + 0.09 * Math.cos(an) * 0.9, -0.35 - 0.45 * t, 0.1 * Math.sin(an)];
+  }
+  function hippoAxis(t, side) {          // seahorse-shaped arc in the medial temporal lobe
+    return [-0.55 + 0.78 * t, -0.02 - 0.26 * Math.sin(t * 2.6) + 0.1 * t, side * (0.36 + 0.06 * Math.sin(t * 3.1))];
+  }
+  function hippoPoint(rad) {
+    var side = r() < 0.5 ? -1 : 1, t = r(), c = hippoAxis(t, side), w = rad * (0.75 + 0.5 * Math.sin(t * 3.1));
+    return [c[0] + g() * w, c[1] + g() * w * 0.8, c[2] + g() * w];
+  }
+  var bvess = [];
+  for (var bi = 0; bi < 7; bi++) {
+    var side = bi % 2 ? -1 : 1, t0 = 0.1 + r() * 0.8, end = hippoAxis(t0, side), st = [end[0] + 0.1 + g() * 0.1, -0.62, side * (0.18 + r() * 0.15)], line = [];
+    for (var k = 0; k <= 30; k++) { var f = k / 30; line.push([st[0] + (end[0] - st[0]) * f + Math.sin(f * 6 + bi) * 0.02, st[1] + (end[1] - st[1]) * f, st[2] + (end[2] - st[2]) * f]); }
+    bvess.push(line);
+  }
+  var bvpts = [].concat.apply([], bvess);
+
+  /* ---------- roles: each point gets a liver role and a brain role ---------- */
+  // liver (units): hep kept 450, hep lost 300, endo 120, stellate 40 (+10), chol 25 (+15), myeloid 25 (+100), lymphoid 40 (+175)
+  var LR = ['hep', 'hepLost', 'endo', 'stel', 'stelNew', 'chol', 'cholNew', 'mye', 'myeNew', 'lym', 'lymNew', 'vessel', 'lshell'];
+  var LW = [450, 300, 120, 40, 20, 25, 25, 25, 100, 40, 90, 90, 260];
+  // brain: shell, hippocampal neurons, astrocytes kept/lost, oligodendrocytes, microglia kept/lost, monocyte-derived (enter from vessels), vessel
+  var BR = ['shell', 'neu', 'ast', 'astLost', 'oli', 'mic', 'micLost', 'mono', 'bves'];
+  var BW = [620, 120, 60, 40, 70, 26, 26, 28, 55];
+
+  var P = [];
+  for (var i = 0; i < N; i++) {
+    var lr = LR[pick(LW)], br = BR[pick(BW)], p = {};
+    p.lr = lr; p.br = br;
+    // liver positions
+    if (lr === 'vessel') p.lp = nearVessel(0.012);
+    else if (lr === 'lshell') p.lp = liverPoint(true);
+    else if (lr === 'endo' || lr === 'chol' || lr === 'cholNew') p.lp = r() < 0.6 ? nearVessel(0.05) : liverPoint();
+    else if (lr === 'myeNew' || lr === 'lymNew') p.lp = r() < 0.7 ? nearVessel(0.075) : liverPoint();
+    else p.lp = liverPoint();
+    var ty = lr.replace('Lost', '').replace('New', '');
+    p.ty = ty;
+    p.senY = ty === 'hep' && r() < 0.003;
+    p.senO = (ty === 'hep' && lr === 'hep' && r() < 0.03) || (ty === 'chol' && r() < 0.08) || (ty === 'mye' && r() < 0.05) || (ty === 'lym' && r() < 0.03);
+    // brain positions
+    if (br === 'shell') p.bp = brainShell();
+    else if (br === 'bves') p.bp = (function () { var v = bvpts[(r() * bvpts.length) | 0]; return [v[0] + g() * 0.008, v[1] + g() * 0.008, v[2] + g() * 0.008]; })();
+    else p.bp = hippoPoint(br === 'neu' ? 0.036 : 0.048);
+    if (br === 'mono') { var v2 = bvpts[(r() * bvpts.length * 0.999) | 0]; p.bv = [v2[0], v2[1], v2[2]]; }
+    p.lp[0] += 0.18;
+    P.push(p);
+  }
+  // cluster embedding for the agent view (liver cell types)
+  var CL = { hep: [-0.3, 0.0, 0.0], endo: [0.72, 0.12, -0.1], stel: [0.6, -0.38, 0.35], chol: [0.12, -0.5, -0.35], mye: [-0.12, 0.55, 0.15], lym: [-0.8, -0.38, 0.3] };
+  var CLN = { hep: 'Hepatocytes', endo: 'Endothelial', stel: 'Stellate cells', chol: 'Cholangiocytes', mye: 'Myeloid cells', lym: 'T & B cells' };
+  var CLS = { hep: 0.17, endo: 0.09, stel: 0.06, chol: 0.06, mye: 0.08, lym: 0.09 };
+
+  /* ---------- views ---------- */
+  function view(fn) {
+    var pos = new Float32Array(N * 3), col = new Float32Array(N * 4), siz = new Float32Array(N);
+    for (var i = 0; i < N; i++) {
+      var o = fn(P[i]); pos.set(o[0], i * 3);
+      var a = o[2]; col[i * 4] = o[1][0] * a; col[i * 4 + 1] = o[1][1] * a; col[i * 4 + 2] = o[1][2] * a; col[i * 4 + 3] = a; siz[i] = a > 0 ? o[3] : 0;
+    }
+    return { pos: pos, col: col, siz: siz };
+  }
+  function livCol(p) { return C[p.ty] || C.hep; }
+  var V = [];
+  V[0] = view(function (p) { // young liver
+    var lr = p.lr;
+    if (lr === 'lshell') return [p.lp, C.lsh, 0.2, 0.9];
+    if (/New$/.test(lr)) return [p.lp, C.grey, 0, 0];
+    if (lr === 'vessel') return [p.lp, C.endo, 0.22, 1];
+    if (p.senY) return [p.lp, C.sen, 1, 1.9];
+    return [p.lp, livCol(p), lr === 'hep' || lr === 'hepLost' ? 0.34 : 0.75, 0.95];
+  });
+  V[1] = view(function (p) { // old liver
+    var lr = p.lr;
+    if (lr === 'lshell') return [p.lp, C.lsh, 0.2, 0.9];
+    if (lr === 'hepLost') return [p.lp, C.hep, 0, 0];
+    if (lr === 'vessel') return [p.lp, C.endo, 0.22, 1];
+    if (p.senO) return [p.lp, C.sen, 1, 1.9];
+    return [p.lp, livCol(p), lr === 'hep' ? 0.34 : 0.8, 0.95];
+  });
+  V[2] = view(function (p) { // aging hippocampus, young state (animated to V3 on entry)
+    var br = p.br;
+    if (br === 'shell') return [p.bp, C.shell, 0.16, 0.85];
+    if (br === 'bves') return [p.bp, C.ves, 0.55, 0.9];
+    if (br === 'mono') return [p.bv, C.mono, 0.9, 1.3];
+    var c = { neu: C.neu, ast: C.ast, astLost: C.ast, oli: C.oli, mic: C.mic, micLost: C.mic }[br];
+    return [p.bp, c, br === 'neu' ? 0.6 : 0.9, br === 'mic' || br === 'micLost' ? 1.5 : 1.15];
+  });
+  V[3] = view(function (p) { // aging hippocampus, old state
+    var br = p.br;
+    if (br === 'shell') return [p.bp, C.shell, 0.16, 0.85];
+    if (br === 'bves') return [p.bp, C.ves, 0.55, 0.9];
+    if (br === 'mono') return [p.bp, C.mono, 1, 1.6];
+    if (br === 'astLost' || br === 'micLost') return [p.bp, br === 'astLost' ? C.ast : C.mic, 0, 0];
+    var c = { neu: C.neu, ast: C.ast, oli: C.oli, mic: C.mic }[br];
+    return [p.bp, c, br === 'neu' ? 0.6 : 0.9, br === 'mic' ? 1.5 : 1.15];
+  });
+  V[4] = view(function (p) { // SenLearner on the old liver
+    if (p.lr === 'hepLost') return [p.lp, C.grey, 0, 0];
+    if (p.lr === 'lshell') return [p.lp, C.lsh, 0.12, 0.9];
+    if (p.senO) return [p.lp, C.sen, 1, 2.1];
+    return [p.lp, C.grey, p.lr === 'vessel' ? 0.08 : 0.16, 0.9];
+  });
+  V[5] = view(function (p) { // agent: tissue sorted into labelled cell types
+    if (p.lr === 'hepLost' || p.lr === 'vessel' || p.lr === 'lshell') return [p.lp, C.grey, 0, 0];
+    var c = CL[p.ty], s = CLS[p.ty];
+    return [[c[0] + g() * s, c[1] + g() * s * 0.8, c[2] + g() * s], livCol(p), p.ty === 'hep' ? 0.5 : 0.85, 1.1];
+  });
+
+  var VIEW_OF_CHAP = [0, 1, 2, 4, 5];
+  var ZOOM = [0.86, 0.86, 0.9, 0.86, small ? 0.78 : 0.88];
+  var BASE = [0, 0, 0.55, 0, 0.3];
+  var LEG = [
+    '<span><i style="background:#49c1b3"></i>hepatocytes</span><span><i style="background:#3a86ff"></i>endothelial</span><span><i style="background:#ffbe0b"></i>immune</span><span><i style="background:#ff4b2b"></i>senescent</span>',
+    '<span><i style="background:#49c1b3"></i>hepatocytes</span><span><i style="background:#ffbe0b"></i>myeloid</span><span><i style="background:#8f6cf0"></i>T &amp; B cells</span><span><i style="background:#ff4b2b"></i>senescent</span>',
+    '<span><i style="background:#49c1b3"></i>astrocytes</span><span><i style="background:#ffbe0b"></i>microglia</span><span><i style="background:#ff4b2b"></i>monocyte-derived</span><span><i style="background:#9b7be0"></i>neurons</span>',
+    '<span><i style="background:#ff4b2b"></i>called senescent by SenLearner</span><span><i style="background:#6b6680"></i>other cells</span>',
+    '<span><i class="ok">✓</i>label backed by its markers</span>'
+  ];
+  var AGE = [['Mouse liver', '4 months'], ['Mouse liver', '30 months'], ['Human hippocampus', 'age 25'], ['Mouse liver', '30 months'], ['Cell types', 'labelled by the agent']];
+
+  /* ---------- WebGL ---------- */
+  var vs = 'attribute vec3 p;attribute vec4 c;attribute float s;uniform float a;uniform float t;uniform float asp;uniform float sz;uniform float sc;varying vec4 vc;varying float va;' +
+    'void main(){float ca=cos(a),sa=sin(a);vec3 q=vec3(ca*p.x+sa*p.z,p.y,-sa*p.x+ca*p.z);' +
+    'float ct=cos(t),st=sin(t);q=vec3(q.x,ct*q.y-st*q.z,st*q.y+ct*q.z);' +
+    'float d=3.4;float k=d/(d-q.z);gl_Position=vec4(q.x*k*sc/asp,q.y*k*sc,0.0,1.0);' +
+    'gl_PointSize=sz*k*s;vc=c;va=0.45+0.55*clamp((q.z+1.2)/2.4,0.0,1.0);}';
+  var fs = 'precision mediump float;varying vec4 vc;varying float va;void main(){vec2 d=gl_PointCoord-0.5;float r=length(d);if(r>0.5)discard;' +
+    'float core=1.0-smoothstep(0.22,0.45,r);float halo=(1.0-smoothstep(0.0,0.5,r))*0.35;float m=max(core,halo)*va;gl_FragColor=vc*m;}';
+  function sh(type, src) { var x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { frame.classList.add('nogl'); return; }
+  gl.useProgram(prog);
+  var cur = { pos: new Float32Array(V[0].pos), col: new Float32Array(V[0].col), siz: new Float32Array(V[0].siz) };
+  function mk(arr, name, n) {
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
+    var loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0); return b;
+  }
+  var bP = mk(cur.pos, 'p', 3), bC = mk(cur.col, 'c', 4), bS = mk(cur.siz, 's', 1);
+  function upload() {
+    gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.bufferSubData(gl.ARRAY_BUFFER, 0, cur.pos);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bC); gl.bufferSubData(gl.ARRAY_BUFFER, 0, cur.col);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bS); gl.bufferSubData(gl.ARRAY_BUFFER, 0, cur.siz);
+  }
+  var U = {}; ['a', 't', 'asp', 'sz', 'sc'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+  gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+
+  // labels for the agent view
+  var lab = document.createElement('div'); lab.className = 'story-labels'; frame.appendChild(lab);
+  var labs = Object.keys(CL).map(function (k) { var e = document.createElement('span'); e.innerHTML = '<b>✓</b>' + CLN[k]; lab.appendChild(e); return { k: k, el: e }; });
+
+  var W = 0, H = 0, dpr = 1;
+  function resize() {
+    var b = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
+  }
+  var angle = 0.2, base = 0, clock = 0, tilt = 0.22, scale = 0.86, zFrom = 0.86, zTo = 0.86, last = 0, dragging = false, dx0 = 0, a0 = 0, visible = true;
+  function project(p) {
+    var ca = Math.cos(angle), sa = Math.sin(angle), x = ca * p[0] + sa * p[2], y = p[1], z = -sa * p[0] + ca * p[2];
+    var ct = Math.cos(tilt), st = Math.sin(tilt), y2 = ct * y - st * z, z2 = st * y + ct * z, k = 3.4 / (3.4 - z2);
+    return [W / 2 + (x * k * scale / (W / H)) * W / 2, H / 2 - (y2 * k * scale) * H / 2];
+  }
+
+  /* tweening between views */
+  var tw = null, state = 0, labelsOn = 0, ageTimer = null;
+  function tween(to, ms, after) {
+    var from = { pos: cur.pos.slice(), col: cur.col.slice(), siz: cur.siz.slice() }, t0 = performance.now();
+    zFrom = scale; zTo = ZOOM[VIEW_OF_CHAP.indexOf(to) < 0 ? 2 : VIEW_OF_CHAP.indexOf(to)];
+    tw = { from: from, to: V[to], t0: t0, ms: reduce ? 1 : ms, after: after };
+  }
+  function stepTween(now) {
+    if (!tw) return;
+    var f = Math.min(1, (now - tw.t0) / tw.ms), e = f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+    var A = tw.from, B = tw.to, n;
+    for (n = 0; n < N * 3; n++) cur.pos[n] = A.pos[n] + (B.pos[n] - A.pos[n]) * e;
+    for (n = 0; n < N * 4; n++) cur.col[n] = A.col[n] + (B.col[n] - A.col[n]) * e;
+    for (n = 0; n < N; n++) cur.siz[n] = A.siz[n] + (B.siz[n] - A.siz[n]) * e;
+    upload(); scale = zFrom + (zTo - zFrom) * e;
+    if (tw.onf) tw.onf(e);
+    if (f >= 1) { var cb = tw.after; tw = null; if (cb) cb(); }
+  }
+  function setAge(i, txt) { badge.innerHTML = '<b>' + AGE[i][0] + '</b><span>' + (txt || AGE[i][1]) + '</span>'; }
+  function countAge(a, b, unit, ms) {
+    if (!tw) return;
+    tw.onf = function (e) { var v = Math.round(a + (b - a) * e); badge.querySelector('span').textContent = unit === 'm' ? v + ' months' : 'age ' + v; };
+  }
+  function go(ci) {
+    if (ci === state && tw) return;
+    var prevState = state; state = ci; base = BASE[ci] || 0;
+    chaps.forEach(function (c, i) { c.classList.toggle('on', i === ci); });
+    tabs.forEach(function (b, i) { b.setAttribute('aria-pressed', i === ci ? 'true' : 'false'); });
+    legend.innerHTML = LEG[ci]; setAge(ci);
+    clearTimeout(ageTimer); labelsOn = ci === 4 ? 1 : 0; lab.classList.toggle('on', !!labelsOn);
+    if (ci === 1 && prevState === 0) { setAge(1, '4 months'); tween(1, 2600); countAge(4, 30, 'm'); }
+    else if (ci === 2) {
+      tween(2, 1400, function () {
+        ageTimer = setTimeout(function () { if (state !== 2) return; tween(3, 3600); countAge(25, 85, 'y'); }, 500);
+      });
+    }
+    else tween(VIEW_OF_CHAP[ci], 1500);
+    wake();
+  }
+
+  function draw(ts) {
+    if (!last) last = ts;
+    var dt = Math.min(ts - last, 50); last = ts;
+    if (!reduce && !dragging) { clock += dt * 0.00035; angle = base + 0.55 * Math.sin(clock); }
+    stepTween(ts);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(U.a, angle); gl.uniform1f(U.t, tilt); gl.uniform1f(U.asp, W / H); gl.uniform1f(U.sc, W / H < 1 ? scale * 0.92 : scale);
+    gl.uniform1f(U.sz, (small ? 3.4 : 4.2) * dpr);
+    gl.drawArrays(gl.POINTS, 0, N);
+    if (labelsOn) labs.forEach(function (l) {
+      var q = project(CL[l.k]); l.el.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px) translate(-50%,-50%)';
+    });
+    if (visible && (!reduce || tw || dragging)) requestAnimationFrame(draw); else running = false;
+  }
+  var running = false;
+  function wake() { if (!running) { running = true; last = 0; requestAnimationFrame(draw); } }
+
+  legend.innerHTML = LEG[0]; setAge(0); chaps[0].classList.add('on');
+  tabs.forEach(function (b, i) { b.addEventListener('click', function () {
+    go(i); var c = chaps[i]; if (c) c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  }); });
+  var replay = root.querySelector('.story-replay');
+  if (replay) replay.addEventListener('click', function () {
+    if (state === 1) { cur = { pos: V[0].pos.slice(), col: V[0].col.slice(), siz: V[0].siz.slice() }; upload(); state = 0; go(1); }
+    else if (state === 2) { cur = { pos: V[2].pos.slice(), col: V[2].col.slice(), siz: V[2].siz.slice() }; upload(); state = -1; go(2); }
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) go(chaps.indexOf(e.target)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    chaps.forEach(function (c) { io.observe(c); });
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) wake(); }).observe(frame);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });
+  cv.addEventListener('pointerdown', function (e) { dragging = true; dx0 = e.clientX; a0 = angle; cv.setPointerCapture(e.pointerId); wake(); });
+  cv.addEventListener('pointermove', function (e) { if (dragging) angle = a0 + (e.clientX - dx0) * 0.008; });
+  cv.addEventListener('pointerup', function () { dragging = false; base = angle - 0.55 * Math.sin(clock); });
+  cv.addEventListener('pointercancel', function () { dragging = false; });
+  window.addEventListener('resize', resize);
+  resize(); wake();
+})();
