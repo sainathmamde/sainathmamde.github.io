@@ -301,6 +301,34 @@
     scale = zoomOf(a) + (zoomOf(b) - zoomOf(a)) * e;
     upload();
   }
+
+  /* heads-up panel: liver proportions, brain age timeline, agent pipeline */
+  var hud = root.querySelector('.story-hud'), hudKey = '';
+  function hudBuild(key) {
+    if (key === 'liver') hud.innerHTML = [['Hepatocytes', '#49c1b3', 100], ['Myeloid cells', '#ffbe0b', 20], ['p21+ cells', '#ff5a3c', 20]].map(function (r) {
+      return '<div class="hr"><span>' + r[0] + '</span><i><em style="background:' + r[1] + '" data-max="' + r[2] + '"></em></i><b>0%</b></div>'; }).join('') + '<p class="hs">share of all liver cells, 4 vs 30 months</p>';
+    else if (key === 'brain') hud.innerHTML = '<div class="tl"><i></i><u style="left:37.5%"></u><em></em></div><div class="tlx"><span>20</span><span style="left:37.5%">turning point ~50</span><span style="right:0;left:auto">100</span></div>';
+    else hud.innerHTML = '<ol class="pp"><li>Raw cells</li><li>QC</li><li>Cluster</li><li>Annotate</li></ol>';
+  }
+  function hudUpdate(key, sa, sb, tt, near) {
+    if (key !== hudKey) { hudKey = key; hudBuild(key); }
+    if (key === 'liver') {
+      var A = (sa.dataset.m || near.dataset.m || '').split(',').map(Number), B = (sb.dataset.m || near.dataset.m || '').split(',').map(Number);
+      if (!sa.closest('[data-k="liver"]')) A = B; if (!sb.closest('[data-k="liver"]')) B = A;
+      [].slice.call(hud.querySelectorAll('.hr')).forEach(function (row, i) {
+        var v = A[i] + (B[i] - A[i]) * tt, em = row.querySelector('em');
+        em.style.width = Math.min(100, v / +em.dataset.max * 100) + '%'; row.querySelector('b').textContent = (Math.abs(v - Math.round(v)) < 0.05 ? Math.round(v) : v.toFixed(1)) + '%';
+      });
+    } else if (key === 'brain') {
+      var na = +(sa.dataset.n || 25), nb = +(sb.dataset.n || na), age = na + (nb - na) * tt;
+      if (!sa.closest('[data-k="brain"]')) age = nb;
+      hud.querySelector('em').style.left = ((age - 20) / 80 * 100) + '%';
+      hud.querySelector('.tl i').style.width = ((age - 20) / 80 * 100) + '%';
+    } else {
+      var k = +(near.dataset.i || 0);
+      [].slice.call(hud.querySelectorAll('li')).forEach(function (li, i) { li.className = i < k ? 'done' : i === k ? 'on' : ''; });
+    }
+  }
   function fromScroll() {
     var mid = window.innerHeight * (small ? 0.68 : 0.5), i, k = 0, t = 0;
     var cs = stops.map(function (s) { var r = s.getBoundingClientRect(); return r.top + r.height / 2; });
@@ -325,6 +353,7 @@
     var lk = near.dataset.l || key; if (legend.dataset.k !== lk) { legend.dataset.k = lk; legend.innerHTML = LEG[lk]; }
     var lon = near.dataset.l === 'agent2' && tt > 0.4 || (sa.dataset.l === 'agent2' && sb.dataset.l === 'agent2');
     lab.classList.toggle('on', !!(near.dataset.l === 'agent2'));
+    hudUpdate(key, sa, sb, tt, near);
   }
 
   function draw(ts) {

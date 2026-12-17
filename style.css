@@ -587,3 +587,51 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .chap .chead h3{opacity:.45;transition:opacity .35s}
 .chap.on .chead h3{opacity:1}
 @media (max-width:900px){.chap .step{min-height:70vh;align-items:center;padding:0}.chap .step p{font-size:16.5px;background:rgba(12,10,18,.82);padding:14px 16px;border-radius:14px}.chap .chead{min-height:20vh}}
+
+/* richer story */
+.story-lede{font-size:18px;line-height:1.65;color:rgba(255,255,255,.7);max-width:720px;margin:-8px 0 8px}
+.chap .chead{position:relative;min-height:58vh;justify-content:center;padding:6vh 0}
+.chap .bignum{position:absolute;top:2vh;left:-6px;font-size:clamp(110px,14vw,190px);font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.12);letter-spacing:-.04em;pointer-events:none;z-index:0}
+.chap .chead>*{position:relative;z-index:1}
+.chap .chead h3{font-size:clamp(28px,3.2vw,40px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em}
+.cintro{font-size:17px;line-height:1.65;color:rgba(255,255,255,.72);margin:0 0 16px;max-width:520px}
+.cchips{display:flex;flex-wrap:wrap;gap:6px}
+.cchips span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.8)}
+.chap .step .kick{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.35);margin:0 0 10px;transition:color .35s}
+.chap .step.on .kick{color:#7fd6c8}
+.chap .step{border-left:2px solid rgba(255,255,255,.08);padding-left:22px;transition:border-color .35s}
+.chap .step.on{border-left-color:#7fd6c8}
+.story-hud{position:absolute;right:14px;top:14px;width:min(230px,46%);background:rgba(12,10,18,.72);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;font-size:12px;color:rgba(255,255,255,.8);backdrop-filter:blur(6px)}
+.story-hud .hr{display:grid;grid-template-columns:82px 1fr 40px;align-items:center;gap:8px;margin:0 0 7px}
+.story-hud .hr i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.story-hud .hr em{display:block;height:100%;border-radius:3px;transition:width .15s}
+.story-hud .hr b{text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+.story-hud .hs{margin:4px 0 0;font-size:10.5px;color:rgba(255,255,255,.45)}
+.story-hud .tl{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:8px 2px 6px}
+.story-hud .tl i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#49c1b3,#ff5a3c)}
+.story-hud .tl u{position:absolute;top:-4px;width:2px;height:14px;background:#ffbe0b}
+.story-hud .tl em{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+.story-hud .tlx{position:relative;height:14px;font-size:10.5px;color:rgba(255,255,255,.5)}
+.story-hud .tlx span{position:absolute;top:0;white-space:nowrap}
+.story-hud .tlx span:nth-child(2){transform:translateX(-50%);color:#ffbe0b}
+.story-hud .pp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:pp}
+.story-hud .pp li{counter-increment:pp;display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.45);font-weight:600}
+.story-hud .pp li:before{content:counter(pp);display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.25);font-size:10.5px}
+.story-hud .pp li.done{color:rgba(255,255,255,.7)}.story-hud .pp li.done:before{content:"✓";background:#5ec962;border-color:#5ec962;color:#0c0a12}
+.story-hud .pp li.on{color:#fff}.story-hud .pp li.on:before{background:#fff;color:#0c0a12;border-color:#fff}
+@media (max-width:900px){
+  .story-lede{font-size:16px}
+  .chap .chead{min-height:70vh;padding:2vh 0;justify-content:flex-end}
+  .chap .chead .cintro,.chap .chead h3,.chap .chead .cnum,.cchips{background:none}
+  .chap .chead{background:linear-gradient(180deg,transparent,rgba(12,10,18,.9) 40%);border-radius:14px}
+  .chap .bignum{top:auto;bottom:40%;font-size:120px}
+  .chap .step{border-left:0;padding-left:0}
+  .chap .step>div{background:rgba(12,10,18,.86);padding:14px 16px;border-radius:14px;border-left:2px solid #7fd6c8}
+  .chap .step p{background:none;padding:0}
+  .story-hud{top:64px;bottom:auto;right:10px;width:150px;padding:7px 9px;font-size:10.5px}
+  .story-frame{height:44vh}
+  .story-age span{font-size:18px}
+  .story-hud .hr{grid-template-columns:66px 1fr 34px;gap:6px;margin-bottom:5px}
+  .story-hud .pp{flex-direction:row;flex-wrap:wrap;gap:6px 10px}
+  .story-hud .hs{display:none}
+}
