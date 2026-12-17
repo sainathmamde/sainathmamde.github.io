@@ -18,7 +18,7 @@
 <meta name="description" content="Sainath Mamde builds machine learning and single-cell multi-omic methods to study aging, cellular senescence and gene regulation. PhD candidate, UC San Diego.">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1797491340">
+<link rel="stylesheet" href="style.css?v=1797492088">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,29 +81,19 @@
   <div class="wrap story-grid">
     <div class="story-text">
       <article class="chap">
-        <p class="cnum">01 · A young liver</p>
-        <h3>Mostly hepatocytes, and almost no senescent cells</h3>
-        <p>In a 4-month-old mouse, about three in four cells in the liver are hepatocytes, the cells that do its metabolic work. Senescent cells, which have stopped dividing but refuse to die, are hard to find.</p>
+        <p class="cnum">01 · Mouse liver, 4 to 30 months</p>
+        <h3>The aging liver loses its hepatocytes and fills with senescent cells</h3>
+        <p>By 30 months, hepatocytes fall from about three in four cells to under half, as immune cells move in around the vessels. Senescent cells rise in hepatocytes, cholangiocytes, myeloid cells and T cells. They're rare and look different in each cell type, so I built <a href="#senlearner">SenLearner</a> to find them one cell type at a time. Collaborating SenNet labs now use it as a shared standard.</p>
       </article>
       <article class="chap">
-        <p class="cnum">02 · The same liver at 30 months</p>
-        <h3>Hepatocytes are lost, immune cells move in</h3>
-        <p>By 30 months, hepatocytes fall to about 45% of cells as immune cells expand. Senescent cells rise in hepatocytes, cholangiocytes, myeloid cells and T cells, and liver identity factors like HNF4A lose ground to stress factors such as AP-1 and NF-κB.</p>
-      </article>
-      <article class="chap">
-        <p class="cnum">03 · The aging human brain</p>
+        <p class="cnum">02 · Human hippocampus, age 20 to 100</p>
         <h3>Astrocytes are lost, and blood-derived cells replace microglia</h3>
-        <p>In our study of the human hippocampus in 40 donors aged 20 to 100, astrocytes were among the cells lost most with age. The brain's resident immune cells, microglia, were increasingly replaced by cells derived from blood monocytes, and many of these changes begin around age 50.</p>
+        <p>In our study of 40 donors, astrocytes were among the cells lost most with age. The brain's resident immune cells, microglia, were increasingly replaced by cells derived from blood monocytes, and many of these changes begin around age 50.</p>
       </article>
       <article class="chap">
-        <p class="cnum">04 · Finding the few that matter</p>
-        <h3>Senescence, learned one cell type at a time</h3>
-        <p>Senescent cells are rare, look different in every cell type, and no single marker finds them. I built <a href="#senlearner">SenLearner</a> to learn senescence inside each cell type and give every cell a calibrated probability, with the genes behind the call. Collaborating SenNet labs now use it as a shared standard.</p>
-      </article>
-      <article class="chap">
-        <p class="cnum">05 · What I'm building now</p>
-        <h3>Agents that run the analysis and check their work</h3>
-        <p><a href="#scagent">scOmicsAgent</a> takes a dataset and a plain-language goal, then plans, runs and reviews the analysis, from raw cells to labelled cell types. It only accepts a label when that type's markers back it up, and on a standard benchmark it labels 94.7% of cells correctly.</p>
+        <p class="cnum">03 · scOmicsAgent</p>
+        <h3>Automating preprocessing and cell-type annotation</h3>
+        <p>Every dataset needs the same careful work before any biology: quality control, normalization, clustering and cell-type annotation. <a href="#scagent">scOmicsAgent</a> takes raw cells and a plain-language goal and does that work with best-practice tools, and its reviewer only accepts a label when that type's markers back it up. On a standard benchmark it labels 94.7% of cells correctly.</p>
       </article>
     </div>
     <div class="story-vis">
@@ -114,7 +104,7 @@
         <div class="story-legend" aria-hidden="true"></div>
       </div>
       <div class="story-tabs" role="group" aria-label="Choose a view">
-        <button type="button" aria-pressed="true">Young liver</button><button type="button" aria-pressed="false">Old liver</button><button type="button" aria-pressed="false">Brain</button><button type="button" aria-pressed="false">SenLearner</button><button type="button" aria-pressed="false">Agent</button>
+        <button type="button" aria-pressed="true">Liver</button><button type="button" aria-pressed="false">Brain</button><button type="button" aria-pressed="false">scOmicsAgent</button>
       </div>
       <p class="story-note">Illustrative 3D models; liver cell proportions follow our data. Drag to rotate.</p>
     </div>
@@ -406,7 +396,7 @@
 })();
 </script>
 <script>document.querySelectorAll("a[data-u]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();window.location.href="mailto:"+a.dataset.u+"@"+a.dataset.d;});});</script>
-<script src="js/organs3d.js?v=5" defer></script>
+<script src="js/organs3d.js?v=7" defer></script>
 <script src="js/layers.js?v=2" defer></script>
 <script src="js/umap3d.js?v=13"></script>
 <script src="js/umap.js?v=3"></script>
