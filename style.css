@@ -655,3 +655,15 @@ html{scroll-behavior:smooth}
 .hero-stats .stat b{font-size:38px}
 @media (max-width:980px){.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}.hero-stats .stat b{font-size:28px}}
 @media (max-width:640px){.hero-stats .stat b{font-size:24px}}
+
+/* genome tracks overlay */
+.story-tracks{position:absolute;left:16px;right:16px;top:70px;bottom:52px;opacity:0;transition:opacity .45s;pointer-events:none}
+.story-tracks svg{width:100%;height:100%}
+.story-tracks .tl{fill:rgba(255,255,255,.6);font-size:22px;font-weight:600}
+.story-tracks .tf{fill:#0c0a12;font-size:17px;font-weight:800}
+.story-frame canvas{transition:opacity .45s}
+.story-frame.gene-on canvas{opacity:.08}
+.story-frame.gene-on .story-tracks{opacity:1}
+.story-frame.gene-on .story-hud{opacity:0}
+.story-hud{transition:opacity .35s}
+@media (max-width:900px){.story-tracks{top:58px;left:8px;right:8px;bottom:64px}}

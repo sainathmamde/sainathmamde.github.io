@@ -291,6 +291,7 @@
     brain: '<span><i style="background:#a58bf0"></i>neurons</span><span><i style="background:#49c1b3"></i>astrocytes</span><span><i style="background:#ffbe0b"></i>microglia</span><span><i style="background:#ff4b2b"></i>monocyte-derived</span>',
     agent: '<span><i style="background:#8a84a8"></i>cells</span><span><i style="background:#ff4b2b"></i>fails quality control</span>',
     agent3: '<span><i style="background:linear-gradient(90deg,#49c1b3,#ffbe0b,#3a86ff,#8f6cf0)"></i>clusters, each a different color</span>',
+    gene: '<span><i style="background:#49c1b3"></i>open chromatin</span><span><i style="background:#ffbe0b"></i>active mark</span><span><i style="background:#a58bf0"></i>methylated CpG</span><span><i style="background:#ff5a3c"></i>stress factor sites</span>',
     agent2: '<span><i class="ok">✓</i>label backed by its markers</span>'
   };
   function zoomOf(v) { return v <= 1 || v === 4 || v === 9 || v === 10 ? 0.86 : (v <= 3 || v === 11) ? 0.9 : (small ? 0.8 : 0.88); }
@@ -333,6 +334,51 @@
       [].slice.call(hud.querySelectorAll('li')).forEach(function (li, i) { li.className = i < k ? 'done' : i === k ? 'on' : ''; });
     }
   }
+
+  /* genome-browser view for the "inside the nucleus" steps (schematic) */
+  var tracks = root.querySelector('.story-tracks'), gLast = -1;
+  var PK = [{x: 0.16, w: 0.035, id: 1, lab: 'HNF4A'}, {x: 0.34, w: 0.03, id: 1, lab: 'CEBP'}, {x: 0.52, w: 0.03, id: 0, lab: 'AP-1'}, {x: 0.69, w: 0.03, id: 0, lab: 'NF-κB'}];
+  var CPG = []; (function () { var rr = rng(77); for (var i = 0; i < 46; i++) CPG.push([0.03 + rr() * 0.94, rr()]); })();
+  function peakPath(W2, y0, h, g, sel) {
+    var d = 'M0,' + y0, n = 160;
+    for (var i = 0; i <= n; i++) {
+      var x = i / n, v = 0.03 * Math.sin(x * 47) * Math.sin(x * 13) + 0.03;
+      PK.forEach(function (p) { var amp = sel(p, g); v += amp * Math.exp(-Math.pow((x - p.x) / p.w, 2)); });
+      d += ' L' + (x * W2).toFixed(1) + ',' + (y0 - Math.max(0, v) * h).toFixed(1);
+    }
+    return d + ' L' + W2 + ',' + y0 + ' Z';
+  }
+  function drawTracks(g) {
+    if (Math.abs(g - gLast) < 0.004) return; gLast = g;
+    var W2 = 1000, H2 = 560, top = 120;
+    var acc = function (p, g) { return p.id ? 1 - 0.8 * g : 0.08 + 0.85 * g; };
+    var k27 = function (p, g) { return p.id ? 0.8 - 0.65 * g : 0.05 + 0.6 * g; };
+    var svg = '<svg viewBox="0 0 ' + W2 + ' ' + H2 + '" preserveAspectRatio="xMidYMid meet">';
+    var rows = [['Accessibility (ATAC)', '#49c1b3', acc, top + 120], ['H3K27ac', '#ffbe0b', k27, top + 250]];
+    rows.forEach(function (r) {
+      svg += '<text x="' + (W2 - 6) + '" y="' + (r[3] - 76) + '" text-anchor="end" class="tl">' + r[0] + '</text>';
+      svg += '<path d="' + peakPath(W2, r[3], 95, g, r[2]) + '" fill="' + r[1] + '" fill-opacity=".85"/>';
+      svg += '<line x1="0" x2="' + W2 + '" y1="' + r[3] + '" y2="' + r[3] + '" stroke="rgba(255,255,255,.15)"/>';
+    });
+    var my = top + 330;
+    svg += '<text x="' + (W2 - 6) + '" y="' + (my - 40) + '" text-anchor="end" class="tl">DNA methylation (CpG)</text><line x1="0" x2="' + W2 + '" y1="' + my + '" y2="' + my + '" stroke="rgba(255,255,255,.15)"/>';
+    CPG.forEach(function (c) {
+      var near = PK.reduce(function (m, p) { return Math.min(m, Math.abs(c[0] - p.x)); }, 9) < 0.05;
+      var lvl = near ? 0.12 : 0.7 + 0.25 * c[1];
+      lvl = Math.max(0, Math.min(1, lvl));
+      var X = c[0] * W2; svg += '<line x1="' + X + '" x2="' + X + '" y1="' + my + '" y2="' + (my - 22) + '" stroke="rgba(255,255,255,.3)"/><circle cx="' + X + '" cy="' + (my - 24) + '" r="6" fill="rgba(165,139,240,' + (0.15 + 0.85 * lvl).toFixed(2) + ')" stroke="#a58bf0"/>';
+    });
+    var gy = top + 390;
+    svg += '<line x1="40" x2="960" y1="' + gy + '" y2="' + gy + '" stroke="rgba(255,255,255,.6)" stroke-width="2"/>';
+    [[90, 60], [260, 40], [450, 70], [640, 45], [800, 90]].forEach(function (e) { svg += '<rect x="' + e[0] + '" y="' + (gy - 9) + '" width="' + e[1] + '" height="18" rx="2" fill="#e6e1f5"/>'; });
+    svg += '<path d="M60,' + (gy - 22) + ' l0,-14 l40,0" fill="none" stroke="#e6e1f5" stroke-width="2"/><path d="M96,' + (gy - 42) + ' l8,6 l-8,6" fill="none" stroke="#e6e1f5" stroke-width="2"/>';
+    svg += '<text x="960" y="' + (gy + 32) + '" text-anchor="end" class="tl">a liver gene and its enhancers</text>';
+    PK.forEach(function (p) {
+      var on = p.id ? 1 - g : g, X = p.x * W2;
+      svg += '<g opacity="' + (0.35 + 0.65 * on).toFixed(2) + '"><rect x="' + (X - 46) + '" y="' + (top - 24) + '" width="92" height="28" rx="14" fill="' + (p.id ? '#49c1b3' : '#ff5a3c') + '"/><text x="' + X + '" y="' + (top - 5) + '" text-anchor="middle" class="tf">' + p.lab + '</text></g>';
+    });
+    tracks.innerHTML = svg + '</svg>';
+  }
   function fromScroll() {
     var mid = window.innerHeight * (small ? 0.68 : 0.5), i, k = 0, t = 0;
     var cs = stops.map(function (s) { var r = s.getBoundingClientRect(); return r.top + r.height / 2; });
@@ -358,6 +404,9 @@
     var lon = near.dataset.l === 'agent2' && tt > 0.4 || (sa.dataset.l === 'agent2' && sb.dataset.l === 'agent2');
     lab.classList.toggle('on', !!(near.dataset.l === 'agent2'));
     hudUpdate(key, sa, sb, tt, near);
+    var gon = near.dataset.g != null;
+    frame.classList.toggle('gene-on', gon);
+    if (gon) { var ga = sa.dataset.g != null ? +sa.dataset.g : 0, gb = sb.dataset.g != null ? +sb.dataset.g : ga; drawTracks(ga + (gb - ga) * tt); }
   }
 
   function draw(ts) {
