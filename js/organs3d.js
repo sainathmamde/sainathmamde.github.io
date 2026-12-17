@@ -28,9 +28,9 @@
 
   var N = small ? 7000 : 15000;
   var C = {
-    hep: hex('#49c1b3'), endo: hex('#3a86ff'), stel: hex('#e573da'), chol: hex('#ed217c'), mye: hex('#ffbe0b'), lym: hex('#8f6cf0'),
+    hep: hex('#49c1b3'), endo: hex('#4d6fa8'), stel: hex('#4d6fa8'), chol: hex('#4d6fa8'), mye: hex('#ffbe0b'), lym: hex('#ffbe0b'),
     sen: hex('#ff4b2b'), grey: hex('#6b6680'),
-    neu: hex('#9b7be0'), ast: hex('#49c1b3'), oli: hex('#3a86ff'), mic: hex('#ffbe0b'), mono: hex('#ff4b2b'), ves: hex('#b8324a'), shell: hex('#8a84a8'), lsh: hex('#b06a5e')
+    neu: hex('#8a84a8'), ast: hex('#49c1b3'), oli: hex('#4d6fa8'), mic: hex('#ffbe0b'), mono: hex('#ff4b2b'), ves: hex('#b8324a'), shell: hex('#8a84a8'), lsh: hex('#b06a5e')
   };
 
   /* ---------- shapes ---------- */
@@ -119,7 +119,7 @@
   var LW = [450, 300, 120, 40, 20, 25, 25, 25, 100, 40, 90, 90, 260];
   // brain: shell, hippocampal neurons, astrocytes kept/lost, oligodendrocytes, microglia kept/lost, monocyte-derived (enter from vessels), vessel
   var BR = ['shell', 'neu', 'ast', 'astLost', 'oli', 'mic', 'micLost', 'mono', 'bves'];
-  var BW = [620, 120, 60, 40, 70, 26, 26, 28, 55];
+  var BW = [900, 110, 60, 40, 50, 22, 22, 24, 45];
 
   var P = [];
   for (var i = 0; i < N; i++) {
@@ -134,19 +134,20 @@
     var ty = lr.replace('Lost', '').replace('New', '');
     p.ty = ty;
     p.senY = ty === 'hep' && r() < 0.003;
-    p.senO = (ty === 'hep' && lr === 'hep' && r() < 0.03) || (ty === 'chol' && r() < 0.08) || (ty === 'mye' && r() < 0.05) || (ty === 'lym' && r() < 0.03);
+    p.senO = (ty === 'hep' && lr === 'hep' && r() < 0.025) || (ty === 'chol' && r() < 0.06) || (ty === 'mye' && r() < 0.04) || (ty === 'lym' && r() < 0.02);
     // brain positions
     if (br === 'shell') p.bp = brainShell();
     else if (br === 'bves') p.bp = (function () { var v = bvpts[(r() * bvpts.length) | 0]; return [v[0] + g() * 0.008, v[1] + g() * 0.008, v[2] + g() * 0.008]; })();
     else p.bp = hippoPoint(br === 'neu' ? 0.036 : 0.048);
     if (br === 'mono') { var v2 = bvpts[(r() * bvpts.length * 0.999) | 0]; p.bv = [v2[0], v2[1], v2[2]]; }
     p.lp[0] += 0.18;
-    p.qcBad = r() < 0.09;
+    p.qcBad = r() < 0.06;
     p.raw = (function () { for (;;) { var x = g() * 0.27, y = g() * 0.2, z = g() * 0.24; return [x, y, z]; } })();
     P.push(p);
   }
   // cluster embedding for the agent view (liver cell types)
   var CL = { hep: [-0.3, 0.0, 0.0], endo: [0.72, 0.12, -0.1], stel: [0.6, -0.38, 0.35], chol: [0.12, -0.5, -0.35], mye: [-0.12, 0.55, 0.15], lym: [-0.8, -0.38, 0.3] };
+  var CC = { hep: hex('#49c1b3'), endo: hex('#3a86ff'), stel: hex('#e573da'), chol: hex('#ed217c'), mye: hex('#ffbe0b'), lym: hex('#8f6cf0') };
   var CLN = { hep: 'Hepatocytes', endo: 'Endothelial', stel: 'Stellate cells', chol: 'Cholangiocytes', mye: 'Myeloid cells', lym: 'T & B cells' };
   var CLS = { hep: 0.17, endo: 0.09, stel: 0.06, chol: 0.06, mye: 0.08, lym: 0.09 };
 
@@ -163,36 +164,36 @@
   var V = [];
   V[0] = view(function (p) { // young liver
     var lr = p.lr;
-    if (lr === 'lshell') return [p.lp, C.lsh, 0.2, 0.9];
+    if (lr === 'lshell') return [p.lp, C.lsh, 0.12, 0.9];
     if (/New$/.test(lr)) return [p.lp, C.grey, 0, 0];
-    if (lr === 'vessel') return [p.lp, C.endo, 0.22, 1];
-    if (p.senY) return [p.lp, C.sen, 1, 1.9];
-    return [p.lp, livCol(p), lr === 'hep' || lr === 'hepLost' ? 0.34 : 0.75, 0.95];
+    if (lr === 'vessel') return [p.lp, C.ves, 0.35, 1];
+    if (p.senY) return [p.lp, C.sen, 1, 1.7];
+    return [p.lp, livCol(p), lr === 'hep' || lr === 'hepLost' ? 0.55 : 0.5, 1];
   });
   V[1] = view(function (p) { // old liver
     var lr = p.lr;
-    if (lr === 'lshell') return [p.lp, C.lsh, 0.2, 0.9];
+    if (lr === 'lshell') return [p.lp, C.lsh, 0.12, 0.9];
     if (lr === 'hepLost') return [p.lp, C.hep, 0, 0];
-    if (lr === 'vessel') return [p.lp, C.endo, 0.22, 1];
-    if (p.senO) return [p.lp, C.sen, 1, 1.9];
-    return [p.lp, livCol(p), lr === 'hep' ? 0.34 : 0.8, 0.95];
+    if (lr === 'vessel') return [p.lp, C.ves, 0.35, 1];
+    if (p.senO) return [p.lp, C.sen, 1, 1.7];
+    return [p.lp, livCol(p), lr === 'hep' ? 0.55 : (p.ty === 'mye' || p.ty === 'lym' ? 0.9 : 0.5), 1];
   });
   V[2] = view(function (p) { // aging hippocampus, young state (animated to V3 on entry)
     var br = p.br;
-    if (br === 'shell') return [p.bp, C.shell, 0.16, 0.85];
-    if (br === 'bves') return [p.bp, C.ves, 0.55, 0.9];
-    if (br === 'mono') return [p.bv, C.mono, 0.9, 1.3];
+    if (br === 'shell') return [p.bp, C.shell, 0.22, 0.9];
+    if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
+    if (br === 'mono') return [p.bv, C.mono, 0.9, 1.1];
     var c = { neu: C.neu, ast: C.ast, astLost: C.ast, oli: C.oli, mic: C.mic, micLost: C.mic }[br];
-    return [p.bp, c, br === 'neu' ? 0.6 : 0.9, br === 'mic' || br === 'micLost' ? 1.5 : 1.15];
+    return [p.bp, c, br === 'neu' ? 0.35 : 0.9, br === 'mic' || br === 'micLost' ? 1.4 : 1.1];
   });
   V[3] = view(function (p) { // aging hippocampus, old state
     var br = p.br;
-    if (br === 'shell') return [p.bp, C.shell, 0.16, 0.85];
-    if (br === 'bves') return [p.bp, C.ves, 0.55, 0.9];
-    if (br === 'mono') return [p.bp, C.mono, 1, 1.6];
+    if (br === 'shell') return [p.bp, C.shell, 0.22, 0.9];
+    if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
+    if (br === 'mono') return [p.bp, C.mono, 1, 1.4];
     if (br === 'astLost' || br === 'micLost') return [p.bp, br === 'astLost' ? C.ast : C.mic, 0, 0];
     var c = { neu: C.neu, ast: C.ast, oli: C.oli, mic: C.mic }[br];
-    return [p.bp, c, br === 'neu' ? 0.6 : 0.9, br === 'mic' ? 1.5 : 1.15];
+    return [p.bp, c, br === 'neu' ? 0.35 : 0.9, br === 'mic' ? 1.4 : 1.1];
   });
   V[4] = view(function (p) { // SenLearner on the old liver
     if (p.lr === 'hepLost') return [p.lp, C.grey, 0, 0];
@@ -203,19 +204,19 @@
   V[5] = view(function (p) { // agent: tissue sorted into labelled cell types
     if (p.lr === 'hepLost' || p.lr === 'vessel' || p.lr === 'lshell') return [p.lp, C.grey, 0, 0];
     var c = CL[p.ty], s = CLS[p.ty];
-    return [[c[0] + g() * s, c[1] + g() * s * 0.8, c[2] + g() * s], livCol(p), p.ty === 'hep' ? 0.5 : 0.85, 1.1];
+    return [[c[0] + g() * s, c[1] + g() * s * 0.8, c[2] + g() * s], CC[p.ty], 0.85, 1.1];
   });
 
   function vis(p) { return !(p.lr === 'hepLost' || p.lr === 'vessel' || p.lr === 'lshell'); }
-  V[6] = view(function (p) { if (!vis(p)) return [p.lp, C.grey, 0, 0]; return [p.raw, C.shell, 0.55, 1.0]; });        // raw cells
-  V[7] = view(function (p) { if (!vis(p)) return [p.lp, C.grey, 0, 0]; return [p.raw, p.qcBad ? C.sen : C.shell, p.qcBad ? 1 : 0.3, p.qcBad ? 2.2 : 1.0]; }); // QC flags
-  V[8] = view(function (p) { if (!vis(p) || p.qcBad) return [p.raw, C.grey, 0, 0]; return [p.raw, C.shell, 0.55, 1.0]; });  // filtered
+  V[6] = view(function (p) { if (!vis(p)) return [p.lp, C.grey, 0, 0]; return [p.raw, C.shell, 0.6, 1.0]; });        // raw cells
+  V[7] = view(function (p) { if (!vis(p)) return [p.lp, C.grey, 0, 0]; return [p.raw, p.qcBad ? C.sen : C.shell, p.qcBad ? 1 : 0.5, p.qcBad ? 1.5 : 1.0]; }); // QC flags
+  V[8] = view(function (p) { if (!vis(p) || p.qcBad) return [p.raw, C.grey, 0, 0]; return [p.raw, C.shell, 0.6, 1.0]; });  // filtered
   var VIEW_OF_CHAP = [1, 3, 5];
   var BASE = [0, 0.55, 0.3];
   function zoomOf(v) { return v <= 1 || v === 4 ? 0.86 : v <= 3 ? 0.9 : (small ? 0.78 : 0.88); }
   var LEG = [
-    '<span><i style="background:#49c1b3"></i>hepatocytes</span><span><i style="background:#ffbe0b"></i>myeloid</span><span><i style="background:#8f6cf0"></i>T &amp; B cells</span><span><i style="background:#ff4b2b"></i>senescent</span>',
-    '<span><i style="background:#49c1b3"></i>astrocytes</span><span><i style="background:#ffbe0b"></i>microglia</span><span><i style="background:#ff4b2b"></i>monocyte-derived</span><span><i style="background:#9b7be0"></i>neurons</span>',
+    '<span><i style="background:#49c1b3"></i>hepatocytes</span><span><i style="background:#ffbe0b"></i>immune cells</span><span><i style="background:#4d6fa8"></i>other liver cells</span><span><i style="background:#ff4b2b"></i>senescent</span>',
+    '<span><i style="background:#49c1b3"></i>astrocytes</span><span><i style="background:#ffbe0b"></i>microglia</span><span><i style="background:#ff4b2b"></i>monocyte-derived</span>',
     '<span><i class="ok">✓</i>label backed by its markers</span>'
   ];
   var AGE = [['Mouse liver', '4 months'], ['Human hippocampus', 'age 25'], ['scOmicsAgent', '1 · Load raw cells']];
@@ -227,7 +228,7 @@
     'float d=3.4;float k=d/(d-q.z);gl_Position=vec4(q.x*k*sc/asp,q.y*k*sc,0.0,1.0);' +
     'gl_PointSize=sz*k*s;vc=c;va=0.45+0.55*clamp((q.z+1.2)/2.4,0.0,1.0);}';
   var fs = 'precision mediump float;varying vec4 vc;varying float va;void main(){vec2 d=gl_PointCoord-0.5;float r=length(d);if(r>0.5)discard;' +
-    'float core=1.0-smoothstep(0.22,0.45,r);float halo=(1.0-smoothstep(0.0,0.5,r))*0.35;float m=max(core,halo)*va;gl_FragColor=vc*m;}';
+    'float core=1.0-smoothstep(0.3,0.5,r);float halo=0.0;float m=max(core,halo)*va;gl_FragColor=vc*m;}';
   function sh(type, src) { var x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; }
   var prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
@@ -321,7 +322,7 @@
     stepTween(ts);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(U.a, angle); gl.uniform1f(U.t, tilt); gl.uniform1f(U.asp, W / H); gl.uniform1f(U.sc, W / H < 1 ? scale * 0.92 : scale);
-    gl.uniform1f(U.sz, (small ? 3.4 : 4.2) * dpr);
+    gl.uniform1f(U.sz, (small ? 2.5 : 2.7) * dpr);
     gl.drawArrays(gl.POINTS, 0, N);
     if (labelsOn) labs.forEach(function (l) {
       var q = project(CL[l.k]); l.el.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px) translate(-50%,-50%)';
