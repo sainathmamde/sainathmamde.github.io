@@ -203,3 +203,19 @@ footer a{color:var(--ink)}
 }
 /* layers map on the academic site */
 #layers .lm-detail{border-radius:14px}
+
+/* findings with a key number */
+.e-find{grid-template-columns:120px minmax(0,1fr) 170px 36px}
+.e-find .kn{display:flex;flex-direction:column;align-self:center;border-left:1px solid var(--rule);padding-left:18px}
+.e-find .kn b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:30px;line-height:1.05;color:var(--accent)}
+.e-find .kn i{font-style:normal;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:4px}
+@media (max-width:640px){.e-find{grid-template-columns:1fr}.e-find .kn{border-left:0;padding-left:0;flex-direction:row;align-items:baseline;gap:10px}.e-find .kn b{font-size:22px}}
+/* software cards */
+.e-sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px}
+.e-sw .sw{display:flex;flex-direction:column;padding:28px 28px 22px;background:#fff;border:1px solid var(--rule);border-radius:10px;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.e-sw .sw:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 14px 32px rgba(20,18,26,.08)}
+.e-sw .sw-k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+.e-sw h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:30px;margin:0 0 12px}
+.e-sw p{font-size:16px;line-height:1.65;color:var(--body);margin:0 0 18px}
+.e-sw .sw-go{margin-top:auto;font-size:14px;font-weight:600;color:var(--accent)}
+.story.light .chap .step .c-chr{color:#178a96}.story.light .chap .step .c-ac{color:#c96a10}

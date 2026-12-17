@@ -247,6 +247,72 @@
     return on ? [p.lp, hex('#fde725'), 1, 1.6] : [p.lp, hex('#3b528b'), 0.35, 0.9];
   });
 
+
+  /* ---------- chromatin: DNA wrapped on nucleosomes, opening and closing with age ----------
+     Left region: a liver-identity enhancer (HNF4A). Right region: a stress-factor site (AP-1).
+     state 0 = young (left open, right closed), state 1 = old (left closed, right open). */
+  var KN = 14, HALF = 7;
+  function nucCenters(state) {
+    var cs = [];
+    for (var k = 0; k < KN; k++) {
+      var left = k < HALF, i = left ? k : k - HALF, open = left ? state === 0 : state === 1;
+      var x0 = left ? -1.0 : 0.12, w = 0.86;
+      if (open) cs.push([x0 + (i + 0.5) / HALF * w, 0.06 * Math.sin(i * 1.3), 0.05 * Math.cos(i * 1.1)]);
+      else { var cx = x0 + w / 2, row = i % 2, col = (i / 2) | 0; cs.push([cx - 0.17 + col * 0.11 + row * 0.055, -0.02 + (row ? 0.1 : -0.02), (row ? 0.07 : -0.07)]); }
+    }
+    return cs;
+  }
+  var NC = [nucCenters(0), nucCenters(1)];
+  var NSEG = 2 * KN - 1;
+  function dnaAt(u, state, w) {             // u in [0,1): position along the fibre
+    var cs = NC[state], f = u * NSEG, s = Math.min(NSEG - 1, Math.floor(f)), t = f - s;
+    if (s % 2 === 0) {                       // wrap ~1.7 turns around nucleosome s/2
+      var c = cs[s / 2], a = t * 1.7 * 6.2832, rad = 0.072;
+      return [c[0] + (t - 0.5) * 0.05, c[1] + Math.cos(a) * rad, c[2] + Math.sin(a) * rad];
+    }
+    var A = cs[(s - 1) / 2], B = cs[(s + 1) / 2], e1 = [A[0] + 0.025, A[1] + 0.072, A[2]], e2 = [B[0] - 0.025, B[1] + 0.072, B[2]];
+    var wob = 0.012 * Math.sin(t * 40 + w);
+    return [e1[0] + (e2[0] - e1[0]) * t, e1[1] + (e2[1] - e1[1]) * t + wob, e1[2] + (e2[2] - e1[2]) * t + wob];
+  }
+  var crR = rng(333);
+  P.forEach(function (p) {
+    var x = crR();
+    p.cr = x < 0.5 ? 'dna' : x < 0.86 ? 'nuc' : x < 0.9 ? 'ac' : x < 0.94 ? 'me' : x < 0.97 ? 'tfA' : 'tfB';
+    p.cu = crR(); p.ck = (crR() * KN) | 0; p.cw = crR() * 6.28;
+    var g1 = gaussR(crR), g2 = gaussR(crR), g3 = gaussR(crR); var L = Math.hypot(g1, g2, g3) || 1, rr = Math.cbrt(crR());
+    p.co = [g1 / L * rr, g2 / L * rr, g3 / L * rr];
+  });
+  function gaussR(rf) { var u = 1 - rf(), v = rf(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185 * v); }
+  var CH = { dna: hex('#b98cf0'), nuc: hex('#2bb3c0'), ac: hex('#ff9a3c'), me: hex('#f2f2f2'), tfA: hex('#49c1b3'), tfB: hex('#ff4b2b') };
+  function chromView(state) {
+    var cs = NC[state];
+    return view(function (p) {
+      var r = p.cr, k, c, leftOpen = state === 0;
+      if (r === 'dna') return [dnaAt(p.cu, state, p.cw), CH.dna, 0.9, 1.0];
+      if (r === 'nuc') { c = cs[p.ck]; return [[c[0] + p.co[0] * 0.055, c[1] + p.co[1] * 0.055, c[2] + p.co[2] * 0.055], CH.nuc, 0.75, 1.15]; }
+      if (r === 'ac') {                       // acetyl marks on tails of nucleosomes in the open region
+        k = p.ck; var leftK = k < HALF, open = leftK ? leftOpen : !leftOpen; c = cs[k];
+        var tail = [c[0] + p.co[0] * 0.03, c[1] + 0.1 + Math.abs(p.co[1]) * 0.03, c[2] + p.co[2] * 0.03];
+        return [tail, CH.ac, open ? 1 : 0, open ? 1.9 : 0];
+      }
+      if (r === 'me') {                       // DNA methylation: small clusters at CpG sites in the closed region
+        var leftClosed = !leftOpen, segA = leftClosed ? 0 : 2 * HALF, segB = leftClosed ? 2 * HALF - 1 : NSEG;
+        var site = Math.floor(p.cu * 10), su = (segA + (site + 0.5) / 10 * (segB - segA)) / NSEG, q = dnaAt(su, state, 0);
+        return [[q[0] + p.co[0] * 0.02, q[1] + 0.035 + p.co[1] * 0.02, q[2] + p.co[2] * 0.02], CH.me, 1, 1.5];
+      }
+      // transcription factors: HNF4A bound at the open left enhancer when young; AP-1 at the open right site when old
+      var isA = r === 'tfA', bound = isA ? leftOpen : !leftOpen, site = isA ? -0.57 : 0.55;
+      var base = bound ? [site, 0.17, 0.02] : [site + (isA ? -0.2 : 0.2), 0.75, 0.1];
+      return [[base[0] + p.co[0] * 0.065, base[1] + p.co[1] * 0.05, base[2] + p.co[2] * 0.065], isA ? CH.tfA : CH.tfB, bound ? 1 : 0, bound ? 1.5 : 0];
+    });
+  }
+  V[13] = chromView(0); V[14] = chromView(1);
+  var CHLAB = [
+    [[-0.57, 0.34, 0.02], 'HNF4A bound', 0], [[0.55, 0.34, 0.02], 'AP-1 bound', 1],
+    [[-0.57, -0.22, 0], 'open: gene on', 0], [[0.55, -0.22, 0], 'closed: gene off', 0],
+    [[-0.57, -0.22, 0], 'closed: gene off', 1], [[0.55, -0.22, 0], 'open: gene on', 1]
+  ];
+
   /* ---------- WebGL ---------- */
   var vs = 'attribute vec3 p;attribute vec4 c;attribute float s;uniform float a;uniform float t;uniform float asp;uniform float sz;uniform float sc;varying vec4 vc;varying float va;' +
     'void main(){float ca=cos(a),sa=sin(a);vec3 q=vec3(ca*p.x+sa*p.z,p.y,-sa*p.x+ca*p.z);' +
@@ -275,6 +341,8 @@
   gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
 
   var lab = document.createElement('div'); lab.className = 'story-labels'; frame.appendChild(lab);
+  var clab = document.createElement('div'); clab.className = 'story-labels chrom'; frame.appendChild(clab);
+  var clabs = CHLAB.map(function (d) { var e = document.createElement('span'); e.textContent = d[1]; e.className = /AP-1|closed|stress/.test(d[1]) && d[2] === 1 && /AP-1/.test(d[1]) ? 'red' : /HNF4A/.test(d[1]) ? 'teal' : ''; clab.appendChild(e); return { p: d[0], st: d[2], el: e }; });
   var labs = Object.keys(CL).map(function (k) { var e = document.createElement('span'); e.innerHTML = '<b>✓</b>' + CLN[k]; lab.appendChild(e); return { k: k, el: e }; });
 
   var W = 0, H = 0, dpr = 1;
@@ -293,19 +361,20 @@
      Every .step (and each chapter heading) is a stop with a view. The scene is the blend of the two
      stops around the middle of the screen, so scrolling drives the change and scrolling back reverses it. */
   var stops = [].slice.call(root.querySelectorAll('[data-v]'));
-  var BASE = { liver: 0, brain: 0.55, agent: 0.3, sen: 0 };
+  var BASE = { chrom: 0, liver: 0, brain: 0.55, agent: 0.3, sen: 0 };
   var LEG = {
     liver: '<span><i style="background:#49c1b3"></i>hepatocytes</span><span><i style="background:#ffbe0b"></i>immune cells</span><span><i style="background:#4d6fa8"></i>other liver cells</span><span><i style="background:#ff4b2b"></i>senescent</span>',
     brain: '<span><i style="background:#a58bf0"></i>neurons</span><span><i style="background:#49c1b3"></i>astrocytes</span><span><i style="background:#ffbe0b"></i>microglia</span><span><i style="background:#ff4b2b"></i>monocyte-derived</span>',
     agent: '<span><i style="background:#8a84a8"></i>cells</span><span><i style="background:#ff4b2b"></i>fails quality control</span>',
     agent3: '<span><i style="background:linear-gradient(90deg,#49c1b3,#ffbe0b,#3a86ff,#8f6cf0)"></i>clusters, each a different color</span>',
+    chrom: '<span><i style="background:#b98cf0"></i>DNA</span><span><i style="background:#2bb3c0"></i>histones</span><span><i style="background:#ff9a3c"></i>acetyl marks</span><span><i style="background:#f2f2f2"></i>methyl groups</span>',
     gene: '<span><i style="background:#49c1b3"></i>open chromatin</span><span><i style="background:#ffbe0b"></i>active mark</span><span><i style="background:#a58bf0"></i>methylated CpG</span><span><i style="background:#ff5a3c"></i>stress factor sites</span>',
     net: '<span><i style="background:#7fb1e0"></i>closes in senescent cells</span><span><i style="background:#ff6a4d"></i>opens in senescent cells</span><span><i style="background:#666"></i>edges: ABC enhancer–gene links</span>',
     marker: '<span><i style="background:#fde725"></i>p16 detected</span><span><i style="background:#3b528b"></i>not detected</span>',
     senl: '<span><i style="background:#ff4b2b"></i>called senescent by SenLearner</span><span><i style="background:#6b6680"></i>other cells</span>',
     agent2: '<span><i class="ok">✓</i>label backed by its markers</span>'
   };
-  function zoomOf(v) { return v <= 1 || v === 4 || v === 9 || v === 10 || v === 12 ? 0.86 : (v <= 3 || v === 11) ? 0.9 : (small ? 0.8 : 0.88); }
+  function zoomOf(v) { if (v === 13 || v === 14) return small ? 0.9 : 0.9; return v <= 1 || v === 4 || v === 9 || v === 10 || v === 12 ? 0.86 : (v <= 3 || v === 11) ? 0.9 : (small ? 0.8 : 0.88); }
   var lastKey = '', curA = -1, curB = -1, curT = -1;
   function blend(a, b, t) {
     if (a === curA && b === curB && Math.abs(t - curT) < 0.002) return;
@@ -477,6 +546,8 @@
     var lon = near.dataset.l === 'agent2' && tt > 0.4 || (sa.dataset.l === 'agent2' && sb.dataset.l === 'agent2');
     lab.classList.toggle('on', !!(near.dataset.l === 'agent2'));
     hudUpdate(key, sa, sb, tt, near);
+    var con = near.dataset.l === 'chrom'; clab.classList.toggle('on', con); frame.classList.toggle('chrom-on', con);
+    if (con) { var cst = +(near.dataset.c || 0); clabs.forEach(function (l) { l.el.style.display = l.st === cst ? '' : 'none'; }); }
     var non = near.dataset.net != null;
     frame.classList.toggle('net-on', non);
     if (non) { var na2 = sa.dataset.net != null ? +sa.dataset.net : 0, nb2 = sb.dataset.net != null ? +sb.dataset.net : na2; drawNet(na2 + (nb2 - na2) * tt); }
@@ -494,6 +565,10 @@
     gl.uniform1f(U.a, angle); gl.uniform1f(U.t, tilt); gl.uniform1f(U.asp, W / H); gl.uniform1f(U.sc, W / H < 1 ? scale * 0.92 : scale);
     gl.uniform1f(U.sz, (small ? 2.5 : 2.7) * dpr);
     gl.drawArrays(gl.POINTS, 0, N);
+    if (clab.classList.contains('on')) clabs.forEach(function (l) {
+      if (l.el.style.display === 'none') return;
+      var q = project(l.p); l.el.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px) translate(-50%,-50%)';
+    });
     if (lab.classList.contains('on')) labs.forEach(function (l) {
       var q = project(CL[l.k]); l.el.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px) translate(-50%,-50%)';
     });

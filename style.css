@@ -677,3 +677,8 @@ html{scroll-behavior:smooth}
 .story-frame.net-on .story-net{opacity:1}
 .story-frame.net-on .story-hud{opacity:0}
 @media (max-width:900px){.story-net{top:60px;left:4px;right:4px;bottom:70px}}
+
+.chap .step .c-chr{color:#2bb3c0}.chap .step .c-ac{color:#ff9a3c}
+.story-labels.chrom span{background:rgba(12,10,18,.8);font-size:12.5px;padding:4px 10px}
+.story-labels.chrom span.teal{background:#1f8f83}.story-labels.chrom span.red{background:#d2452b}
+.story-frame.chrom-on .story-hud{opacity:0}
