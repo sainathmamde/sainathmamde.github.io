@@ -700,3 +700,9 @@ html{scroll-behavior:smooth}
 @media (max-width:560px){.ti:has(.org-logo){grid-template-columns:42px minmax(0,1fr);gap:0 12px}.ti .org-logo{width:42px;height:42px;border-radius:10px;font-size:calc(var(--lfs,14px) * .85)}}
 @media (max-width:900px){.story-hud .tlx span:first-child,.story-hud .tlx span:last-child{display:none}}
 img.org-logo{display:block;object-fit:cover;padding:0;background:#fff;border:1px solid rgba(0,0,0,.08)}
+/* timeline runs through the logos */
+.timeline:has(.org-logo){border-left:0;padding-left:0;margin-left:0}
+.timeline:has(.org-logo):before{content:"";position:absolute;left:25px;top:26px;bottom:60px;width:2px;background:linear-gradient(180deg,var(--line) 0,var(--line) 85%,transparent)}
+.timeline:has(.org-logo) .ti:before{display:none}
+.timeline:has(.org-logo) .org-logo{position:relative;z-index:1;box-shadow:0 0 0 6px var(--bg,#fff),0 8px 18px -10px rgba(0,0,0,.35)}
+@media (max-width:560px){.timeline:has(.org-logo):before{left:20px;top:21px}}
