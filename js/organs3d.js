@@ -214,8 +214,8 @@
   });
   V[3] = view(function (p) { // aging hippocampus, old state
     var br = p.br;
-    if (br === 'shell') return [p.bp, [C.shell[0] * p.bsh, C.shell[1] * p.bsh, C.shell[2] * p.bsh], 0.06 + 0.34 * p.bsh, 0.85 + 0.25 * p.bsh];
-    if (br === 'ctx') return [p.bp, C.neu, 0.4, 1.0];
+    if (br === 'shell') return [p.bp, [C.shell[0] * p.bsh, C.shell[1] * p.bsh, C.shell[2] * p.bsh], 0.03 + 0.12 * p.bsh, 0.85];
+    if (br === 'ctx') return [p.bp, C.neu, 0.15, 1.0];
     if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
     if (br === 'mono') return [p.bp, C.mdm, 1, 2.7];
     if (br === 'astLost' || br === 'micLost') return [p.bp, br === 'astLost' ? C.ast : C.mic, 0, 0];
@@ -254,8 +254,8 @@
   });
   V[11] = view(function (p) { // hippocampus: astrocytes lost, microglia not yet replaced
     var br = p.br;
-    if (br === 'shell') return [p.bp, [C.shell[0] * p.bsh, C.shell[1] * p.bsh, C.shell[2] * p.bsh], 0.06 + 0.34 * p.bsh, 0.85 + 0.25 * p.bsh];
-    if (br === 'ctx') return [p.bp, C.neu, 0.4, 1.0];
+    if (br === 'shell') return [p.bp, [C.shell[0] * p.bsh, C.shell[1] * p.bsh, C.shell[2] * p.bsh], 0.03 + 0.12 * p.bsh, 0.85];
+    if (br === 'ctx') return [p.bp, C.neu, 0.15, 1.0];
     if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
     if (br === 'mono') return [[p.bv[0] + (p.bp[0] - p.bv[0]) * 0.55, p.bv[1] + (p.bp[1] - p.bv[1]) * 0.55, p.bv[2] + (p.bp[2] - p.bv[2]) * 0.55], C.mono, 1, 1.6];
     if (br === 'astLost') return [p.bp, C.ast, 0, 0];
@@ -338,11 +338,11 @@
   ];
 
   /* ---------- WebGL ---------- */
-  var vs = 'attribute vec3 p;attribute vec4 c;attribute float s;uniform float a;uniform float t;uniform float asp;uniform float sz;uniform float sc;varying vec4 vc;varying float va;' +
-    'void main(){float ca=cos(a),sa=sin(a);vec3 q=vec3(ca*p.x+sa*p.z,p.y,-sa*p.x+ca*p.z);' +
+  var vs = 'attribute vec3 p;attribute vec4 c;attribute float s;uniform float a;uniform float t;uniform float asp;uniform float sz;uniform float sc;uniform vec3 ctr;uniform float zf;varying vec4 vc;varying float va;' +
+    'void main(){vec3 pp=p-ctr;float ca=cos(a),sa=sin(a);vec3 q=vec3(ca*pp.x+sa*pp.z,pp.y,-sa*pp.x+ca*pp.z);' +
     'float ct=cos(t),st=sin(t);q=vec3(q.x,ct*q.y-st*q.z,st*q.y+ct*q.z);' +
     'float d=3.4;float k=d/(d-q.z);gl_Position=vec4(q.x*k*sc/asp,q.y*k*sc,0.0,1.0);' +
-    'gl_PointSize=sz*k*s;vc=c;va=0.5+0.5*clamp((q.z+1.2)/2.4,0.0,1.0);}';
+    'gl_PointSize=sz*k*s*zf;vc=c;va=0.5+0.5*clamp((q.z+1.2)/2.4,0.0,1.0);}';
   var fs = 'precision mediump float;varying vec4 vc;varying float va;void main(){vec2 d=gl_PointCoord-0.5;float r=length(d);if(r>0.5)discard;' +
     'float m=(1.0-smoothstep(0.3,0.5,r))*va;gl_FragColor=vc*m;}';
   function sh(type, src) { var x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; }
@@ -361,7 +361,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, bC); gl.bufferSubData(gl.ARRAY_BUFFER, 0, cur.col);
     gl.bindBuffer(gl.ARRAY_BUFFER, bS); gl.bufferSubData(gl.ARRAY_BUFFER, 0, cur.siz);
   }
-  var U = {}; ['a', 't', 'asp', 'sz', 'sc'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+  var U = {}; ['a', 't', 'asp', 'sz', 'sc', 'ctr', 'zf'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
   gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
 
   var lab = document.createElement('div'); lab.className = 'story-labels'; frame.appendChild(lab);
@@ -376,7 +376,7 @@
   }
   var angle = 0, base = 0, clock = 0, tilt = 0.22, scale = 0.86, dragging = false, dx0 = 0, a0 = 0, visible = true, last = 0, drag = 0;
   function project(p) {
-    var ca = Math.cos(angle), sa = Math.sin(angle), x = ca * p[0] + sa * p[2], y = p[1], z = -sa * p[0] + ca * p[2];
+    p = [p[0] - ctr[0], p[1] - ctr[1], p[2] - ctr[2]]; var ca = Math.cos(angle), sa = Math.sin(angle), x = ca * p[0] + sa * p[2], y = p[1], z = -sa * p[0] + ca * p[2];
     var ct = Math.cos(tilt), st = Math.sin(tilt), y2 = ct * y - st * z, z2 = st * y + ct * z, k = 3.4 / (3.4 - z2);
     return [W / 2 + (x * k * scale / (W / H)) * W / 2, H / 2 - (y2 * k * scale) * H / 2];
   }
@@ -398,7 +398,9 @@ chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style
     senl: '<span><i style="background:#ff4b2b"></i>called senescent by SenLearner</span><span><i style="background:#6b6680"></i>other cells</span>',
     agent2: '<span><i class="ok">✓</i>label backed by its markers</span>'
   };
-  function zoomOf(v) { if (v === 13 || v === 14) return small ? 0.9 : 0.9; return v <= 1 || v === 4 || v === 9 || v === 10 || v === 12 ? 0.86 : (v <= 3 || v === 11) ? 0.9 : (small ? 0.8 : 0.88); }
+  var ctr = [0, 0, 0], HIP = [-0.07, -0.16, 0];
+  function cenOf(v) { return v === 11 || v === 3 ? HIP : [0, 0, 0]; }
+  function zoomOf(v) { if (v === 11 || v === 3) return small ? 1.9 : 2.1; if (v === 13 || v === 14) return small ? 0.9 : 0.9; return v <= 1 || v === 4 || v === 9 || v === 10 || v === 12 ? 0.86 : (v <= 3 || v === 11) ? 0.9 : (small ? 0.8 : 0.88); }
   var lastKey = '', curA = -1, curB = -1, curT = -1;
   function blend(a, b, t) {
     if (a === curA && b === curB && Math.abs(t - curT) < 0.002) return;
@@ -408,6 +410,7 @@ chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style
     for (n = 0; n < N * 4; n++) cur.col[n] = A.col[n] + (B.col[n] - A.col[n]) * e;
     for (n = 0; n < N; n++) cur.siz[n] = A.siz[n] + (B.siz[n] - A.siz[n]) * e;
     scale = zoomOf(a) + (zoomOf(b) - zoomOf(a)) * e;
+    var ca3 = cenOf(a), cb3 = cenOf(b); ctr = [ca3[0] + (cb3[0] - ca3[0]) * e, ca3[1] + (cb3[1] - ca3[1]) * e, ca3[2] + (cb3[2] - ca3[2]) * e];
     upload();
   }
 
@@ -692,7 +695,7 @@ chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style
     var y = window.scrollY; speed = speed * 0.7 + 0.3 * Math.abs(y - lastY) / Math.max(dt, 1); lastY = y;
     fromScroll();
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(U.a, angle); gl.uniform1f(U.t, tilt); gl.uniform1f(U.asp, W / H); gl.uniform1f(U.sc, W / H < 1 ? scale * 0.92 : scale);
+    gl.uniform1f(U.a, angle); gl.uniform1f(U.t, tilt); gl.uniform1f(U.asp, W / H); gl.uniform1f(U.sc, W / H < 1 ? scale * 0.92 : scale); gl.uniform3f(U.ctr, ctr[0], ctr[1], ctr[2]); gl.uniform1f(U.zf, Math.max(1, Math.sqrt(scale / 0.9)));
     gl.uniform1f(U.sz, (small ? 2.5 : 2.7) * dpr);
     gl.drawArrays(gl.POINTS, 0, N);
     if (clab.classList.contains('on')) clabs.forEach(function (l) {
