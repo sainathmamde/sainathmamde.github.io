@@ -239,6 +239,14 @@
     return [p.bp, c, br === 'neu' ? 0.85 : 0.9, br === 'mic' || br === 'micLost' ? 1.4 : 1.1];
   });
 
+  var mkr = rng(515);
+  V[12] = view(function (p) {
+    if (p.lr === 'hepLost') return [p.lp, C.grey, 0, 0];
+    if (p.lr === 'lshell') return [p.lp, C.lsh, 0.1, 0.9];
+    var on = p.senO ? mkr() < 0.35 : mkr() < 0.06;
+    return on ? [p.lp, hex('#fde725'), 1, 1.6] : [p.lp, hex('#3b528b'), 0.35, 0.9];
+  });
+
   /* ---------- WebGL ---------- */
   var vs = 'attribute vec3 p;attribute vec4 c;attribute float s;uniform float a;uniform float t;uniform float asp;uniform float sz;uniform float sc;varying vec4 vc;varying float va;' +
     'void main(){float ca=cos(a),sa=sin(a);vec3 q=vec3(ca*p.x+sa*p.z,p.y,-sa*p.x+ca*p.z);' +
@@ -285,7 +293,7 @@
      Every .step (and each chapter heading) is a stop with a view. The scene is the blend of the two
      stops around the middle of the screen, so scrolling drives the change and scrolling back reverses it. */
   var stops = [].slice.call(root.querySelectorAll('[data-v]'));
-  var BASE = { liver: 0, brain: 0.55, agent: 0.3 };
+  var BASE = { liver: 0, brain: 0.55, agent: 0.3, sen: 0 };
   var LEG = {
     liver: '<span><i style="background:#49c1b3"></i>hepatocytes</span><span><i style="background:#ffbe0b"></i>immune cells</span><span><i style="background:#4d6fa8"></i>other liver cells</span><span><i style="background:#ff4b2b"></i>senescent</span>',
     brain: '<span><i style="background:#a58bf0"></i>neurons</span><span><i style="background:#49c1b3"></i>astrocytes</span><span><i style="background:#ffbe0b"></i>microglia</span><span><i style="background:#ff4b2b"></i>monocyte-derived</span>',
@@ -293,9 +301,11 @@
     agent3: '<span><i style="background:linear-gradient(90deg,#49c1b3,#ffbe0b,#3a86ff,#8f6cf0)"></i>clusters, each a different color</span>',
     gene: '<span><i style="background:#49c1b3"></i>open chromatin</span><span><i style="background:#ffbe0b"></i>active mark</span><span><i style="background:#a58bf0"></i>methylated CpG</span><span><i style="background:#ff5a3c"></i>stress factor sites</span>',
     net: '<span><i style="background:#7fb1e0"></i>closes in senescent cells</span><span><i style="background:#ff6a4d"></i>opens in senescent cells</span><span><i style="background:#666"></i>edges: ABC enhancer–gene links</span>',
+    marker: '<span><i style="background:#fde725"></i>p16 detected</span><span><i style="background:#3b528b"></i>not detected</span>',
+    senl: '<span><i style="background:#ff4b2b"></i>called senescent by SenLearner</span><span><i style="background:#6b6680"></i>other cells</span>',
     agent2: '<span><i class="ok">✓</i>label backed by its markers</span>'
   };
-  function zoomOf(v) { return v <= 1 || v === 4 || v === 9 || v === 10 ? 0.86 : (v <= 3 || v === 11) ? 0.9 : (small ? 0.8 : 0.88); }
+  function zoomOf(v) { return v <= 1 || v === 4 || v === 9 || v === 10 || v === 12 ? 0.86 : (v <= 3 || v === 11) ? 0.9 : (small ? 0.8 : 0.88); }
   var lastKey = '', curA = -1, curB = -1, curT = -1;
   function blend(a, b, t) {
     if (a === curA && b === curB && Math.abs(t - curT) < 0.002) return;
@@ -314,6 +324,7 @@
     if (key === 'liver') hud.innerHTML = [['Hepatocytes', '#49c1b3', 100], ['Myeloid cells', '#ffbe0b', 20], ['p21+ cells', '#ff5a3c', 20]].map(function (r) {
       return '<div class="hr"><span>' + r[0] + '</span><i><em style="background:' + r[1] + '" data-max="' + r[2] + '"></em></i><b>0%</b></div>'; }).join('') + '<p class="hs">share of all liver cells, 4 vs 30 months</p>';
     else if (key === 'brain') hud.innerHTML = '<div class="tl"><i></i><u style="left:37.5%"></u><em></em></div><div class="tlx"><span>20</span><span style="left:37.5%">turning point ~50</span><span style="right:0;left:auto">100</span></div>';
+    else if (key === 'sen') hud.innerHTML = '';
     else hud.innerHTML = '<ol class="pp"><li>Raw cells</li><li>QC</li><li>Cluster</li><li>Annotate</li></ol>';
   }
   function hudUpdate(key, sa, sb, tt, near) {
@@ -330,7 +341,7 @@
       if (!sa.closest('[data-k="brain"]')) age = nb;
       hud.querySelector('em').style.left = ((age - 20) / 80 * 100) + '%';
       hud.querySelector('.tl i').style.width = ((age - 20) / 80 * 100) + '%';
-    } else {
+    } else if (key === 'agent') {
       var k = +(near.dataset.i || 0);
       [].slice.call(hud.querySelectorAll('li')).forEach(function (li, i) { li.className = i < k ? 'done' : i === k ? 'on' : ''; });
     }

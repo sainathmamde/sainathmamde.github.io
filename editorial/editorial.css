@@ -171,3 +171,35 @@ footer a{color:var(--ink)}
 @media (max-width:640px){header{background:#fbfaf7}header nav:after{background:linear-gradient(90deg,rgba(251,250,247,0),#fbfaf7 80%)}}
 .prose .pfig{border-color:var(--rule)}
 .prose .pfig figcaption{font-size:13.5px;line-height:1.5;font-family:Inter,system-ui,sans-serif}
+
+/* scroll story, light editorial version (the 3D frame stays dark, like a figure panel) */
+.story.light{background:var(--paper);color:var(--ink);border-top:1px solid rgba(0,0,0,.08);border-bottom:1px solid rgba(0,0,0,.08)}
+.story.light .label{color:var(--accent,#1f6f6b)}
+.story.light .story-h{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.story.light .story-lede{color:#555}
+.story.light .chap .bignum{-webkit-text-stroke:1.5px rgba(0,0,0,.09);font-family:Fraunces,Georgia,serif;font-weight:400}
+.story.light .chap .cnum{color:#b0482f}
+.story.light .chap .chead h3{font-family:Fraunces,Georgia,serif;font-weight:500;color:var(--ink)}
+.story.light .cintro{color:#555}
+.story.light .cchips span{background:#fff;border-color:rgba(0,0,0,.12);color:#333}
+.story.light .chap .step p{color:rgba(20,20,30,.38)}
+.story.light .chap .step.on p{color:#1d1d24}
+.story.light .chap .step b{color:#111}
+.story.light .chap .step .c-hep{color:#1f8f83}.story.light .chap .step .c-imm{color:#b98400}.story.light .chap .step .c-sen{color:#d2452b}.story.light .chap .step .c-neu{color:#6f55c8}
+.story.light .chap .step a{color:#111}
+.story.light .chap .step .kick{color:rgba(0,0,0,.35)}
+.story.light .chap .step.on .kick{color:#1f6f6b}
+.story.light .chap .step{border-left-color:rgba(0,0,0,.08)}
+.story.light .chap .step.on{border-left-color:#1f6f6b}
+.story.light .story-tabs button{color:#333;background:#fff;border-color:rgba(0,0,0,.14)}
+.story.light .story-tabs button[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
+.story.light .story-note{color:#777}
+.story.light .story-frame{box-shadow:0 20px 50px rgba(12,10,18,.18)}
+.story-hud:empty{display:none}
+@media (max-width:900px){
+  .story.light .story-vis{background:var(--paper)}
+  .story.light .chap .step>div{background:rgba(255,255,255,.94);box-shadow:0 6px 20px rgba(0,0,0,.08);border-left-color:#1f6f6b}
+  .story.light .chap .chead{background:linear-gradient(180deg,transparent,rgba(250,248,244,.95) 40%)}
+}
+/* layers map on the academic site */
+#layers .lm-detail{border-radius:14px}
