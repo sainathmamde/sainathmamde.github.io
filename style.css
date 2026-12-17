@@ -575,3 +575,15 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .story-labels b{color:#5ec962;margin-right:5px}
 .story-frame.nogl{display:none}
 @media (max-width:900px){.story-age span{font-size:20px}.story-labels span{font-size:10.5px;padding:3px 8px 3px 6px}}
+
+/* scroll-driven steps */
+.chap{min-height:0;display:block;opacity:1;padding:0 0 18vh}
+.chap .chead{min-height:34vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:4vh}
+.chap .step{min-height:62vh;display:flex;align-items:center}
+.chap .step p{font-size:18px;line-height:1.65;color:rgba(255,255,255,.4);transition:color .35s;max-width:500px;margin:0}
+.chap .step.on p{color:rgba(255,255,255,.92)}
+.chap .step b{color:#fff}
+.chap .step .c-hep{color:#49c1b3}.chap .step .c-imm{color:#ffbe0b}.chap .step .c-sen{color:#ff5a3c}
+.chap .chead h3{opacity:.45;transition:opacity .35s}
+.chap.on .chead h3{opacity:1}
+@media (max-width:900px){.chap .step{min-height:70vh;align-items:center;padding:0}.chap .step p{font-size:16.5px;background:rgba(12,10,18,.82);padding:14px 16px;border-radius:14px}.chap .chead{min-height:20vh}}
