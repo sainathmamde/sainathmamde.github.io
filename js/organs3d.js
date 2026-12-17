@@ -616,6 +616,16 @@ chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style
     region(c, yT, 1 - cv2, 'Liver identity gene', 'HNF4A', [['#a9f0dc', '#2fae8c'], ['#7fd7c4', '#14836b'], ['#b9e9f5', '#3a9fbd'], ['#9fd1c0', '#2b7d6a']], '#1f8f83');
     region(c, yB, cv2, 'Stress-response gene', 'AP-1', [['#ffc2b5', '#e0573d'], ['#ff9f8a', '#c0331d'], ['#ffd2a8', '#e08a3d'], ['#f5b3c0', '#c4486a']], '#d2452b');
   }
+
+  /* overlays (chromatin, network, tracks) only appear once scrolling settles on their step,
+     so a fast scroll past them doesn't flash every figure; they hide immediately when left */
+  var ovWant = {}, ovTimer = {}, lastY = window.scrollY, speed = 0;
+  function overlay(cls, on) {
+    if (!on) { clearTimeout(ovTimer[cls]); ovTimer[cls] = null; ovWant[cls] = false; frame.classList.remove(cls); return; }
+    if (frame.classList.contains(cls) || ovTimer[cls]) return;
+    ovTimer[cls] = setTimeout(function () { ovTimer[cls] = null; if (speed < 1.2) frame.classList.add(cls); else overlayRetry(cls); }, 140);
+  }
+  function overlayRetry(cls) { ovTimer[cls] = setTimeout(function () { ovTimer[cls] = null; if (speed < 1.2) frame.classList.add(cls); else overlayRetry(cls); }, 120); }
   function fromScroll() {
     var mid = window.innerHeight * (small ? 0.68 : 0.5), i, k = 0, t = 0;
     var cs = stops.map(function (s) { var r = s.getBoundingClientRect(); return r.top + r.height / 2; });
@@ -641,13 +651,13 @@ chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style
     var lon = near.dataset.l === 'agent2' && tt > 0.4 || (sa.dataset.l === 'agent2' && sb.dataset.l === 'agent2');
     lab.classList.toggle('on', !!(near.dataset.l === 'agent2'));
     hudUpdate(key, sa, sb, tt, near);
-    var con = near.dataset.l === 'chrom'; frame.classList.toggle('chrom-on', con);
+    var con = near.dataset.l === 'chrom'; overlay('chrom-on', con);
     if (con) { var ca = sa.dataset.c != null ? +sa.dataset.c : 0, cb = sb.dataset.c != null ? +sb.dataset.c : ca; drawChrom(ca + (cb - ca) * tt); }
     var non = near.dataset.net != null;
-    frame.classList.toggle('net-on', non);
+    overlay('net-on', non);
     if (non) { var na2 = sa.dataset.net != null ? +sa.dataset.net : 0, nb2 = sb.dataset.net != null ? +sb.dataset.net : na2; drawNet(na2 + (nb2 - na2) * tt); }
     var gon = near.dataset.g != null;
-    frame.classList.toggle('gene-on', gon);
+    overlay('gene-on', gon);
     if (gon) { var ga = sa.dataset.g != null ? +sa.dataset.g : 0, gb = sb.dataset.g != null ? +sb.dataset.g : ga; drawTracks(ga + (gb - ga) * tt); }
   }
 
@@ -655,6 +665,7 @@ chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style
     if (!last) last = ts;
     var dt = Math.min(ts - last, 50); last = ts;
     if (!reduce && !dragging) { clock += dt * 0.0003; angle = base + drag + 0.4 * Math.sin(clock); }
+    var y = window.scrollY; speed = speed * 0.7 + 0.3 * Math.abs(y - lastY) / Math.max(dt, 1); lastY = y;
     fromScroll();
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(U.a, angle); gl.uniform1f(U.t, tilt); gl.uniform1f(U.asp, W / H); gl.uniform1f(U.sc, W / H < 1 ? scale * 0.92 : scale);
