@@ -689,3 +689,12 @@ html{scroll-behavior:smooth}
 
 .story-frame .story-chrom,.story-frame .story-net,.story-frame .story-tracks{transition:opacity .25s}
 .chap .step .c-mdm{color:#e8d200}.story-legend i.big{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,241,118,.25)}
+
+/* experience: institution badges */
+.ti:has(.org-logo){display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 18px;align-items:start}
+.org-logo{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--lb);color:var(--lf);font-weight:800;font-size:var(--lfs,14px);letter-spacing:.02em;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -8px rgba(0,0,0,.35);font-family:Inter,Helvetica,Arial,sans-serif}
+.edu-i{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-items:center}
+.edu-i .org-logo{width:44px;height:44px;border-radius:10px;font-size:calc(var(--lfs,14px) * .9)}
+.edu-i h3,.edu-i p{grid-column:2}
+.edu-i .org-logo{grid-row:1 / span 2}
+@media (max-width:560px){.ti:has(.org-logo){grid-template-columns:42px minmax(0,1fr);gap:0 12px}.ti .org-logo{width:42px;height:42px;border-radius:10px;font-size:calc(var(--lfs,14px) * .85)}}
