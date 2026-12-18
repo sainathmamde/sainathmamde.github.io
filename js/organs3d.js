@@ -682,7 +682,7 @@ chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style
     if (con) { var ca = sa.dataset.c != null ? +sa.dataset.c : 0, cb = sb.dataset.c != null ? +sb.dataset.c : ca; drawChrom(ca + (cb - ca) * tt); }
     var non = near.dataset.net != null;
     overlay('net-on', non);
-    if (non) { var na2 = sa.dataset.net != null ? +sa.dataset.net : 0, nb2 = sb.dataset.net != null ? +sb.dataset.net : na2; drawNet(na2 + (nb2 - na2) * tt); }
+    if (non) { var na2 = sa.dataset.net != null ? +sa.dataset.net : 0, nb2 = sb.dataset.net != null ? +sb.dataset.net : na2; netEl.style.setProperty('--open', (na2 + (nb2 - na2) * tt).toFixed(3)); }
     var gon = near.dataset.g != null;
     overlay('gene-on', gon);
     if (gon) { var ga = sa.dataset.g != null ? +sa.dataset.g : 0, gb = sb.dataset.g != null ? +sb.dataset.g : ga; drawTracks(ga + (gb - ga) * tt); }

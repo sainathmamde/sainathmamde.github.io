@@ -1,8 +1,8 @@
 /* Interactive hepatocyte senescence regulatory network (edges read from the liver study's GRN figure).
    Hover or tap a transcription factor to see its targets; hover or tap a gene to see what regulates it. */
 (function () {
-  var host = document.querySelector('[data-grn]');
-  if (!host) return;
+  [].slice.call(document.querySelectorAll('[data-grn]')).forEach(build);
+  function build(host) {
   var HUBS = {
     HNF4a: { side: 0, col: '#c8453c', lab: 'HNF4A' }, PPARa: { side: 0, col: '#2a5b86', lab: 'PPARα' }, CEBP: { side: 0, col: '#b8964a', lab: 'CEBP' },
     AP1: { side: 1, col: '#c8453c', lab: 'AP-1' }, STAT1: { side: 1, col: '#2d7a5f', lab: 'STAT1' }, IRF1: { side: 1, col: '#2a5b86', lab: 'IRF1' },
@@ -48,16 +48,16 @@
   }
   function el(tag, attrs, parent) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'grn-svg', role: 'img', 'aria-label': 'Interactive gene regulatory network of senescent hepatocytes' });
-  var t1 = el('text', { x: 230, y: 34, 'text-anchor': 'middle', class: 'grn-h' }, svg); t1.textContent = 'Closes in senescent cells';
-  var t2 = el('text', { x: 760, y: 34, 'text-anchor': 'middle', class: 'grn-h' }, svg); t2.textContent = 'Opens in senescent cells';
+  var t1 = el('text', { x: 230, y: 34, 'text-anchor': 'middle', class: 'grn-h grn-s0' }, svg); t1.textContent = 'Closes in senescent cells';
+  var t2 = el('text', { x: 760, y: 34, 'text-anchor': 'middle', class: 'grn-h grn-s1' }, svg); t2.textContent = 'Opens in senescent cells';
   el('line', { x1: 470, y1: 20, x2: 470, y2: H - 20, class: 'grn-div' }, svg);
-  var gE = el('g', {}, svg), gN = el('g', {}, svg);
+  var gE = [el('g', { class: 'grn-s0' }, svg), el('g', { class: 'grn-s1' }, svg)], gN = [el('g', { class: 'grn-s0' }, svg), el('g', { class: 'grn-s1' }, svg)];
   links.forEach(function (l) {
     var a = byId[l.s], b = byId[l.t], mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.12, my = (a.y + b.y) / 2 - (b.x - a.x) * 0.12;
-    l.el = el('path', { d: 'M' + a.x + ',' + a.y + ' Q' + mx + ',' + my + ' ' + b.x + ',' + b.y, class: 'grn-e', stroke: a.side ? OPEN : CLOSE }, gE);
+    l.el = el('path', { d: 'M' + a.x + ',' + a.y + ' Q' + mx + ',' + my + ' ' + b.x + ',' + b.y, class: 'grn-e', stroke: a.side ? OPEN : CLOSE }, gE[a.side]);
   });
   nodes.forEach(function (n) {
-    var g = el('g', { class: 'grn-n' + (n.hub ? ' hub' : ''), tabindex: 0, transform: 'translate(' + n.x.toFixed(1) + ',' + n.y.toFixed(1) + ')' }, gN);
+    var g = el('g', { class: 'grn-n' + (n.hub ? ' hub' : ''), tabindex: 0, transform: 'translate(' + n.x.toFixed(1) + ',' + n.y.toFixed(1) + ')' }, gN[n.side]);
     if (n.hub) {
       var lab = HUBS[n.id].lab, w = lab.length * 11 + 26;
       el('rect', { x: -w / 2, y: -16, width: w, height: 32, rx: 8, fill: HUBS[n.id].col }, g);
@@ -93,4 +93,5 @@
     n.g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); n.g.dispatchEvent(new Event('click')); } });
   });
   svg.addEventListener('click', function () { pinned = null; clear(); });
+  }
 })();
