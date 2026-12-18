@@ -513,7 +513,7 @@
 chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style="background:#f07d1a"></i>acetyl marks</span><span><i style="background:#e9e6f2"></i>methylation</span><span><i style="background:#6a4fb3"></i>RNA polymerase</span>',
     gene: '<span><i style="background:#49c1b3"></i>open chromatin</span><span><i style="background:#ffbe0b"></i>active mark</span><span><i style="background:#a58bf0"></i>methylated CpG</span><span><i style="background:#ff5a3c"></i>stress factor sites</span>',
     net: '<span><i style="background:#7fb1e0"></i>closes in senescent cells</span><span><i style="background:#ff6a4d"></i>opens in senescent cells</span><span><i style="background:#666"></i>edges: ABC enhancer–gene links</span>',
-    marker: '<span><i style="background:#fde725"></i>p16 detected</span><span><i style="background:#3b528b"></i>not detected</span>',
+    marker: '<span><i style="background:#fde725"></i>p21 detected</span><span><i style="background:#3b528b"></i>not detected</span>',
     senl: '<span><i style="background:#ff4b2b"></i>called senescent by SenLearner</span><span><i style="background:#6b6680"></i>other cells</span>',
     agent2: '<span><i class="ok">✓</i>label backed by its markers</span>'
   };

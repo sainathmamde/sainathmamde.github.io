@@ -91,7 +91,7 @@
       <article class="chap" data-k="sen">
         <div class="chead" data-v="12" data-t="Method" data-a="One marker"><span class="bignum" aria-hidden="true">03</span><p class="cnum">03 · Method · SenLearner</p>
         <h3>Finding senescent cells without a single marker</h3><p class="cintro">Senescent cells are rare, and they look different in a hepatocyte than in an immune cell. To study them cell type by cell type, we first had to find them reliably.</p><div class="cchips"><span>Signature scoring</span><span>Sparse L1 logistic regression</span><span>Calibration</span><span>SHAP</span></div></div>
-        <div class="step" data-v="12" data-t="Method" data-a="One marker" data-l="marker"><div><p class="kick">The problem</p><p>Color the old liver by <b>p16 (Cdkn2a)</b>, the textbook senescence marker, and you mostly see noise. It is barely detected in single-nucleus data, and healthy cells switch it on too.</p></div></div>
+        <div class="step" data-v="12" data-t="Method" data-a="One marker" data-l="marker"><div><p class="kick">The problem</p><p>Color the old liver by <b>p21 (Cdkn1a)</b>, a classic senescence marker, and you mostly see noise. Plenty of stressed or briefly paused cells switch it on without being senescent, and some senescent cells barely show it.</p></div></div>
         <div class="step" data-v="4" data-t="Method" data-a="SenLearner" data-l="senl"><div><p class="kick">Learning, cell type by cell type</p><p>SenLearner scores a senescence signature within each cell type, takes the top cells that also express a CDK inhibitor as positives and the bottom 30% per sample as negatives, and trains a <b>sparse L1 logistic regression</b> on the rest of the transcriptome.</p></div></div>
         <div class="step" data-v="4" data-t="Method" data-a="SenLearner" data-l="senl"><div><p class="kick">Calibrated and explained</p><p>Every cell gets a calibrated probability with a cell-type threshold, and SHAP shows the genes behind each call. The approach works in any tissue, and collaborating SenNet labs now use it as a shared annotation standard.</p></div></div>
       </article>
@@ -539,7 +539,7 @@
 <script>document.querySelectorAll("a[data-u]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();window.location.href="mailto:"+a.dataset.u+"@"+a.dataset.d;});});</script>
 <script src="../js/brain-surface.js?v=2" defer></script>
 <script src="../js/grn.js?v=2" defer></script>
-<script src="../js/organs3d.js?v=40" defer></script>
+<script src="../js/organs3d.js?v=41" defer></script>
 <script src="../js/layers.js?v=2" defer></script>
 <script data-goatcounter="https://sainathmamde.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
