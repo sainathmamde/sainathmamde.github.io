@@ -26,11 +26,11 @@
   function hex(h) { return [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255]; }
   function pick(w) { var s = 0, i, x = r() * w.reduce(function (a, b) { return a + b; }, 0); for (i = 0; i < w.length; i++) { s += w[i]; if (x < s) return i; } return w.length - 1; }
 
-  var N = small ? 7000 : 15000;
+  var N = small ? 9000 : 22000;
   var C = {
     hep: hex('#49c1b3'), endo: hex('#4d6fa8'), stel: hex('#4d6fa8'), chol: hex('#4d6fa8'), mye: hex('#ffbe0b'), lym: hex('#ffbe0b'),
     sen: hex('#ff4b2b'), grey: hex('#6b6680'),
-    neu: hex('#a58bf0'), ast: hex('#49c1b3'), oli: hex('#4d6fa8'), mic: hex('#ffbe0b'), mono: hex('#ff4b2b'), mdm: hex('#fff176'), ves: hex('#b8324a'), shell: hex('#8a84a8'), lsh: hex('#b06a5e')
+    neu: hex('#a58bf0'), ast: hex('#49c1b3'), oli: hex('#4d6fa8'), mic: hex('#ffbe0b'), mono: hex('#ff4b2b'), mdm: hex('#fff176'), ves: hex('#b8324a'), shell: hex('#8a84a8'), ink: hex('#d6e9ff'), lsh: hex('#b06a5e')
   };
 
   /* ---------- shapes ---------- */
@@ -98,8 +98,11 @@
   function gyrus(x, y, z) {                                    // winding lines on the surface
     return Math.abs(Math.sin(10 * x + 3 * Math.sin(7 * y + 1.0) + 2 * Math.sin(5 * z)) + Math.sin(11 * y + 3 * Math.sin(6 * z + 0.5) + 1.5 * Math.sin(8 * x)));
   }
+  var BP = null;
+  if (window.BRAIN_PTS) { var bin = atob(window.BRAIN_PTS), buf = new ArrayBuffer(bin.length), u8 = new Uint8Array(buf); for (var bi2 = 0; bi2 < bin.length; bi2++) u8[bi2] = bin.charCodeAt(bi2); BP = new Int16Array(buf); }
   function brainShell() {
     var k = r();
+    if (BP && k < 0.9) { var ix = ((r() * BP.length / 4) | 0) * 4; lastShade = BP[ix + 3] / 1e4; return [BP[ix] / 1e4, BP[ix + 1] / 1e4, BP[ix + 2] / 1e4]; }
     if (k < 0.86) {
       var wantLine = r() < 0.72;
       for (;;) {
@@ -110,28 +113,27 @@
         else lastShade = 0.32;
         return [x, y, z];
       }
-    } else if (k < 0.95) {                                    // cerebellum with fine horizontal folia
+    } else if (k < 0.96) {                                    // cerebellum with fine horizontal folia
       for (;;) {
         var sd = r() < 0.5 ? -1 : 1, a2 = r() * 6.2832, b2 = Math.acos(2 * r() - 1);
-        var px = -0.5 + 0.3 * Math.sin(b2) * Math.cos(a2), py = -0.4 + 0.16 * Math.cos(b2), pz = sd * (0.04 + 0.26 * Math.abs(Math.sin(b2) * Math.sin(a2)));
-        if (Math.abs(Math.sin(py * 60)) > 0.35) continue;
-        if (py > -0.28 && px > -0.62) continue;
-        lastShade = 0.8; return [px, py, pz];
+        var px = -0.5 + 0.24 * Math.sin(b2) * Math.cos(a2), py = -0.5 + 0.17 * Math.cos(b2), pz = sd * (0.04 + 0.3 * Math.abs(Math.sin(b2) * Math.sin(a2)));
+        if (py > -0.36 && px > -0.62) continue;
+        lastShade = 0.35 + 0.55 * Math.pow(Math.abs(Math.cos(py * 55)), 3); return [px, py, pz];
       }
     }
     var t = r(), an = r() * 6.2832; lastShade = 0.55;              // brainstem
-    return [-0.22 - 0.1 * t + 0.08 * Math.cos(an), -0.32 - 0.42 * t, 0.08 * Math.sin(an)];
+    return [-0.13 - 0.06 * t + 0.09 * Math.cos(an), -0.34 - 0.46 * t, 0.09 * Math.sin(an)];
   }
   function hippoAxis(t, side) {          // seahorse-shaped arc tucked into the medial temporal lobe
-    return [-0.38 + 0.62 * t, -0.04 - 0.2 * t - 0.07 * Math.sin(t * 3.1), side * (0.24 + 0.035 * Math.sin(t * 3.1))];
+    return [-0.25 + 0.34 * t, -0.13 - 0.22 * t - 0.04 * Math.sin(t * 3.1), side * (0.3 - 0.03 * t + 0.02 * Math.sin(t * 3.1))];
   }
   function hippoPoint(rad) {
-    var side = r() < 0.5 ? -1 : 1, t = r(), c = hippoAxis(t, side), w = rad * (0.7 + 0.6 * Math.sin(t * 3.1));
+    var side = r() < 0.5 ? -1 : 1, t = r(), c = hippoAxis(t, side), w = rad * 0.62 * (0.7 + 0.6 * Math.sin(t * 3.1));
     return [c[0] + g() * w, c[1] + g() * w * 0.75, c[2] + g() * w];
   }
   var bvess = [];
   for (var bi = 0; bi < 7; bi++) {
-    var side = bi % 2 ? -1 : 1, t0 = 0.1 + r() * 0.8, end = hippoAxis(t0, side), st = [end[0] + 0.05 + g() * 0.06, -0.66, side * (0.12 + r() * 0.08)], line = [];
+    var side = bi % 2 ? -1 : 1, t0 = 0.1 + r() * 0.8, end = hippoAxis(t0, side), st = [end[0] + 0.04 + g() * 0.05, -0.72, side * (0.14 + r() * 0.08)], line = [];
     for (var k = 0; k <= 30; k++) { var f = k / 30; line.push([st[0] + (end[0] - st[0]) * f + Math.sin(f * 6 + bi) * 0.02, st[1] + (end[1] - st[1]) * f, st[2] + (end[2] - st[2]) * f]); }
     bvess.push(line);
   }
@@ -143,7 +145,7 @@
   var LW = [450, 300, 120, 40, 20, 25, 25, 25, 100, 40, 90, 90, 260];
   // brain: shell, hippocampal neurons, astrocytes kept/lost, oligodendrocytes, microglia kept/lost, monocyte-derived (enter from vessels), vessel
   var BR = ['shell', 'neu', 'ast', 'astLost', 'oli', 'mic', 'micLost', 'mono', 'bves', 'ctx'];
-  var BW = [900, 150, 60, 40, 45, 22, 22, 24, 40, 160];
+  var BW = [1150, 130, 55, 35, 40, 20, 20, 22, 35, 60];
 
   var P = [];
   for (var i = 0; i < N; i++) {
@@ -170,6 +172,9 @@
     p.raw = (function () { for (;;) { var x = g() * 0.27, y = g() * 0.2, z = g() * 0.24; return [x, y, z]; } })();
     P.push(p);
   }
+  // cortex points first, so the brain views can draw them with additive glow
+  P.sort(function (a, b) { return (b.br === 'shell') - (a.br === 'shell'); });
+  var NSHELL = 0; while (NSHELL < N && P[NSHELL].br === 'shell') NSHELL++;
   // cluster embedding for the agent view (liver cell types)
   var CL = { hep: [-0.3, 0.0, 0.0], endo: [0.72, 0.12, -0.1], stel: [0.6, -0.38, 0.35], chol: [0.12, -0.5, -0.35], mye: [-0.12, 0.55, 0.15], lym: [-0.8, -0.38, 0.3] };
   var CC = { hep: hex('#49c1b3'), endo: hex('#3a86ff'), stel: hex('#e573da'), chol: hex('#ed217c'), mye: hex('#ffbe0b'), lym: hex('#8f6cf0') };
@@ -205,7 +210,7 @@
   });
   V[2] = view(function (p) { // aging hippocampus, young state (animated to V3 on entry)
     var br = p.br;
-    if (br === 'shell') return [p.bp, [C.shell[0] * p.bsh, C.shell[1] * p.bsh, C.shell[2] * p.bsh], 0.06 + 0.34 * p.bsh, 0.85 + 0.25 * p.bsh];
+    if (br === 'shell') return [p.bp, C.ink, 0.16 + 0.5 * p.bsh * p.bsh, 0.95 + 0.55 * p.bsh];
     if (br === 'ctx') return [p.bp, C.neu, 0.4, 1.0];
     if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
     if (br === 'mono') return [p.bv, C.mono, 1, 1.35];
@@ -214,7 +219,7 @@
   });
   V[3] = view(function (p) { // aging hippocampus, old state
     var br = p.br;
-    if (br === 'shell') return [p.bp, [C.shell[0] * p.bsh, C.shell[1] * p.bsh, C.shell[2] * p.bsh], 0.03 + 0.12 * p.bsh, 0.85];
+    if (br === 'shell') return [p.bp, C.ink, 0.06 + 0.18 * p.bsh * p.bsh, 0.85];
     if (br === 'ctx') return [p.bp, C.neu, 0.15, 1.0];
     if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
     if (br === 'mono') return [p.bp, C.mdm, 1, 2.7];
@@ -254,7 +259,7 @@
   });
   V[11] = view(function (p) { // hippocampus: astrocytes lost, microglia not yet replaced
     var br = p.br;
-    if (br === 'shell') return [p.bp, [C.shell[0] * p.bsh, C.shell[1] * p.bsh, C.shell[2] * p.bsh], 0.03 + 0.12 * p.bsh, 0.85];
+    if (br === 'shell') return [p.bp, C.ink, 0.06 + 0.18 * p.bsh * p.bsh, 0.85];
     if (br === 'ctx') return [p.bp, C.neu, 0.15, 1.0];
     if (br === 'bves') return [p.bp, C.ves, 0.5, 0.9];
     if (br === 'mono') return [[p.bv[0] + (p.bp[0] - p.bv[0]) * 0.55, p.bv[1] + (p.bp[1] - p.bv[1]) * 0.55, p.bv[2] + (p.bp[2] - p.bv[2]) * 0.55], C.mono, 1, 1.6];
@@ -385,7 +390,7 @@
      Every .step (and each chapter heading) is a stop with a view. The scene is the blend of the two
      stops around the middle of the screen, so scrolling drives the change and scrolling back reverses it. */
   var stops = [].slice.call(root.querySelectorAll('[data-v]'));
-  var BASE = { chrom: 0, liver: 0, brain: 0.85, agent: 0.3, sen: 0 };
+  var BASE = { chrom: 0, liver: 0, brain: 0.45, agent: 0.3, sen: 0 };
   var LEG = {
     liver: '<span><i style="background:#49c1b3"></i>hepatocytes</span><span><i style="background:#ffbe0b"></i>immune cells</span><span><i style="background:#4d6fa8"></i>other liver cells</span><span><i style="background:#ff4b2b"></i>senescent</span>',
     brain: '<span><i style="background:#49c1b3"></i>astrocytes</span><span><i style="background:#ffbe0b"></i>resident microglia</span><span><i style="background:#ff4b2b"></i>blood monocytes</span><span><i class="big" style="background:#fff176"></i>monocyte-derived microglia</span>',
@@ -398,7 +403,8 @@ chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style
     senl: '<span><i style="background:#ff4b2b"></i>called senescent by SenLearner</span><span><i style="background:#6b6680"></i>other cells</span>',
     agent2: '<span><i class="ok">✓</i>label backed by its markers</span>'
   };
-  var ctr = [0, 0, 0], HIP = [-0.07, -0.16, 0];
+  var glowOn = false;
+  var ctr = [0, 0, 0], HIP = [-0.08, -0.26, 0];
   function cenOf(v) { return v === 11 || v === 3 ? HIP : [0, 0, 0]; }
   function zoomOf(v) { if (v === 11 || v === 3) return small ? 1.9 : 2.1; if (v === 13 || v === 14) return small ? 0.9 : 0.9; return v <= 1 || v === 4 || v === 9 || v === 10 || v === 12 ? 0.86 : (v <= 3 || v === 11) ? 0.9 : (small ? 0.8 : 0.88); }
   var lastKey = '', curA = -1, curB = -1, curT = -1;
@@ -666,7 +672,7 @@ chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style
     // active step highlight
     stops.forEach(function (s) { s.classList.toggle('on', s === near); });
     var chap = near.closest('.chap'); chaps.forEach(function (c) { c.classList.toggle('on', c === chap); });
-    var key = chap.dataset.k; base = BASE[key] || 0;
+    var key = chap.dataset.k; base = BASE[key] || 0; glowOn = key === 'brain';
     tabs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === key ? 'true' : 'false'); });
     // badge: interpolate numbers when both stops have them
     var ttl = near.dataset.t, val = near.dataset.a;
@@ -697,7 +703,10 @@ chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(U.a, angle); gl.uniform1f(U.t, tilt); gl.uniform1f(U.asp, W / H); gl.uniform1f(U.sc, W / H < 1 ? scale * 0.92 : scale); gl.uniform3f(U.ctr, ctr[0], ctr[1], ctr[2]); gl.uniform1f(U.zf, Math.max(1, Math.sqrt(scale / 0.9)));
     gl.uniform1f(U.sz, (small ? 2.5 : 2.7) * dpr);
-    gl.drawArrays(gl.POINTS, 0, N);
+    if (glowOn) {
+      gl.blendFunc(gl.ONE, gl.ONE); gl.drawArrays(gl.POINTS, 0, NSHELL);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.drawArrays(gl.POINTS, NSHELL, N - NSHELL);
+    } else gl.drawArrays(gl.POINTS, 0, N);
     if (clab.classList.contains('on')) clabs.forEach(function (l) {
       if (l.el.style.display === 'none') return;
       var q = project(l.p); l.el.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px) translate(-50%,-50%)';
