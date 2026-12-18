@@ -18,8 +18,8 @@
 <meta name="description" content="Chromatin accessibility and gene expression across eight mouse brain regions during aging.">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../../style.css?v=1797622729">
-<link rel="stylesheet" href="../editorial.css?v=1797629516">
+<link rel="stylesheet" href="../../style.css?v=1797637978">
+<link rel="stylesheet" href="../editorial.css?v=1797637978">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,6 +45,32 @@
     <h1>Single-cell epigenomics uncovers heterochromatin instability and transcription factor dysfunction during mouse brain aging</h1>
     <p class="au">Amaral ML, <b>Mamde S</b>, Miller M, et al. · Cell Reports 45(3)</p>
     <div class="btns"><a class="btn yellow" href="https://doi.org/10.1016/j.celrep.2026.117073">Read the paper</a></div>
+  </div>
+</section>
+<section class="story light pstory" id="story" data-scene="chromatin" aria-label="The paper in one scroll">
+  <div class="wrap"><p class="label">The paper in one scroll</p>
+  <h2 class="story-h">Aging, written into chromatin</h2>
+  <p class="story-lede">Scroll from eight regions of the mouse brain into a single neuron's nucleus, from 2 to 18 months.</p></div>
+  <div class="wrap story-grid">
+    <div class="story-text">
+      <article class="chap" data-k="p">
+        <div class="chead" data-v="0" data-t="Mouse brain" data-a="2 months" data-l="regions"><span class="bignum" aria-hidden="true">01</span><p class="cnum">Mouse brain aging · Cell Reports</p><h3>How aging rewrites brain chromatin</h3><p class="cintro">Earlier studies of brain aging used bulk tissue, which mixes cell types and hides what happens inside each cell. This study profiled chromatin and gene expression cell by cell, region by region.</p><div class="cchips"><span>scATAC-seq</span><span>scRNA-seq</span><span>8 regions</span><span>2, 9, 18 months</span></div></div>
+        <div class="step" data-v="0" data-t="Mouse brain" data-a="2 months" data-l="regions"><div><p class="kick">Eight regions, three ages</p><p><b>Eight brain regions</b> sampled at 2, 9 and 18 months, with chromatin accessibility and gene expression read in single cells and integrated by cell type and region.</p></div></div>
+        <div class="step" data-v="1" data-t="Mouse brain" data-a="18 months" data-l="regions"><div><p class="kick">Progenitors decline</p><p><b>Progenitor cells</b>, which make new neurons and glia, decline sharply with age. Chromatin and transcription change together in both neurons and glia.</p></div></div>
+        <div class="step" data-v="2" data-t="One neuron" data-a="2 months" data-l="nucleus"><div><p class="kick">Inside a young nucleus</p><p>In a young neuron, <b class="c-neu">H3K9me3 heterochromatin</b> is packed into tight domains that keep repeats silent, and <b class="c-chr">identity factors</b> bind open chromatin to keep the cell what it is.</p></div></div>
+        <div class="step" data-v="3" data-t="One neuron" data-a="18 months" data-l="nucleus"><div><p class="kick">Identity fades</p><p>With age, the <b>master transcription factors</b> that define each cell type lose activity, while stress-response programs such as <b class="c-ac">AP-1</b> gain it.</p></div></div>
+        <div class="step" data-v="4" data-t="One neuron" data-a="18 months" data-l="te"><div><p class="kick">Heterochromatin loosens</p><p>H3K9me3-marked domains open up. <b>Transposable elements</b> and pseudogene families switch on and long non-coding RNAs rise, most strongly in <b>glutamatergic neurons</b>.</p></div></div>
+        <div class="step lesson" data-v="4" data-t="The big lesson" data-a="18 months" data-l="te"><div><p class="kick">The big lesson</p><p>Aging erodes cell identity at the level of chromatin: the programs that define a cell weaken, and the regions meant to stay silent wake up. Bulk tissue would average this away; reading single cells across regions shows where it happens and in which cells. I handled data preprocessing for the single-cell datasets.</p></div></div>
+      </article>
+    </div>
+    <div class="story-vis">
+      <div class="story-frame">
+        <canvas aria-hidden="true"></canvas>
+        <div class="story-age" aria-hidden="true"></div>
+        <div class="story-legend" aria-hidden="true"></div>
+      </div>
+      <p class="story-note">Scroll to move through each step, or drag to rotate. 3D models are illustrative; region layout is schematic.</p>
+    </div>
   </div>
 </section>
 <div class="wrap">
@@ -97,6 +123,7 @@
 </footer>
 <script>document.querySelectorAll("a[data-u]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();window.location.href="mailto:"+a.dataset.u+"@"+a.dataset.d;});});</script>
 <script src="../../js/cite.js?v=1" defer></script>
+<script src="../../js/paper3d.js?v=2" defer></script>
 <script data-goatcounter="https://sainathmamde.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

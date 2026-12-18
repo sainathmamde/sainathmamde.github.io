@@ -271,3 +271,7 @@ footer a{color:var(--ink)}
 
 .story.light .chap .step .c-pv{color:#c93d64}.story.light .chap .step .c-cv{color:#2f6fc4}
 .phero .bnote a{color:var(--muted);text-decoration-color:rgba(0,0,0,.2)}.phero .bnote a:hover{color:inherit}
+/* paper scroll stories on project pages */
+.pstory{margin-top:8px}
+.story.light .chap .step.lesson>div{border-top:1px solid rgba(0,0,0,.1);padding-top:14px}
+.story.light .chap .step.lesson.on .kick{color:#b0482f}
