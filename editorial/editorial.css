@@ -269,11 +269,5 @@ footer a{color:var(--ink)}
 .timeline:has(.org-logo):before{background:linear-gradient(180deg,var(--rule) 0,var(--rule) 85%,transparent)}
 .timeline:has(.org-logo) .org-logo{box-shadow:0 0 0 6px var(--paper),0 8px 18px -10px rgba(0,0,0,.25)}
 
-/* light-theme BOTY */
-.boty{background:linear-gradient(135deg,#fff8d6,#eef7ea 60%,#eef1f8);border-color:#e6c84a}
-.boty:hover{border-color:#c9a400}
-.boty-k,.botyrib{color:#8a6d00}
-.botyrib{background:#fff5c2;border-color:#e6c84a}
-.phero .botyrib,.botyrib{background:#fff5c2;color:#7a6000;border-color:#e6c84a}
-
 .story.light .chap .step .c-pv{color:#c93d64}.story.light .chap .step .c-cv{color:#2f6fc4}
+.phero .bnote a{color:var(--muted);text-decoration-color:rgba(0,0,0,.2)}.phero .bnote a:hover{color:inherit}

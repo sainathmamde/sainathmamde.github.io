@@ -806,17 +806,10 @@ h1 .hl{padding-right:.12em;margin-right:-.06em}
 .story-frame:not(.chrom-on) .story-chrom{opacity:0!important}
 @media (max-width:900px){.story-net .grn-info{font-size:11.5px;line-height:1.4;padding:6px 9px;max-height:4.4em;overflow:hidden}.story-net .grn-svg{height:calc(100% - 50px)}}
 
-/* Science Breakthrough of the Year highlight */
-.boty{display:flex;flex-direction:column;gap:10px;margin:0 0 22px;padding:26px 28px;border-radius:18px;text-decoration:none;color:inherit;
-  background:linear-gradient(135deg,rgba(253,231,37,.14),rgba(94,201,98,.08) 55%,rgba(59,82,139,.10));border:1px solid rgba(253,231,37,.45);transition:transform .2s,border-color .2s}
-.boty:hover{transform:translateY(-2px);border-color:rgba(253,231,37,.8)}
-.boty-k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#8a6d00}
-.boty-h{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3vw,30px);line-height:1.2;font-weight:500}
-.boty-p{font-size:16px;line-height:1.6;opacity:.85;max-width:780px}
-.boty-go{font-weight:700;font-size:14px;margin-top:4px}
-.botyrib{display:inline-block;margin:0 0 14px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;
-  background:#fff5c2;color:#7a6000;border:1px solid #e6c84a}
-.phero .botyrib{background:rgba(253,231,37,.14);color:#fde725;border-color:rgba(253,231,37,.5)}
-.botyrib.sm{margin:0;padding:3px 10px;font-size:12px}
-
+/* quiet note for the Science runner-up */
+.bnote{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.bnote a,a.bnote{color:var(--muted);text-decoration:underline;text-decoration-color:rgba(127,127,127,.35);text-underline-offset:3px}
+.bnote a:hover,a.bnote:hover{color:inherit}
+a.bnote.sm{font-size:13px;margin-left:10px}
 .chap .step .c-pv{color:#ff6f91}.chap .step .c-cv{color:#6fa8ff}
+.phero .bnote a{color:rgba(255,255,255,.62);text-decoration-color:rgba(255,255,255,.25)}.phero .bnote a:hover{color:#fff}
