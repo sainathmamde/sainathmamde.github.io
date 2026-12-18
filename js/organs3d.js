@@ -34,12 +34,15 @@
   };
 
   /* ---------- liver organ: a multi-lobed mouse liver, seen from the front ---------- */
+  // mouse liver, ventral view (head up): left lateral lobe is the largest (screen right), the median lobe sits in front
+  // with a cleft that holds the gallbladder, right lobes on screen left, a small caudate lobe peeking out below.
+  // r: [half-width, half-height, half-thickness at the centre]; lobes are thin with sharp margins.
   var LOBE = [
-    { c: [0.02, 0.07, 0.12], r: [0.50, 0.40, 0.18], a: 0.05 },    // median
-    { c: [0.56, -0.04, 0.0], r: [0.52, 0.43, 0.17], a: -0.25 },   // left lateral
-    { c: [-0.52, 0.10, 0.0], r: [0.40, 0.34, 0.16], a: 0.35 },    // right anterior
-    { c: [-0.60, -0.21, -0.2], r: [0.34, 0.28, 0.14], a: -0.2 },  // right posterior
-    { c: [0.10, -0.27, -0.24], r: [0.26, 0.15, 0.1], a: 0.1 }     // caudate
+    { c: [0.0, 0.08, 0.10], r: [0.48, 0.42, 0.10], a: 0.0, notch: 1 },   // median
+    { c: [0.56, -0.10, -0.02], r: [0.64, 0.54, 0.10], a: -0.15 },        // left lateral
+    { c: [-0.56, 0.13, 0.0], r: [0.38, 0.30, 0.08], a: 0.3 },            // right lobe, anterior
+    { c: [-0.58, -0.22, -0.08], r: [0.36, 0.26, 0.08], a: -0.15 },       // right lobe, posterior
+    { c: [0.16, -0.42, -0.14], r: [0.22, 0.12, 0.06], a: 0.2 }           // caudate
   ];
   var LOBW = LOBE.map(function (L) { return L.r[0] * L.r[1]; });
   function lobeLocal(L, x, y, z) {
@@ -54,22 +57,25 @@
   function bend(q) { return [q[0] - 0.05, q[1], q[2] - 0.22 * q[0] * q[0] - 0.12 * q[1] * q[1]]; } // curved under the diaphragm
   var lastLB = 1;
   var LDIR = (function () { var v = [-0.45, 0.55, 0.7], n = Math.hypot(v[0], v[1], v[2]); return [v[0] / n, v[1] / n, v[2] / n]; })();
+  function inNotch(x, y) { return y < -0.3 && Math.abs(x) < 0.03 + 0.3 * (-0.3 - y) / 0.7; }
   function liverSurf() {
     var L = LOBE[pick(LOBW)], x, y;
-    do { x = r() * 2 - 1; y = r() * 2 - 1; } while (x * x + y * y > 1);
-    var th = Math.atan2(y, x), s = 1 + 0.06 * Math.sin(3 * th + L.a * 7) + 0.04 * Math.sin(5 * th + 1.3);
-    var front = r() < 0.75, zr = Math.sqrt(Math.max(0, 1 - x * x - y * y)), z = (front ? 1 : -1) * Math.pow(zr, 0.6);
+    do { x = r() * 2 - 1; y = r() * 2 - 1; } while (x * x + y * y > 1 || (L.notch && inNotch(x, y)));
+    // organic outline: slightly flattened top edge, wavy margin
+    var th = Math.atan2(y, x), s = 1 + 0.05 * Math.sin(3 * th + L.a * 7) + 0.03 * Math.sin(5 * th + 1.3) - 0.06 * Math.max(0, Math.sin(th));
+    var rho2 = x * x + y * y, front = r() < 0.75, T = 1 - rho2, z = (front ? 1 : -1) * T;   // lens: thick centre, sharp margin
     var w = lobeAt(L, [x * s, y * s, z]);
-    // shading: a dome lit from the upper left, so each lobe reads as a solid
-    var ca = Math.cos(L.a), sa = Math.sin(L.a), nx0 = x / L.r[0], ny0 = y / L.r[1], nz0 = z / L.r[2] * 0.35;
-    var nx = ca * nx0 - sa * ny0, ny = sa * nx0 + ca * ny0, nn = Math.hypot(nx, ny, nz0) || 1;
-    var lam = Math.max(0, (nx * LDIR[0] + ny * LDIR[1] + nz0 * LDIR[2]) / nn);
+    // shading from the lens normal, lit from the upper left, so each lobe reads as a solid leaf
+    var ca = Math.cos(L.a), sa = Math.sin(L.a), nx0 = 2 * L.r[2] * x / L.r[0], ny0 = 2 * L.r[2] * y / L.r[1];
+    var nx = ca * nx0 - sa * ny0, ny = sa * nx0 + ca * ny0, nz = front ? 1 : -1, nn = Math.hypot(nx, ny, nz);
+    var lam = Math.max(0, (nx * LDIR[0] + ny * LDIR[1] + nz * LDIR[2]) / nn);
+    lam = Math.pow(lam, 1.6);
     // lobular mottling on the capsule: a honeycomb from three interfering waves, bright along lobule borders
     var k = 52, X = w[0], Y = w[1];
     var h = Math.cos(k * X) + Math.cos(k * (-0.5 * X + 0.866 * Y)) + Math.cos(k * (-0.5 * X - 0.866 * Y));
     var b = 1 - (h + 1.5) / 4.5; b = b * b;
-    var rim = Math.pow(1 - zr, 3);
-    lastLB = Math.min(1, (front ? 1 : 0.25) * ((0.15 + 0.85 * lam) * (0.3 + 0.7 * b) + 0.8 * rim));
+    var rho = Math.sqrt(rho2), rim = rho > 0.9 ? (rho - 0.9) / 0.1 : 0;
+    lastLB = Math.min(1, (front ? 1 : 0.25) * ((0.3 + 0.7 * lam) * (0.35 + 0.65 * b) + 0.7 * rim));
     return bend(w);
   }
   function liverIn() {
@@ -87,7 +93,7 @@
     for (var i = 0; i < steps; i++) {
       d = [d[0] + g() * 0.1, d[1] + g() * 0.1, d[2] * 0.5 + g() * 0.03]; var m = Math.hypot(d[0], d[1], d[2]); d = [d[0] / m, d[1] / m, d[2] / m];
       q = [q[0] + d[0] * len / steps, q[1] + d[1] * len / steps, q[2] + d[2] * len / steps];
-      if (!inLobe(L, q[0], q[1], q[2], 0.9)) break;
+      var lq = lobeLocal(L, q[0], q[1], q[2]); if (lq[0] * lq[0] + lq[1] * lq[1] > 0.78 || (L.notch && inNotch(lq[0], lq[1]))) break;
       out.push([q[0], q[1], q[2], rad * (1 - 0.45 * i / steps)]);
       if (depth < 1 && i > 3 && i % 8 === 4) {
         var sd = r() < 0.5 ? 1 : -1;
@@ -96,8 +102,8 @@
     }
   }
   (function () {
-    var HIL = [0.02, -0.2, -0.02], IVC0 = [-0.06, -0.18, -0.14], IVC1 = [-0.06, 0.46, -0.14];
-    seg(PVT, [0.04, -0.42, -0.06], HIL, 0.03);
+    var HIL = [0.02, -0.18, -0.04], IVC0 = [-0.06, -0.18, -0.12], IVC1 = [-0.06, 0.44, -0.12];
+    seg(PVT, [0.04, -0.36, -0.06], HIL, 0.03);
     seg(HVT, IVC0, IVC1, 0.032);
     LOBE.forEach(function (L, li) {
       var cc = L.c.slice(), mid = [cc[0] * 0.6 + HIL[0] * 0.4, cc[1] * 0.6 + HIL[1] * 0.4, cc[2]];
@@ -119,7 +125,7 @@
     var e = T[(r() * T.length) | 0], x = g(), y = g(), z = g(), n = Math.hypot(x, y, z) || 1, rr = e[3] * 0.6 * r();
     return bend([e[0] + x / n * rr, e[1] + y / n * rr, e[2] + z / n * rr]);
   }
-  var GB = { c: [0.07, -0.31, 0.21], r: [0.055, 0.095, 0.055], a: 0.3 };
+  var GB = { c: [0.0, -0.22, 0.09], r: [0.05, 0.085, 0.045], a: 0.0 };   // sits in the median lobe's cleft
 
   /* ---------- liver lobule: the repeating hexagonal unit, for the zoomed-in views ---------- */
   var LRAD = 0.74, LAP = LRAD * 0.866, TLT = 0.38;
@@ -292,7 +298,7 @@
   var V = [];
   V[0] = view(function (p) { // young liver: the whole organ
     if (p.lr === 'vessel') return [p.lp, C[p.vk], 0.9, 1.0];
-    if (p.gb) return [p.lp, C.gb, 0.35, 1.0];
+    if (p.gb) return [p.lp, C.gb, 0.7, 1.0];
     if (p.senY) return [p.lp, C.sen, 1, 1.5];
     if (p.br === 'shell') return [p.lp, C.lcap, 0.05 + 0.8 * p.lsb, 0.7 + 0.6 * p.lsb];
     return [p.lp, C.lcap, 0.25 * p.lsb, 0.6 + 0.4 * p.lsb];
@@ -499,7 +505,7 @@ chrom: '<span><i style="background:#2a9bb4"></i>nucleosomes</span><span><i style
   var glowOn = false;
   var ctr = [0, 0, 0], HIP = [-0.08, -0.26, 0];
   function cenOf(v) { return v === 11 || v === 3 ? HIP : [0, 0, 0]; }
-  function zoomOf(v) { if (v === 11 || v === 3) return small ? 1.9 : 2.1; if (v === 15 || v === 9 || v === 10 || v === 1 || v === 4 || v === 12) return small ? 0.95 : 0.92; if (v === 0) return small ? 0.86 : 0.95; if (v === 13 || v === 14) return small ? 0.9 : 0.9; return v <= 1 || v === 4 || v === 9 || v === 10 || v === 12 ? 0.86 : (v <= 3 || v === 11) ? 0.9 : (small ? 0.8 : 0.88); }
+  function zoomOf(v) { if (v === 11 || v === 3) return small ? 1.9 : 2.1; if (v === 15 || v === 9 || v === 10 || v === 1 || v === 4 || v === 12) return small ? 0.95 : 0.92; if (v === 0) return small ? 0.84 : 0.9; if (v === 13 || v === 14) return small ? 0.9 : 0.9; return v <= 1 || v === 4 || v === 9 || v === 10 || v === 12 ? 0.86 : (v <= 3 || v === 11) ? 0.9 : (small ? 0.8 : 0.88); }
   var lastKey = '', curA = -1, curB = -1, curT = -1;
   function blend(a, b, t) {
     if (a === curA && b === curB && Math.abs(t - curT) < 0.002) return;
