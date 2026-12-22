@@ -813,3 +813,19 @@ h1 .hl{padding-right:.12em;margin-right:-.06em}
 a.bnote.sm{font-size:13px;margin-left:10px}
 .chap .step .c-pv{color:#ff6f91}.chap .step .c-cv{color:#6fa8ff}
 .phero .bnote a{color:rgba(255,255,255,.62);text-decoration-color:rgba(255,255,255,.25)}.phero .bnote a:hover{color:#fff}
+/* italic lead-in lines above section headings */
+.lead-in{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-size:20px;line-height:1.3;color:var(--muted);margin:0 0 8px;letter-spacing:0}
+.story .lead-in,.hero .lead-in{color:rgba(255,255,255,.58)}
+.story.light .lead-in{color:#7a7468}
+.chap .chead .lead-in{opacity:.6;transition:opacity .35s}.chap.on .chead .lead-in{opacity:1}
+/* section jump row under the hero */
+.hero-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:0 0 36px}
+.hero-foot .scroll-cue{margin:0}
+.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;width:auto}
+.jump a{flex:0 0 auto}
+.jump a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.035);color:rgba(255,255,255,.85);font-size:13.5px;text-decoration:none;transition:border-color .2s,background .2s}
+.jump a:hover{border-color:var(--c);background:rgba(255,255,255,.07);color:#fff}
+.jump a i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.jump a small{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;opacity:.45}
+@media (max-width:700px){.hero-foot{flex-direction:column;align-items:flex-start}.jump a{font-size:13px;padding:6px 12px 6px 10px}}
+#ch-liver,#ch-brain{scroll-margin-top:90px}

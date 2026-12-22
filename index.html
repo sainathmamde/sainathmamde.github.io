@@ -18,7 +18,7 @@
 <meta name="description" content="Sainath Mamde builds machine learning and single-cell multi-omic methods to study aging, cellular senescence and gene regulation. PhD candidate, UC San Diego.">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1797622729">
+<link rel="stylesheet" href="style.css?v=1797982120">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -71,7 +71,12 @@
       <div class="stat"><b>8 yrs</b><span>in computational biology, academia &amp; industry</span></div>
     </div>
     </div>
-    <a class="scroll-cue" href="#story"><span>Scroll: what aging does to a tissue</span><i aria-hidden="true">↓</i></a>
+    <div class="hero-foot">
+      <a class="scroll-cue" href="#story"><span>Scroll: what aging does to a tissue</span><i aria-hidden="true">↓</i></a>
+      <nav class="jump" aria-label="Jump to a section">
+        <a href="#ch-liver" style="--c:#4fd1c5"><i></i><small>01</small>Liver</a><a href="#ch-brain" style="--c:#a58bf0"><i></i><small>02</small>Brain</a><a href="#scagent" style="--c:#ff9f5a"><i></i><small>03</small>scOmicsAgent</a><a href="#senlearner" style="--c:#fde725"><i></i><small>04</small>SenLearner</a>
+      </nav>
+    </div>
   </div>
 </section>
 
@@ -81,9 +86,9 @@
   <p class="story-lede">I study how aging changes gene regulation inside single cells, in mouse and human tissues, and I build the machine learning to find the rare cells that matter. Scroll through two of those tissues, then the tool I'm building to automate the groundwork.</p></div>
   <div class="wrap story-grid">
     <div class="story-text">
-      <article class="chap" data-k="liver">
+      <article class="chap" data-k="liver" id="ch-liver">
         <div class="chead" data-v="0" data-t="Mouse liver" data-a="4 months" data-n="4" data-u="m" data-m="75,2.5,2" data-l="organ"><span class="bignum" aria-hidden="true">01</span><p class="cnum">01 · Mouse liver · NIH SenNet</p>
-        <h3>The liver, 4 to 30 months</h3><p class="cintro">Our ages span the mouse equivalent of early adulthood to a person in their 80s or 90s. We profiled livers at three ages, reading each cell at several layers of gene regulation to see what aging does to every cell type.</p><div class="cchips"><span>RNA</span><span>Chromatin</span><span>DNA methylation</span><span>3D genome</span><span>Histone marks</span><span>Spatial</span></div></div>
+        <p class="lead-in">It starts with the liver.</p><h3>The liver, 4 to 30 months</h3><p class="cintro">Our ages span the mouse equivalent of early adulthood to a person in their 80s or 90s. We profiled livers at three ages, reading each cell at several layers of gene regulation to see what aging does to every cell type.</p><div class="cchips"><span>RNA</span><span>Chromatin</span><span>DNA methylation</span><span>3D genome</span><span>Histone marks</span><span>Spatial</span></div></div>
         <div class="step" data-v="0" data-t="Mouse liver" data-a="4 months" data-n="4" data-u="m" data-m="75,2.5,2" data-l="organ"><div><p class="kick">Baseline</p><p>At 4 months, about three in four liver cells are <b class="c-hep">hepatocytes</b>, the cells that clear toxins, store energy and make most blood proteins. The rest are vessel, stellate, bile-duct and immune cells, and senescent cells are hard to find.</p></div></div>
         <div class="step" data-v="15" data-t="One liver lobule" data-a="4 months" data-n="4" data-u="m" data-m="75,2.5,2"><div><p class="kick">Zoom in: one lobule</p><p>The liver is built from hundreds of thousands of hexagonal <b>lobules</b>. Blood comes in at the <b class="c-pv">portal corners</b>, runs along cords of <b class="c-hep">hepatocytes</b> and drains into the <b class="c-cv">central vein</b>. At 4 months the cords are neat and tightly packed, and immune cells are few.</p></div></div>
         <div class="step" data-v="15" data-t="Inside the nucleus" data-a="4 months" data-n="4" data-u="m" data-m="75,2.5,2" data-l="chrom" data-c="0"><div><p class="kick">Inside the nucleus · 4 months</p><p>Zoom into one hepatocyte. Its DNA is wound around <b class="c-chr">histones</b>, and how tightly it's packed decides which genes can turn on. At a liver enhancer the chromatin is <b>open</b>: histone tails carry <b class="c-ac">acetyl marks</b> and the liver factor <b class="c-hep">HNF4A</b> sits on the DNA. A nearby stress-response site stays closed and <b>methylated</b>.</p></div></div>
@@ -94,16 +99,16 @@
         <div class="step" data-v="1" data-t="Hepatocyte regulatory network" data-a="Non-senescent" data-net="0" data-l="net"><div><p class="kick">The regulatory network · from our data</p><p>Here is the real network from our liver study, built by linking enhancers to genes with ABC scores. In a normal hepatocyte, the regions that matter are run by <b class="c-hep">liver factors HNF4A, PPARα and CEBP</b>, which control metabolic genes like the Cyp enzymes, Hao1, Car3 and Aldh1a1.</p></div></div>
         <div class="step" data-v="1" data-t="Hepatocyte regulatory network" data-a="Senescent" data-net="1" data-l="net"><div><p class="kick">The regulatory network · senescent cells</p><p>In senescent hepatocytes those regions close, and the ones that open are run by <b class="c-sen">AP-1, STAT1, IRF1, NF-κB and p53</b>. They wire enhancers to <b>Cdkn1a (p21)</b>, Il18, Bcl3, Mt1 and other stress and inflammatory genes. The cell's regulatory program has been rewritten. <a href="projects/aging-liver.html#network">Explore the network →</a></p></div></div>
       </article>
-      <article class="chap" data-k="brain">
+      <article class="chap" data-k="brain" id="ch-brain">
         <div class="chead" data-v="2" data-t="Human hippocampus" data-a="age 25" data-n="25" data-u="y"><span class="bignum" aria-hidden="true">02</span><p class="cnum">02 · Human hippocampus · Science 2026</p>
-        <h3>The brain, age 20 to 100</h3><p class="cintro">The hippocampus is central to learning and memory, and one of the regions hit hardest by aging and Alzheimer's disease. We asked when its cells change, and which regulatory layers drive it.</p><div class="cchips"><span>RNA</span><span>Chromatin</span><span>DNA methylation</span><span>3D genome</span></div></div>
+        <p class="lead-in">Then the brain.</p><h3>The brain, age 20 to 95</h3><p class="cintro">The hippocampus is central to learning and memory, and one of the regions hit hardest by aging and Alzheimer's disease. We asked when its cells change, and which regulatory layers drive it.</p><div class="cchips"><span>RNA</span><span>Chromatin</span><span>DNA methylation</span><span>3D genome</span></div></div>
         <div class="step" data-v="2" data-t="Human hippocampus" data-a="age 25" data-n="25" data-u="y"><div><p class="kick">The cohort</p><p>Hippocampal tissue from <b>40 donors</b> aged 20 to 100, balanced for sex. Each cell type, from <b class="c-neu">neurons</b> to the glia that support them, was read for gene expression, accessibility, DNA methylation and 3D genome contacts.</p></div></div>
         <div class="step" data-v="11" data-t="Human hippocampus" data-a="age 55" data-n="55" data-u="y"><div><p class="kick">A midlife turning point</p><p>Gene regulation shifts sharply rather than gradually, with a turning point <b>around age 50</b>. <b class="c-hep">Astrocytes</b>, which support neurons, decline most strongly, and those that remain turn down their mitochondrial energy genes.</p></div></div>
         <div class="step" data-v="3" data-t="Human hippocampus" data-a="age 85" data-n="85" data-u="y"><div><p class="kick">Immune replacement</p><p><b class="c-sen">Monocytes</b> (red) leave the blood vessels and move into the hippocampus. Once there they turn into <b class="c-mdm">microglia-like cells</b> (bright yellow) and increasingly replace the brain's resident <b class="c-imm">microglia</b>. That challenges the view that the microglia formed during development last a lifetime.</p></div></div>
       </article>
       <article class="chap" data-k="agent">
         <div class="chead" data-v="6" data-t="scOmicsAgent" data-a="1 · Raw cells" data-i="0"><span class="bignum" aria-hidden="true">03</span><p class="cnum">03 · What I'm building now</p>
-        <h3>scOmicsAgent: from raw cells to cell types</h3><p class="cintro">Every single-cell study starts with the same careful preprocessing and annotation, and small choices there change the biology you find. I'm building a multi-agent system that does this work and checks its own answers.</p><div class="cchips"><span>Planner</span><span>Executor · 28 tools</span><span>Reviewer</span><span>Writer</span></div></div>
+        <p class="lead-in">Then, an agent to do the analysis.</p><h3>scOmicsAgent: from raw cells to cell types</h3><p class="cintro">Every single-cell study starts with the same careful preprocessing and annotation, and small choices there change the biology you find. I'm building a multi-agent system that does this work and checks its own answers.</p><div class="cchips"><span>Planner</span><span>Executor · 28 tools</span><span>Reviewer</span><span>Writer</span></div></div>
         <div class="step" data-v="6" data-t="scOmicsAgent" data-a="1 · Raw cells" data-l="agent" data-i="0"><div><p class="kick">Input</p><p>You give it a dataset and a goal in plain language, such as "QC, cluster and annotate the immune cells". A <b>planner</b> writes a step plan with acceptance criteria it can check, like keeping at least 70% of cells.</p></div></div>
         <div class="step" data-v="7" data-t="scOmicsAgent" data-a="2 · Quality control" data-l="agent" data-i="1"><div><p class="kick">Quality control</p><p>An <b>executor</b> works only through typed, best-practice tools, never free-form code. It sets thresholds from the data itself, sample by sample, flags doublets and removes <b class="c-sen">low-quality cells</b>.</p></div></div>
         <div class="step" data-v="5" data-t="scOmicsAgent" data-a="3 · Cluster" data-l="agent3" data-i="2"><div><p class="kick">Clustering</p><p>It normalizes, picks informative genes, corrects batch effects across donors, and scans several clustering resolutions, splitting groups that mix two cell types instead of settling for a default.</p></div></div>
@@ -133,6 +138,7 @@
 
   <section class="block reveal" id="layers">
     <p class="label">Integration across tissues</p>
+    <p class="lead-in">Every tissue, read one layer at a time.</p>
     <h2>Many layers, many tissues, one question</h2>
     <p class="intro">Whether a gene turns on depends on several layers at once: accessible chromatin, DNA methylation, histone marks, how the genome folds, and where the cell sits in the tissue. I put these layers together, cell by cell, to ask how aging and disease change gene regulation in human and mouse tissues. Pick a study to see what we measured and what came out of it.</p>
     <div class="lmap">
@@ -322,6 +328,7 @@
     <div class="spot spot-wide">
       <div class="spot-text">
         <p class="kicker">Featured tool</p>
+        <p class="lead-in">First, find the cells that matter.</p>
         <h2>SenLearner</h2>
         <p class="spot-lead">An interpretable machine learning framework that finds senescent cells in single-cell data, adopted by collaborating SenNet labs as a shared cell-state annotation standard.</p>
         <p>Senescent cells are rare and look different in every cell type, so no single marker identifies them. SenLearner learns senescence per cell type and gives every cell a calibrated probability, not a hard label, with the genes behind each call. It has been validated across ages, tissues and assay technologies.</p>
