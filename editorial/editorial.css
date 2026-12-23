@@ -275,3 +275,11 @@ footer a{color:var(--ink)}
 .pstory{margin-top:8px}
 .story.light .chap .step.lesson>div{border-top:1px solid rgba(0,0,0,.1);padding-top:14px}
 .story.light .chap .step.lesson.on .kick{color:#b0482f}
+/* drawn (SVG) story frames */
+.story-frame.illus{background:#fdfaf3;border:1px solid #ece3d2}
+.story-frame.illus .ted-stage{position:absolute;inset:44px 8px 40px}
+.story-frame.illus .ted-svg{position:absolute;inset:0;width:100%;height:100%}
+.story-frame.illus .story-age b{color:#15806f}.story-frame.illus .story-age span{color:#1a1a1a}
+.story-frame.illus .story-legend{color:#4a4552}
+@media (max-width:700px){.story-frame.illus .ted-stage{inset:40px 4px 34px}}
+.story-frame.illus .story-legend span{background:rgba(255,255,255,.92);border:1px solid #e6dccb;color:#3d3a44}
