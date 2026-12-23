@@ -245,7 +245,113 @@
     };
   }
 
-  SC = scene === 'endolysosome' ? sceneEndo() : scene === 'microglia' ? sceneMicroglia() : sceneChromatin();
+  /* ============ scene: thyroid eye disease, the orbit and its tissue ============ */
+  function sceneOrbit() {
+    var C = { wall: hex('#8a8398'), eye: hex('#e9eef5'), iris: hex('#3a86ff'), pupil: hex('#14121c'), nerve: hex('#f2d28c'), mus: hex('#e0475e'), fat: hex('#fde725'),
+              tcell: hex('#ff3d6e'), mac: hex('#ff8a3d'), fib: hex('#21c4a8'), adi: hex('#f6d743'), ves: hex('#c0394e'), col: hex('#7fb1e0'), atac: hex('#a58bf0') };
+    var APEX = [-0.95, 0, 0];
+    function orbitR(x) { return 0.08 + 0.55 * Math.max(0, (x - APEX[0]) / 1.4); }     // cone radius along x
+    function eyeOf(ted) { return { c: [ted ? 0.47 : 0.25, 0, 0], r: 0.32 }; }
+    var MUS = [[0, 1], [0, -1], [1, 0], [-1, 0]];                                         // up, down, two sides (y, z)
+    function muscle(ted, k, t, a) {   // point on a rectus muscle band
+      var E = eyeOf(ted), d = MUS[k], th = ted ? 0.075 : 0.035;
+      var end = [E.c[0] + 0.02, d[0] * 0.33, d[1] * 0.33], st = [APEX[0] + 0.05, d[0] * 0.05, d[1] * 0.05];
+      var p = lerp(st, end, t), bulge = Math.sin(Math.PI * t) * (ted ? 1.35 : 1);
+      var w = th * bulge * (0.5 + 0.5 * Math.cos(a)), h = th * 2.2 * bulge * Math.sin(a) * 0.5;
+      var nrm = [0, d[0], d[1]], side = [0, -d[1], d[0]];
+      return add(add(p, nrm, w), side, h);
+    }
+    function inFat(ted) {  // a point in the fat cushion behind the eye, inside the cone
+      var E = eyeOf(ted);
+      for (var k = 0; k < 40; k++) {
+        var x = APEX[0] + 0.1 + r() * (E.c[0] + 0.05 - APEX[0] - 0.1), R = orbitR(x) * (ted ? 1.06 : 0.95);
+        var a = r() * 6.283, rr = R * Math.sqrt(r()), q = [x, rr * Math.cos(a), rr * Math.sin(a)];
+        if (Math.hypot(q[0] - E.c[0], q[1], q[2]) < E.r + 0.02) continue;
+        if (Math.hypot(q[1], q[2]) < 0.05) continue;
+        return q;
+      }
+      return [APEX[0] + 0.3, 0.1, 0.1];
+    }
+    // ---------- tissue patches: lists of cells ----------
+    function patch(seed, cx, w, h, d, n) {
+      var rr = rng(seed), cells = [], k;
+      function P() { return [cx + (rr() - 0.5) * w, (rr() - 0.5) * h, (rr() - 0.5) * d]; }
+      for (k = 0; k < n.adi; k++) cells.push({ t: 'adi', c: P(), r: 0.07 + rr() * 0.05 });
+      for (k = 0; k < n.fib; k++) { var ang = (rr() - 0.5) * (n.align ? 0.5 : 3), dir = [Math.cos(ang), Math.sin(ang) * 0.6, (rr() - 0.5) * 0.4]; cells.push({ t: 'fib', c: P(), d: dir, l: 0.07 + rr() * 0.04 }); }
+      for (k = 0; k < n.col; k++) { var y0 = (rr() - 0.5) * h; cells.push({ t: 'col', a: [cx - w / 2, y0, (rr() - 0.5) * d], b: [cx + w / 2, y0 + (rr() - 0.5) * 0.25, (rr() - 0.5) * d] }); }
+      for (k = 0; k < n.tc; k++) cells.push({ t: 'tcell', c: P(), r: 0.022 });
+      for (k = 0; k < n.mac; k++) cells.push({ t: 'mac', c: P(), r: 0.035 });
+      cells.push({ t: 'ves', a: [cx - w / 2, -h * 0.15, 0], b: [cx + w / 2, h * 0.2, 0.05], r: 0.035 });
+      return cells;
+    }
+    var BUD = { adi: 34, fib: 10, col: 14, tcell: 3, mac: 5, ves: 60 };
+    function layout(cells) { var cum = [], s = 0; cells.forEach(function (c) { s += BUD[c.t]; cum.push(s); }); return { cells: cells, cum: cum, tot: s }; }
+    function cellAt(L, u) { var x = u * L.tot, lo = 0, hi = L.cum.length - 1; while (lo < hi) { var m = (lo + hi) >> 1; if (L.cum[m] < x) lo = m + 1; else hi = m; } return L.cells[lo]; }
+    function cellPt(c) {
+      if (c.t === 'adi') return onSphere(c.c, c.r * (0.96 + 0.04 * r()));
+      if (c.t === 'fib') { var t = (r() - 0.5) * 2; return jit(add(c.c, c.d, t * c.l), 0.008 * (1.2 - Math.abs(t))); }
+      if (c.t === 'col') return jit(lerp(c.a, c.b, r()), 0.006);
+      if (c.t === 'ves') return add(lerp(c.a, c.b, r()), unit(), c.r);
+      return inBall(c.c, c.r);
+    }
+    var ACT = layout(patch(31, 0, 1.7, 1.0, 0.45, { adi: 16, fib: 22, col: 3, tc: 34, mac: 18 }));
+    var S3 = [layout(patch(41, -1.2, 0.85, 0.95, 0.4, { adi: 9, fib: 12, col: 2, tc: 22, mac: 11 })),
+              layout(patch(42, 0, 0.85, 0.95, 0.4, { adi: 6, fib: 16, col: 9, tc: 5, mac: 4, align: 1 })),
+              layout(patch(43, 1.2, 0.85, 0.95, 0.4, { adi: 5, fib: 12, col: 4, tc: 4, mac: 3 }))];
+    var ROLE = ['wall', 'eye', 'iris', 'nerve', 'mus', 'fat', 'imm'], RW = [14, 18, 3, 4, 20, 38, 2.2];
+    for (var i = 0; i < N; i++) {
+      var p = { role: ROLE[pick(RW)], u: r(), u2: r(), s3: (r() * 3) | 0 };
+      var ro = p.role;
+      if (ro === 'wall') { var x = APEX[0] + r() * 1.42, a = r() * 6.283, R = orbitR(x) + 0.02; p.h = p.t = [x, R * Math.cos(a), R * Math.sin(a)]; }
+      else if (ro === 'eye' || ro === 'iris') {
+        var uu = unit(); if (ro === 'iris') { var aa = r() * 6.283, rad = 0.06 + 0.1 * Math.sqrt(r()); uu = [Math.sqrt(1 - rad * rad / 0.1024) , rad / 0.32 * Math.cos(aa), rad / 0.32 * Math.sin(aa)]; p.pup = rad < 0.085; }
+        p.uu = uu; p.h = add(eyeOf(0).c, uu, 0.32); p.t = add(eyeOf(1).c, uu, 0.32);
+      }
+      else if (ro === 'nerve') { var tn = r(), aN = r() * 6.283; p.h = add(lerp(APEX, add(eyeOf(0).c, [-0.32, 0, 0]), tn), [0, Math.cos(aN), Math.sin(aN)], 0.03); p.t = add(lerp(APEX, add(eyeOf(1).c, [-0.32, 0, 0]), tn), [0, Math.cos(aN), Math.sin(aN)], 0.034); }
+      else if (ro === 'mus') { var k = (r() * 4) | 0, tm = r(), am = r() * 6.283; p.h = muscle(0, k, tm, am); p.t = muscle(1, k, tm, am); }
+      else { p.h = inFat(0); p.t = inFat(1); }
+      // tissue views
+      var c1 = cellAt(ACT, p.u); p.z1 = cellPt(c1); p.k1 = c1.t; p.cc1 = c1.c || lerp(c1.a, c1.b, 0.5);
+      var L3 = S3[p.s3], c3 = cellAt(L3, p.u2); p.z3 = cellPt(c3); p.k3 = c3.t;
+      P.push(p);
+    }
+    function orbit(p, ted) {
+      var ro = p.role, q = ted ? p.t : p.h;
+      if (ro === 'wall') return [q, C.wall, 0.2, 0.8];
+      if (ro === 'eye') return [q, C.eye, p.uu[0] > 0.2 ? 0.55 : 0.3, 0.9];
+      if (ro === 'iris') return [q, p.pup ? C.pupil : C.iris, 1, 1.1];
+      if (ro === 'nerve') return [q, C.nerve, 0.8, 0.9];
+      if (ro === 'mus') return [q, C.mus, ted ? 0.85 : 0.75, ted ? 1.0 : 0.9];
+      if (ro === 'imm') return ted ? [q, (p.u < 0.6 ? C.tcell : C.mac), 1, 1.45] : [q, C.fat, 0.26, 0.75];
+      return [q, C.fat, ted ? 0.34 : 0.26, ted ? 0.85 : 0.75];
+    }
+    var KC = { adi: C.adi, fib: C.fib, col: C.col, tcell: C.tcell, mac: C.mac, ves: C.ves };
+    var KA = { adi: 0.45, fib: 0.95, col: 0.35, tcell: 1, mac: 1, ves: 0.55 };
+    var KS = { adi: 0.85, fib: 1.05, col: 0.8, tcell: 1.35, mac: 1.3, ves: 0.85 };
+    V[0] = view(function (p) { return orbit(p, false); });
+    V[1] = view(function (p) { return orbit(p, true); });
+    V[2] = view(function (p) { return [p.z1, KC[p.k1], KA[p.k1], KS[p.k1]]; });
+    V[3] = view(function (p) { return [p.z3, KC[p.k3], KA[p.k3], KS[p.k3]]; });
+    V[4] = view(function (p) {   // same cells, two layers: RNA above, chromatin below, linked
+      var k = p.k1, q = p.z1, c = p.cc1;
+      if (p.u2 < 0.44) return [[q[0], q[1] * 0.45 + 0.42, q[2] * 0.5], KC[k], KA[k], KS[k]];
+      if (p.u2 < 0.88) { var j = [q[0], q[1] * 0.45 - 0.42, q[2] * 0.5]; return [j, (k === 'tcell' || k === 'mac' || k === 'fib') ? C.atac : hex('#5b5470'), (k === 'col' || k === 'ves') ? 0.2 : 0.75, 0.95]; }
+      if (k === 'tcell' || k === 'mac' || k === 'fib') { var t = r(); return [[c[0], (c[1] * 0.45 + 0.42) * t + (c[1] * 0.45 - 0.42) * (1 - t), c[2] * 0.5], hex('#cfc8ea'), 0.18, 0.6]; }
+      return [q, C.col, 0, 0];
+    });
+    return {
+      zoom: { 0: 1.05, 1: 1.0, 2: 0.95, 3: 0.6, 4: 0.95 }, cen: { 0: [-0.2, 0, 0], 1: [-0.12, 0, 0] }, base: 0.3,
+      leg: {
+        orbit: '<span><i style="background:#e9eef5"></i>eye</span><span><i style="background:#e0475e"></i>eye muscles</span><span><i style="background:#fde725"></i>orbital fat</span><span><i style="background:#f2d28c"></i>optic nerve</span>',
+        ted: '<span><i style="background:#e0475e"></i>swollen muscles</span><span><i style="background:#fde725"></i>expanded fat</span><span><i style="background:#ff3d6e"></i>T cells</span><span><i style="background:#ff8a3d"></i>macrophages</span>',
+        tissue: '<span><i style="background:#21c4a8"></i>fibroblasts</span><span><i style="background:#f6d743"></i>fat cells</span><span><i style="background:#ff3d6e"></i>T cells</span><span><i style="background:#ff8a3d"></i>macrophages</span><span><i style="background:#7fb1e0"></i>scar-like fibers</span>',
+        states: '<span>active</span><span>&middot; dormant</span><span>&middot; after teprotumumab</span><span><i style="background:#21c4a8"></i>fibroblasts</span><span><i style="background:#ff3d6e"></i>immune cells</span>',
+        multi: '<span><i style="background:linear-gradient(90deg,#21c4a8,#ff3d6e)"></i>gene expression (top)</span><span><i style="background:#a58bf0"></i>open chromatin (bottom), same cells</span>'
+      }
+    };
+  }
+
+  SC = scene === 'orbit' ? sceneOrbit() : scene === 'endolysosome' ? sceneEndo() : scene === 'microglia' ? sceneMicroglia() : sceneChromatin();
 
   /* ---------- WebGL ---------- */
   var vs = 'attribute vec3 p;attribute vec4 c;attribute float s;uniform float a;uniform float t;uniform float asp;uniform float sz;uniform float sc;uniform vec3 ctr;varying vec4 vc;varying float va;' +
