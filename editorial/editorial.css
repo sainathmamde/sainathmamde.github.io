@@ -283,3 +283,4 @@ footer a{color:var(--ink)}
 .story-frame.illus .story-legend{color:#4a4552}
 @media (max-width:700px){.story-frame.illus .ted-stage{inset:40px 4px 34px}}
 .story-frame.illus .story-legend span{background:rgba(255,255,255,.92);border:1px solid #e6dccb;color:#3d3a44}
+@media (max-width:700px){.story-frame.illus .story-legend{display:none}.story-frame.illus .ted-stage{inset:40px 4px 6px}}

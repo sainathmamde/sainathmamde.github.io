@@ -7,7 +7,8 @@
   var badge = root.querySelector('.story-age'), legend = root.querySelector('.story-legend');
   var small = window.matchMedia('(max-width: 700px)').matches;
   var NS = 'http://www.w3.org/2000/svg';
-  var W = 600, H = 560;
+  var W = 600, H = 560, CLOCK = 0, ANIM = [];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
@@ -25,6 +26,10 @@
   el('stop', { offset: '0%', 'stop-color': '#d9645f' }, g2); el('stop', { offset: '100%', 'stop-color': '#b9443f' }, g2);
   var g3 = el('linearGradient', { id: 'tedBone', x1: '0', y1: '0', x2: '1', y2: '0' }, defs);
   el('stop', { offset: '0%', 'stop-color': '#ddd3c2' }, g3); el('stop', { offset: '100%', 'stop-color': '#efe8dc' }, g3);
+  var g4 = el('radialGradient', { id: 'tedFat', cx: '38%', cy: '34%', r: '70%' }, defs);
+  el('stop', { offset: '0%', 'stop-color': '#fff7d9' }, g4); el('stop', { offset: '100%', 'stop-color': '#f0d27e' }, g4);
+  var pat = el('pattern', { id: 'tedTrab', width: 14, height: 14, patternUnits: 'userSpaceOnUse' }, defs);
+  el('circle', { cx: 3, cy: 4, r: 1.6, fill: '#c9bba3' }, pat); el('circle', { cx: 10, cy: 10, r: 1.1, fill: '#d3c7b2' }, pat); el('circle', { cx: 11, cy: 2, r: 0.8, fill: '#cdbfa8' }, pat);
   var mk = el('marker', { id: 'tedArrow', viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto' }, defs);
   el('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#b0482f' }, mk);
 
@@ -34,6 +39,7 @@
   var bone = el('g', {}, anat);
   el('path', { d: 'M40,104 Q200,60 ' + (RIMX + 40) + ',84 L' + (RIMX + 40) + ',' + (RIMT - 4) + ' Q' + (RIMX + 10) + ',' + (RIMT - 14) + ' ' + RIMX + ',' + RIMT + ' C330,150 190,220 ' + APX + ',' + (APY - 10) + ' L40,' + (APY - 10) + ' Z', fill: 'url(#tedBone)', stroke: '#c8bca7', 'stroke-width': 1.5 }, bone);
   el('path', { d: 'M40,476 Q200,520 ' + (RIMX + 40) + ',496 L' + (RIMX + 40) + ',' + (RIMB + 4) + ' Q' + (RIMX + 10) + ',' + (RIMB + 14) + ' ' + RIMX + ',' + RIMB + ' C330,430 190,360 ' + APX + ',' + (APY + 10) + ' L40,' + (APY + 10) + ' Z', fill: 'url(#tedBone)', stroke: '#c8bca7', 'stroke-width': 1.5 }, bone);
+  [].slice.call(bone.querySelectorAll('path')).forEach(function (pth) { el('path', { d: pth.getAttribute('d'), fill: 'url(#tedTrab)', opacity: 0.55 }, bone); });
   // fat cushion: lobules inside the cone
   var fatG = el('g', {}, anat), lob = [], R = rng(7);
   function inCone(x, y) { var t = (x - APX) / (RIMX - APX); var top = lerp(APY - 10, RIMT + 10, Math.pow(t, 0.8)), bot = lerp(APY + 10, RIMB - 10, Math.pow(t, 0.8)); return y > top + 6 && y < bot - 6; }
@@ -42,13 +48,15 @@
     if (!inCone(x, y)) continue;
     var rr = 9 + R() * 9;
     if (lob.some(function (o) { return Math.hypot(o.x - x, o.y - y) < (o.r + rr) * 0.82; })) continue;
-    lob.push({ x: x, y: y, r: rr, c: el('circle', { cx: f(x), cy: f(y), r: f(rr), fill: '#f8e6a6', stroke: '#e3c56b', 'stroke-width': 1.2 }, fatG) });
+    lob.push({ x: x, y: y, r: rr, c: el('circle', { cx: f(x), cy: f(y), r: f(rr), fill: 'url(#tedFat)', stroke: '#dcbc5e', 'stroke-width': 1.2 }, fatG), ph: R() * 6.283 });
   }
   // optic nerve
   var nerve = el('path', { fill: '#f1dfb8', stroke: '#d9c08a', 'stroke-width': 1.5 }, anat);
   // muscles (superior and inferior rectus)
   var musT = el('path', { fill: 'url(#tedMus)', stroke: '#a33b36', 'stroke-width': 1.2 }, anat);
   var musB = el('path', { fill: 'url(#tedMus)', stroke: '#a33b36', 'stroke-width': 1.2 }, anat);
+  var strT = el('path', { fill: 'none', stroke: 'rgba(120,28,28,.38)', 'stroke-width': 1 }, anat);
+  var strB = el('path', { fill: 'none', stroke: 'rgba(120,28,28,.38)', 'stroke-width': 1 }, anat);
   // immune cells in the fat
   var immG = el('g', {}, anat), imm = [];
   for (k = 0; k < 46; k++) { var o = lob[(R() * lob.length) | 0]; imm.push({ x: o.x + (R() - 0.5) * 18, y: o.y + (R() - 0.5) * 18, t: R() < 0.6, e: el('circle', { r: R() < 0.6 ? 3.6 : 5, fill: R() < 0.6 ? '#e8395f' : '#f08a3c', stroke: '#fff', 'stroke-width': 0.8 }, immG) }); }
@@ -61,12 +69,13 @@
   el('path', { d: 'M88,-44 Q128,0 88,44', fill: 'rgba(214,236,250,.55)', stroke: '#8fb3c9', 'stroke-width': 1.5 }, eye);          // cornea
   el('ellipse', { cx: 70, cy: 0, rx: 16, ry: 40, fill: '#dfe9f2', stroke: '#9fb7c9', 'stroke-width': 1.2 }, eye);                   // lens
   el('path', { d: 'M86,-44 L80,-15 M86,44 L80,15', stroke: '#3a6fd8', 'stroke-width': 7, 'stroke-linecap': 'round' }, eye);       // iris
+  el('ellipse', { cx: 28, cy: -52, rx: 26, ry: 13, fill: '#fff', opacity: 0.75, transform: 'rotate(-28 28 -52)' }, eye);
   el('path', { d: 'M-90,-36 Q-100,0 -90,36', fill: 'none', stroke: '#d36a6a', 'stroke-width': 3, opacity: 0.5 }, eye);             // retina hint
   // eyelids
   var lidT = el('path', { fill: '#efc3ab', stroke: '#cf9c82', 'stroke-width': 1.5 }, anat);
   var lidB = el('path', { fill: '#efc3ab', stroke: '#cf9c82', 'stroke-width': 1.5 }, anat);
   // labels
-  var labG = el('g', { 'font-family': 'Helvetica, Arial, sans-serif', 'font-size': 15, fill: '#3d3a44' }, anat);
+  var labG = el('g', { 'font-family': 'Helvetica, Arial, sans-serif', 'font-size': small ? 25 : 15, fill: '#3d3a44' }, anat);
   function label(txt, x, y, lx, ly, anchor) {
     var g = el('g', {}, labG);
     el('line', { x1: lx, y1: ly, x2: x, y2: y + (y < ly ? 4 : -12), stroke: '#6b6474', 'stroke-width': 1 }, g);
@@ -75,7 +84,7 @@
     return g;
   }
   var L0 = [label('bony socket', 150, 108, 170, 168), label('eye muscle', 300, 112, 300, 178), label('orbital fat', 205, 470, 220, 365), label('optic nerve', 150, 405, 170, 300)];
-  var L1 = [label('muscles thicken', 290, 104, 290, 172), label('fat expands', 215, 478, 225, 372), label('immune cells move in', 335, 528, 330, 410), label('eye pushed forward', 520, 100, 535, 195)];
+  var L1 = [label(small ? 'thicker muscles' : 'muscles thicken', 250, 104, 290, 172), label('fat expands', 215, 478, 225, 372), label(small ? 'immune cells' : 'immune cells move in', 335, 528, 330, 410), label(small ? 'eye forward' : 'eye pushed forward', small ? 500 : 520, 100, 535, 195)];
   // zoom box (shown just before the zoom)
   var zbox = el('rect', { x: 170, y: 250, width: 120, height: 112, rx: 6, fill: 'none', stroke: '#b0482f', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }, anat);
 
@@ -93,11 +102,19 @@
         ' L' + f(x1) + ',' + f(y1 + sign * 6) + ' Q' + f(mx - nx * b * 2) + ',' + f(my - ny * b * 2) + ' ' + f(x0) + ',' + f(y0 + sign * 2) + ' Z';
     }
     musT.setAttribute('d', spindle(-1)); musB.setAttribute('d', spindle(1));
+    function fibers(sign) {
+      var x0 = APX + 22, y0 = APY + sign * 9, x1 = ex - 16, y1 = ey + sign * 84;
+      var b = lerp(13, 30, s), mx = lerp(x0, x1, 0.55), my = lerp(y0, y1, 0.55) - sign * 4, d = '';
+      var nx = -(y1 - y0), ny = (x1 - x0), nl = Math.hypot(nx, ny); nx /= nl; ny /= nl;
+      for (var j = -2; j <= 2; j++) { var o = j * b * 0.55; d += 'M' + f(x0) + ',' + f(y0) + ' Q' + f(mx + nx * o) + ',' + f(my + ny * o) + ' ' + f(x1) + ',' + f(y1) + ' '; }
+      return d;
+    }
+    strT.setAttribute('d', fibers(-1)); strB.setAttribute('d', fibers(1));
     nerve.setAttribute('d', 'M' + APX + ',' + (APY - 9) + ' C' + 180 + ',' + (APY - 16) + ' ' + f(ex - 160) + ',' + (ey - 2) + ' ' + f(ex - 92) + ',' + (ey - 13) +
       ' L' + f(ex - 92) + ',' + (ey + 13) + ' C' + f(ex - 160) + ',' + (ey + 2) + ' 180,' + (APY + 16) + ' ' + APX + ',' + (APY + 9) + ' Z');
     // fat lobules swell and push forward
-    lob.forEach(function (o) { var t = (o.x - APX) / (RIMX - APX); o.c.setAttribute('cx', f(o.x + s * 26 * t)); o.c.setAttribute('r', f(o.r * (1 + 0.22 * s))); });
-    imm.forEach(function (o, i) { var t = (o.x - APX) / (RIMX - APX); o.e.setAttribute('cx', f(o.x + s * 26 * t)); o.e.setAttribute('cy', f(o.y)); o.e.setAttribute('opacity', f(clamp(s * 1.6 - (i % 7) * 0.08))); });
+    lob.forEach(function (o) { var t = (o.x - APX) / (RIMX - APX); o.c.setAttribute('cx', f(o.x + s * 26 * t)); o.c.setAttribute('r', f(o.r * (1 + 0.22 * s) * (1 + 0.015 * Math.sin(CLOCK * 0.9 + o.ph)))); });
+    imm.forEach(function (o, i) { var t = (o.x - APX) / (RIMX - APX); var ph = i * 1.7; o.e.setAttribute('cx', f(o.x + s * 26 * t + Math.sin(CLOCK * 0.8 + ph) * 4)); o.e.setAttribute('cy', f(o.y + Math.cos(CLOCK * 0.6 + ph) * 4)); o.e.setAttribute('opacity', f(clamp(s * 1.6 - (i % 7) * 0.08))); });
     // eyelids at the rim; the eye pushes past them
     lidT.setAttribute('d', 'M' + RIMX + ',' + (RIMT + 2) + ' C' + (RIMX + 50) + ',' + (RIMT + 10) + ' ' + f(ex + 112) + ',' + (ey - 120) + ' ' + f(ex + 104) + ',' + (ey - 38) + ' L' + f(ex + 92) + ',' + (ey - 40) + ' C' + f(ex + 96) + ',' + (ey - 104) + ' ' + (RIMX + 30) + ',' + (RIMT + 22) + ' ' + RIMX + ',' + (RIMT + 18) + ' Z');
     lidB.setAttribute('d', 'M' + RIMX + ',' + (RIMB - 2) + ' C' + (RIMX + 50) + ',' + (RIMB - 10) + ' ' + f(ex + 112) + ',' + (ey + 120) + ' ' + f(ex + 104) + ',' + (ey + 42) + ' L' + f(ex + 92) + ',' + (ey + 44) + ' C' + f(ex + 96) + ',' + (ey + 104) + ' ' + (RIMX + 30) + ',' + (RIMB - 22) + ' ' + RIMX + ',' + (RIMB - 18) + ' Z');
@@ -144,22 +161,24 @@
     var vy = y0 + bh * 0.82, vg = el('g', {}, inner);
     el('path', { d: 'M' + (x0 - 10) + ',' + f(vy) + ' Q' + f(x0 + bw / 2) + ',' + f(vy - 30) + ' ' + (x0 + bw + 10) + ',' + f(vy - 8), fill: 'none', stroke: '#e7a3a3', 'stroke-width': 24, 'stroke-linecap': 'round' }, vg);
     el('path', { d: 'M' + (x0 - 10) + ',' + f(vy) + ' Q' + f(x0 + bw / 2) + ',' + f(vy - 30) + ' ' + (x0 + bw + 10) + ',' + f(vy - 8), fill: 'none', stroke: '#fbe0dc', 'stroke-width': 16, 'stroke-linecap': 'round' }, vg);
-    for (k = 0; k < 7; k++) { var t = (k + 0.5) / 7, bx = lerp(x0, x0 + bw, t), by = (1 - t) * (1 - t) * vy + 2 * t * (1 - t) * (vy - 30) + t * t * (vy - 8); el('ellipse', { cx: f(bx), cy: f(by), rx: 5, ry: 3.4, fill: '#d64545' }, vg); }
+    for (k = 0; k < 9; k++) { ANIM.push({ kind: 'rbc', e: el('ellipse', { rx: 5, ry: 3.4, fill: '#d64545' }, vg), t0: k / 9, x0: x0, bw: bw, vy: vy }); }
     // immune cells
-    for (k = 0; k < p.tc; k++) { var tx = x0 + 12 + r() * (bw - 24), ty = y0 + 12 + r() * (bh - 24); el('circle', { cx: f(tx), cy: f(ty), r: 7, fill: '#ff5c7f', stroke: '#c22a4d', 'stroke-width': 1.2 }, inner); el('circle', { cx: f(tx), cy: f(ty), r: 4.6, fill: '#9c1d3a' }, inner); }
+    for (k = 0; k < p.tc; k++) { var tx = x0 + 12 + r() * (bw - 24), ty = y0 + 12 + r() * (bh - 24), tg = el('g', {}, inner); el('circle', { cx: 0, cy: 0, r: 7, fill: '#ff5c7f', stroke: '#c22a4d', 'stroke-width': 1.2 }, tg); el('circle', { cx: 0.8, cy: -0.6, r: 4.6, fill: '#9c1d3a' }, tg); ANIM.push({ kind: 'crawl', e: tg, x: tx, y: ty, ph: r() * 6.283, amp: 7, sp: 0.5 + r() * 0.4 }); }
     for (k = 0; k < p.mac; k++) {
       var mx = x0 + 14 + r() * (bw - 28), my = y0 + 14 + r() * (bh - 28), pts = [];
-      for (var j = 0; j < 9; j++) { var aa = j / 9 * 6.283, rad2 = 10 + r() * 6 + (j % 3 === 0 ? 5 : 0); pts.push(f(mx + Math.cos(aa) * rad2) + ',' + f(my + Math.sin(aa) * rad2)); }
-      el('polygon', { points: pts.join(' '), fill: '#f6a25b', stroke: '#c86a1f', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, inner);
-      el('path', { d: 'M' + f(mx - 5) + ',' + f(my - 2) + ' q5,-6 10,0 q-5,7 -10,0', fill: '#8a4510' }, inner);
+      var mg = el('g', {}, inner);
+      for (var j = 0; j < 9; j++) { var aa = j / 9 * 6.283, rad2 = 10 + r() * 6 + (j % 3 === 0 ? 5 : 0); pts.push(f(Math.cos(aa) * rad2) + ',' + f(Math.sin(aa) * rad2)); }
+      el('polygon', { points: pts.join(' '), fill: '#f6a25b', stroke: '#c86a1f', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, mg);
+      el('path', { d: 'M-5,-2 q5,-6 10,0 q-5,7 -10,0', fill: '#8a4510' }, mg);
+      ANIM.push({ kind: 'crawl', e: mg, x: mx, y: my, ph: r() * 6.283, amp: 4, sp: 0.3 + r() * 0.2, rot: 1 });
     }
     return g;
   }
   var single = el('g', {}, tis);
   cellGlyphs(single, 11, [40, 40, 520, 470], { adiR: 34, septW: 20, fibers: 7, fib: 9, tc: 16, mac: 8 });
-  var tlabG = el('g', { 'font-family': 'Helvetica, Arial, sans-serif', 'font-size': 14, 'font-weight': 600, fill: '#3d3a44' }, single);
+  var tlabG = el('g', { 'font-family': 'Helvetica, Arial, sans-serif', 'font-size': small ? 24 : 14, 'font-weight': 600, fill: '#3d3a44' }, single);
   function tl(txt, x, y) { var t = el('text', { x: x, y: y, 'paint-order': 'stroke', stroke: '#fbf1dc', 'stroke-width': 4 }, tlabG); t.textContent = txt; }
-  tl('fat cells', 60, 78); tl('fibroblasts in a scar-like band', 300, 70); tl('T cells and macrophages', 330, 498);
+  tl('fat cells', 60, 78); tl(small ? 'fibroblasts' : 'fibroblasts in a scar-like band', small ? 330 : 300, 70); tl(small ? 'immune cells' : 'T cells and macrophages', small ? 360 : 330, 498);
 
   var split = el('g', {}, tis);
   var states = [['Active', { adiR: 25, septW: 12, fibers: 4, fib: 5, tc: 14, mac: 7 }], ['Dormant', { adiR: 21, septW: 24, fibers: 12, fib: 9, tc: 2, mac: 2 }], ['After teprotumumab', { adiR: 19, septW: 12, fibers: 5, fib: 3, tc: 2, mac: 1 }]];
@@ -231,9 +250,24 @@
     var key = near.dataset.t + '|' + near.dataset.a; if (key !== lastKey) { lastKey = key; badge.innerHTML = '<b>' + near.dataset.t + '</b><span>' + near.dataset.a + '</span>'; }
     var lk = near.dataset.l; if (lk !== lastL) { lastL = lk; legend.innerHTML = LEG[lk] || ''; }
   }
+  function animTissue() {
+    ANIM.forEach(function (a) {
+      if (a.kind === 'rbc') { var t = (a.t0 + CLOCK * 0.06) % 1, x = a.x0 + a.bw * t, y = (1 - t) * (1 - t) * a.vy + 2 * t * (1 - t) * (a.vy - 30) + t * t * (a.vy - 8); a.e.setAttribute('cx', f(x)); a.e.setAttribute('cy', f(y)); }
+      else { var dx = Math.sin(CLOCK * a.sp + a.ph) * a.amp, dy = Math.cos(CLOCK * a.sp * 0.8 + a.ph * 1.3) * a.amp * 0.7; a.e.setAttribute('transform', 'translate(' + f(a.x + dx) + ',' + f(a.y + dy) + ')' + (a.rot ? ' rotate(' + f(Math.sin(CLOCK * 0.7 + a.ph) * 25) + ')' : '')); }
+    });
+  }
+  var visible = true, last = 0;
+  function loop(ts) {
+    if (!last) last = ts; CLOCK += Math.min(ts - last, 60) / 1000; last = ts;
+    update(); animTissue();
+    if (visible && !reduce) requestAnimationFrame(loop); else running = false;
+  }
+  var running = false;
+  function wake() { if (!running && !reduce) { running = true; last = 0; requestAnimationFrame(loop); } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) wake(); }).observe(root);
   var ticking = false;
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
-  update();
+  update(); animTissue(); wake();
 })();
