@@ -18,7 +18,7 @@
 <meta name="description" content="Sainath Mamde builds machine learning and single-cell multi-omic methods to study aging, cellular senescence and gene regulation. PhD candidate, UC San Diego.">
 <meta name="theme-color" content="#0c0a12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0a12'/%3E%3Ccircle cx='10' cy='12' r='3' fill='%23440154'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23277f8e'/%3E%3Ccircle cx='14' cy='21' r='3' fill='%234ac16d'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fde725'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1797990956">
+<link rel="stylesheet" href="style.css?v=1797991449">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -74,7 +74,7 @@
     <div class="hero-foot">
       <a class="scroll-cue" href="#story"><span>Scroll: what aging does to a tissue</span><i aria-hidden="true">↓</i></a>
       <nav class="jump" aria-label="Jump to a section">
-        <a href="#ch-liver" style="--c:#4fd1c5"><i></i><small>01</small>Liver</a><a href="#ch-brain" style="--c:#a58bf0"><i></i><small>02</small>Brain</a><a href="#ch-agent" style="--c:#ff9f5a"><i></i><small>03</small>scOmicsAgent</a><a href="#senlearner" style="--c:#fde725"><i></i><small>04</small>SenLearner</a>
+        <a href="#ch-liver" style="--c:#4fd1c5"><i></i><small>01</small>Liver</a><a href="#ch-brain" style="--c:#a58bf0"><i></i><small>02</small>Brain</a><a href="#ch-sen" style="--c:#fde725"><i></i><small>03</small>SenLearner</a><a href="#ch-agent" style="--c:#ff9f5a"><i></i><small>04</small>scOmicsAgent</a>
       </nav>
     </div>
   </div>
@@ -83,7 +83,7 @@
 <section class="story" id="story" aria-label="What aging does to tissues, and how I study it">
   <div class="wrap"><p class="label">The short version</p>
   <h2 class="story-h">What aging does to a tissue, one cell at a time</h2>
-  <p class="story-lede">I study how aging changes gene regulation inside single cells, in mouse and human tissues, and I build the machine learning to find the rare cells that matter. Scroll through two of those tissues, then the tool I'm building to automate the groundwork.</p></div>
+  <p class="story-lede">I study how aging changes gene regulation inside single cells, in mouse and human tissues, and I build the machine learning to find the rare cells that matter. Scroll through two of those tissues, the model that finds the senescent cells, and the tool I'm building to automate the groundwork.</p></div>
   <div class="wrap story-grid">
     <div class="story-text">
       <article class="chap" data-k="liver" id="ch-liver">
@@ -106,8 +106,16 @@
         <div class="step" data-v="11" data-t="Human hippocampus" data-a="age 55" data-n="55" data-u="y"><div><p class="kick">A midlife turning point</p><p>Gene regulation shifts sharply rather than gradually, with a turning point <b>around age 50</b>. <b class="c-hep">Astrocytes</b>, which support neurons, decline most strongly, and those that remain turn down their mitochondrial energy genes.</p></div></div>
         <div class="step" data-v="3" data-t="Human hippocampus" data-a="age 85" data-n="85" data-u="y"><div><p class="kick">Immune replacement</p><p><b class="c-sen">Monocytes</b> (red) leave the blood vessels and move into the hippocampus. Once there they turn into <b class="c-mdm">microglia-like cells</b> (bright yellow) and increasingly replace the brain's resident <b class="c-imm">microglia</b>. That challenges the view that the microglia formed during development last a lifetime.</p></div></div>
       </article>
+      <article class="chap" data-k="sen" id="ch-sen">
+        <div class="chead" data-v="12" data-t="SenLearner" data-a="One marker" data-l="marker"><span class="bignum" aria-hidden="true">03</span><p class="cnum">03 · Machine learning · SenLearner</p>
+        <p class="lead-in">Then we had to find the senescent cells.</p><h3>Finding rare cells no single marker can find</h3><p class="cintro">Senescent cells are rare, and they look different in a hepatocyte than in an immune cell. To study them, we first had to find them reliably, cell by cell.</p><div class="cchips"><span>Sparse L1 logistic regression</span><span>Calibration</span><span>SHAP</span><span>Used across SenNet</span></div></div>
+        <div class="step" data-v="12" data-t="SenLearner" data-a="One marker" data-l="marker"><div><p class="kick">The problem</p><p>Color the old liver by <b>p21 (Cdkn1a)</b>, a classic senescence marker, and you mostly see noise. Plenty of stressed cells switch it on without being senescent, and some senescent cells barely show it.</p></div></div>
+        <div class="step" data-v="4" data-t="SenLearner" data-a="Model scores" data-l="senl"><div><p class="kick">Learn it from the whole transcriptome</p><p>Within each cell type, SenLearner builds confident positive and negative examples from a senescence signature, then trains a <b>sparse L1 logistic regression</b> on the rest of the genes. Every cell gets a calibrated probability, and the senescent cells appear.</p></div></div>
+        <div class="step" data-v="4" data-t="SenLearner" data-a="Explained" data-l="senl"><div><p class="kick">Explained, and used by other labs</p><p><b>SHAP</b> shows the genes behind every call, so biologists can check the model instead of trusting it. It works in any tissue, and collaborating SenNet labs now use it as a shared annotation standard.</p></div></div>
+        <div class="step" data-v="4" data-t="SenLearner" data-a="Explained" data-l="senl"><div><p class="kick">More detail</p><p>The full method, validation and results are in the <a href="#senlearner">SenLearner section below</a>.</p></div></div>
+      </article>
       <article class="chap" data-k="agent" id="ch-agent">
-        <div class="chead" data-v="6" data-t="scOmicsAgent" data-a="1 · Raw cells" data-i="0"><span class="bignum" aria-hidden="true">03</span><p class="cnum">03 · What I'm building now</p>
+        <div class="chead" data-v="6" data-t="scOmicsAgent" data-a="1 · Raw cells" data-i="0"><span class="bignum" aria-hidden="true">04</span><p class="cnum">04 · What I'm building now</p>
         <p class="lead-in">Then, an agent to do the analysis.</p><h3>scOmicsAgent: from raw cells to cell types</h3><p class="cintro">Every single-cell study starts with the same careful preprocessing and annotation, and small choices there change the biology you find. I'm building a multi-agent system that does this work and checks its own answers.</p><div class="cchips"><span>Planner</span><span>Executor · 28 tools</span><span>Reviewer</span><span>Writer</span></div></div>
         <div class="step" data-v="6" data-t="scOmicsAgent" data-a="1 · Raw cells" data-l="agent" data-i="0"><div><p class="kick">Input</p><p>You give it a dataset and a goal in plain language, such as "QC, cluster and annotate the immune cells". A <b>planner</b> writes a step plan with acceptance criteria it can check, like keeping at least 70% of cells.</p></div></div>
         <div class="step" data-v="7" data-t="scOmicsAgent" data-a="2 · Quality control" data-l="agent" data-i="1"><div><p class="kick">Quality control</p><p>An <b>executor</b> works only through typed, best-practice tools, never free-form code. It sets thresholds from the data itself, sample by sample, flags doublets and removes <b class="c-sen">low-quality cells</b>.</p></div></div>
@@ -126,7 +134,7 @@
         <div class="story-legend" aria-hidden="true"></div>
       </div>
       <div class="story-tabs" role="group" aria-label="Jump to">
-        <button type="button" data-k="liver" aria-pressed="true">Liver</button><button type="button" data-k="brain" aria-pressed="false">Brain</button><button type="button" data-k="agent" aria-pressed="false">scOmicsAgent</button>
+        <button type="button" data-k="liver" aria-pressed="true">Liver</button><button type="button" data-k="brain" aria-pressed="false">Brain</button><button type="button" data-k="sen" aria-pressed="false">SenLearner</button><button type="button" data-k="agent" aria-pressed="false">scOmicsAgent</button>
       </div>
       <p class="story-note">Scroll to move through each step. Illustrative 3D models; liver proportions follow our data.</p>
     </div>
@@ -328,7 +336,6 @@
     <div class="spot spot-wide">
       <div class="spot-text">
         <p class="kicker">Featured tool</p>
-        <p class="lead-in">First, find the cells that matter.</p>
         <h2>SenLearner</h2>
         <p class="spot-lead">An interpretable machine learning framework that finds senescent cells in single-cell data, adopted by collaborating SenNet labs as a shared cell-state annotation standard.</p>
         <p>Senescent cells are rare and look different in every cell type, so no single marker identifies them. SenLearner learns senescence per cell type and gives every cell a calibrated probability, not a hard label, with the genes behind each call. It has been validated across ages, tissues and assay technologies.</p>
