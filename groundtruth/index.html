@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ground Truth Bio</title>
+<meta name="claude:search" content="Website for Ground Truth Bio, an early-stage company that measures whether a drug candidate works in human tissue and builds toward a model of tissue response. Set like a technical datasheet: white page, black type, hairline rules, numbered figures. Figure 1 is a live search that plays itself, two heatmaps of drug combinations for female and male cells. Sections cover the gap, the four-step loop, what a drug team gets back, first tissues and founders.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+:root{--paper:#fff;--ink:#000;--soft:#5b5b5b;--rule:#d8d8d8;--saffron:#e0a000;--teal:#0b6473;--plum:#2a1233;--red:#b51a3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+h1{font-family:Newsreader,Georgia,serif;font-size:clamp(34px,5.2vw,64px);line-height:1.02;font-weight:300;letter-spacing:-.02em;text-wrap:balance}
+h2{font-family:Newsreader,Georgia,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.08;font-weight:300;letter-spacing:-.015em;max-width:22ch;text-wrap:balance}
+h3{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+a{color:inherit}
+.in{max-width:1220px;margin-inline:auto;padding-inline:max(18px,4vw)}
+.band{padding-block:clamp(44px,6vw,86px);border-top:1px solid var(--ink)}
+.lab{font-size:12.5px;line-height:1.45;color:var(--soft);font-weight:500}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:clamp(18px,3vw,44px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:720px){.row{grid-template-columns:minmax(0,1fr);gap:14px}}
+.b{opacity:0;transform:translateY(16px) scale(.985);transform-origin:left top}
+.b.on{opacity:1;transform:none;transition:opacity .62s cubic-bezier(.2,.7,.3,1),transform .62s cubic-bezier(.2,.7,.3,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.b{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.strip{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:1px solid var(--ink)}
+.strip .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:9px}
+.strip b{font-size:16px;font-weight:700;letter-spacing:-.02em;margin-right:auto}
+.strip a{font-size:13px;color:var(--soft);text-decoration:none;min-height:34px;display:inline-flex;align-items:center}
+.strip a:hover{color:var(--ink)}
+.strip a.now{color:var(--ink);font-weight:600}
+.head{padding-block:clamp(36px,5vw,72px) clamp(28px,4vw,52px)}
+.head .row{align-items:start}
+.head h1{margin-bottom:8px}
+.head .sub{font-size:19px;line-height:1.5;max-width:52ch;margin-top:26px;color:var(--soft)}
+.head .sub b{color:var(--ink);font-weight:500}
+.keys{display:flex;flex-wrap:wrap;gap:0 32px;margin-top:30px;border-top:1px solid var(--ink);padding-top:12px}
+.keys div{padding-right:8px}
+.keys span{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
+</style>
+<div class="strip"><div class="in">
+ <b>Ground Truth Bio</b>
+ <a href="#fig1" class="now">Fig. 1</a><a href="#gap">The gap</a><a href="#loop">The loop</a><a href="#fig3">Where it ends</a><a href="#team">Founders</a><a href="#contact">Contact</a>
+</div></div>
+
+<header class="head"><div class="in">
+ <div class="row">
+  <p class="lab">Ground&nbsp;Truth&nbsp;Bio<br>San Diego, California<br>Founded 2026</p>
+  <div>
+   <h1>The hard part is not designing the drug. It is finding out if the tissue agrees.</h1>
+   <p class="sub">A model picks the few experiments worth running. Our lab runs them in human cells, female and male. Every cell we read goes back into the model. <b>Run that loop long enough and the model learns to predict how the tissue will react on its own.</b></p>
+   <div class="keys">
+    <div><span>2</span><p class="lab">sexes, every plate</p></div>
+    <div><span>4</span><p class="lab">omic readouts per well</p></div>
+    <div><span>1</span><p class="lab">question: does it work</p></div>
+   </div>
+  </div>
+ </div>
+</div></header>
+
+<style>
+.f1{border-top:1px solid var(--ink);padding-block:clamp(28px,4vw,52px)}
+.f1 .hd{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;margin-bottom:22px}
+.f1 h4{margin:0;font-size:14px;font-weight:600}
+.f1 h4 i{font-style:normal;color:var(--soft);font-weight:500}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,40px)}
+.plates svg{display:block;width:100%;height:auto;border:1px solid var(--ink)}
+.plates rect{transition:fill .6s ease;cursor:crosshair}
+.plates circle{transition:opacity .4s ease}
+.plates figcaption{margin-top:10px;font-size:14px;font-weight:600}
+.plates em{font-style:normal;display:block;font-size:13px;color:var(--soft);font-weight:400;line-height:1.4}
+.ax{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--soft);min-height:40px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:14px}
+.bar button{font:inherit;font-size:15px;font-weight:600;min-height:42px;padding:9px 20px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.bar button:hover{background:#fff;color:var(--ink)}
+.bar p{margin:0;font-size:13.5px;color:var(--soft)}
+.live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--saffron);margin-right:7px;vertical-align:middle;opacity:0;transition:opacity .3s}
+.live.on{opacity:1;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,160,0,.5)}50%{box-shadow:0 0 0 7px rgba(224,160,0,0)}}
+</style>
+<section class="f1" id="fig1"><div class="in">
+ <div class="row">
+  <p class="lab">Figure&nbsp;1<br>Search over<br>drug pairs</p>
+  <div>
+   <div class="hd"><h4><span class="live" id="live"></span><span id="rlab">Round 0 — nothing tested yet</span></h4><p class="lab" id="rsay">No evidence yet, so every combination looks alike.</p></div>
+   <div class="plates">
+    <figure><svg id="gf" viewBox="0 0 200 200" role="img" aria-label="Grid of drug combinations scored in female cells"></svg><figcaption>Female cells<em id="bf">Best so far: none</em></figcaption></figure>
+    <figure><svg id="gm" viewBox="0 0 200 200" role="img" aria-label="Grid of drug combinations scored in male cells"></svg><figcaption>Male cells<em id="bm">Best so far: none</em></figcaption></figure>
+   </div>
+   <p class="ax" id="ax">Across: dose of compound A. Up: dose of compound B. Brighter means more scarring stopped. Circled squares are wells the lab actually ran. Point at any square for its reading.</p>
+   <div class="bar"><button id="go" type="button">Run round 1</button><p id="cnt">0 of 64 wells run</p><p>Illustration of the search, not experimental data.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.gap .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,52px) clamp(28px,5vw,64px);margin-top:36px}
+.gap .g>div{padding-top:20px;border-top:1px solid var(--ink)}
+.fig{height:92px;margin-bottom:16px;display:flex;align-items:flex-end}
+.fig b{font-family:Newsreader,Georgia,serif;font-size:76px;line-height:.82;font-weight:300;letter-spacing:-.03em}
+.fig b i{font-style:normal;font-size:32px}
+.fig svg{width:100%;max-width:290px;height:92px;display:block}
+.bars{display:grid;gap:6px;width:100%;max-width:330px;font-size:12.5px;font-weight:600;color:#fff}
+.bars span{background:var(--teal);padding:4px 10px;white-space:nowrap}
+.bars span.s{background:var(--saffron);color:var(--ink)}
+.gap p{color:var(--soft);margin-top:7px;font-size:15px}
+.gap p a{color:var(--ink)}
+.gap .note{margin-top:34px;padding-top:16px;border-top:1px solid var(--ink);max-width:62ch;color:var(--soft);font-size:15px}
+.gap .note b{color:var(--ink);font-weight:600}
+@media(max-width:720px){.gap .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band gap" id="gap"><div class="in"><div class="row">
+ <p class="lab">Why&nbsp;now</p>
+ <div>
+ <h2 class="b">The bottleneck moved. It is no longer the molecule</h2>
+ <div class="g">
+  <div class="b"><div class="fig"><div class="bars" aria-hidden="true"><span>Phase 1, is it safe: 80 to 90%</span><span class="s" style="width:48%">Phase 2: ~40%</span></div></div>
+   <h3>AI-designed drugs clear safety, then stall on whether they work</h3>
+   <p>The widely cited analysis found AI-discovered molecules sailing through phase 1 and dropping to roughly 40% in phase 2, where efficacy is the question. Phase 2 failure has looked much like it does for everyone else. <a href="https://www.bcg.com/publications/2025/how-successful-are-ai-discovered-drugs-in-clinical-trials">BCG</a></p></div>
+  <div class="b"><div class="fig"><b>90<i>%</i></b></div>
+   <h3>More than 90% of drugs that clear animal studies never get approved</h3>
+   <p>The FDA says so itself, and points to safety or efficacy problems that only surface once the drug reaches people. A mouse is not a slow human. <a href="https://www.fda.gov/news-events/press-announcements/fda-achieves-year-1-goals-reducing-animal-testing-drug-development">FDA, 2026</a></p></div>
+  <div class="b"><div class="fig"><svg id="scat" viewBox="0 0 290 92" role="img" aria-label="Scatter of predicted against measured response, points falling far off the diagonal"></svg></div>
+   <h3>Virtual cell models still lose to the dumbest baseline</h3>
+   <p>In published benchmarks, simply taking the mean of the training examples beat scGPT and scFoundation at predicting what a perturbation does to a cell. The architectures are not the problem. Measured perturbation data is scarce next to the space it has to cover. <a href="https://doi.org/10.1186/s12864-025-11600-2">Csendes et al., BMC Genomics</a></p></div>
+  <div class="b"><div class="fig"><div class="bars" aria-hidden="true"><span style="width:22%">2 drugs</span><span style="width:52%">3 drugs</span><span>4 drugs, 5 doses each</span></div></div>
+   <h3>Every drug you add multiplies the experiments</h3>
+   <p>Combinations and dose ratios grow exponentially, so nobody can run them all, and omics makes each one worth more. Choosing which to run is the whole game. <a href="https://www.biorxiv.org/content/10.1101/2024.10.02.615251v1">Vogt et al., 2024</a></p></div>
+ </div>
+ <p class="note b"><b>So the gap is measurement, in human tissue, read deeply enough to train on.</b> Regulators agree it should be there: in March 2026 the FDA drafted guidance on using human cell systems and computer models in place of animal studies. <a href="https://www.raps.org/news-and-articles/news-articles/2026/3/fda-drafts-guidance-on-animal-testing-alternatives">Regulatory Focus</a></p>
+ </div>
+</div></div></section>
+
+<style>
+.loop ol{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px clamp(18px,3vw,36px)}
+.loop li{padding-top:16px;border-top:1px solid var(--ink)}
+.loop svg{width:100%;max-width:200px;height:auto;display:block;margin:12px 0 14px}
+.loop li p{margin-top:7px;color:var(--soft);font-size:15px}
+.loop .n{font-size:12.5px;font-weight:600;color:var(--soft);display:block}
+.back{margin-top:34px;padding-top:16px;border-top:1px solid var(--ink);font-family:Newsreader,Georgia,serif;font-size:clamp(19px,2.3vw,25px);font-weight:300;max-width:38ch;line-height:1.25}
+@media(max-width:900px){.loop ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.loop ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band loop" id="loop"><div class="in"><div class="row">
+ <p class="lab">Method</p>
+ <div>
+ <h2 class="b">Four steps, run again and again</h2>
+ <ol>
+  <li class="b"><span class="n">Step 1</span><svg viewBox="0 0 240 150" aria-hidden="true"><g id="plate"></g></svg>
+   <h3>The model picks the wells</h3><p>Out of thousands of compound and dose combinations, it proposes the handful that would teach us the most this round.</p></li>
+  <li class="b"><span class="n">Step 2</span><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M20 62Q120 36 220 62V120Q120 146 20 120Z" fill="#b07d10"/><path d="M20 62Q120 88 220 62Q120 36 20 62Z" fill="#e0a000"/><g stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none"><path d="M40 82L90 122M80 88L130 128M130 88L180 124M60 122L110 88M110 128L160 86M160 122L205 78"/></g></svg>
+   <h3>The lab runs them in real tissue</h3><p>Human cells on soft hydrogels tuned to the stiffness of the organ, because cells on hard plastic can answer differently.</p></li>
+  <li class="b"><span class="n">Step 3</span><svg viewBox="0 0 240 150" aria-hidden="true"><g fill="#0b6473"><path d="M18 78Q66 38 112 74Q66 104 18 78Z"/><path d="M128 78Q176 38 222 74Q176 104 128 78Z"/></g><ellipse cx="66" cy="74" rx="13" ry="9" fill="#fff"/><ellipse cx="176" cy="74" rx="13" ry="9" fill="#fff"/><path d="M66 6q-13 17 0 23q13-6 0-23M176 6q-13 17 0 23q13-6 0-23" fill="#b51a3a"/><path d="M30 122H105M140 122H215" stroke="#000" stroke-width="3" stroke-linecap="round"/></svg>
+   <h3>Both sexes, side by side</h3><p>Female and male cells on the same plate, bathed in serum from patients of the same sex. We never report only the average.</p></li>
+  <li class="b"><span class="n">Step 4</span><svg viewBox="0 0 240 150" aria-hidden="true"><g id="umap"></g></svg>
+   <h3>Every cell becomes data</h3><p>Single-cell sequencing turns one well into thousands of measurements, and interpretable models say which cells responded and why.</p></li>
+ </ol>
+ <p class="back b">Then it starts over, smarter. Each pass narrows the search instead of restarting it.</p>
+ </div>
+</div></div></section>
+
+<style>
+.del dl{margin-top:30px;border-top:1px solid var(--ink)}
+.del dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 28px;padding-block:16px;border-bottom:1px solid var(--rule)}
+.del dt{font-weight:600;font-size:16px}
+.del dd{color:var(--soft);margin:0;font-size:15px}
+.del>p{color:var(--soft);margin-top:14px;max-width:56ch;font-size:15px}
+@media(max-width:620px){.del dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band del"><div class="in"><div class="row">
+ <p class="lab">Deliverable</p>
+ <div class="del">
+ <h2 class="b">What a drug team gets back</h2>
+ <p>Not a prediction to take on faith. A short list that was measured, and the data underneath it. We work alongside whatever model found the molecule; our job starts at the question every programme eventually hits.</p>
+ <dl class="b">
+  <div><dt>A ranked short list</dt><dd>The combinations and doses that worked, with the dose curves behind each one.</dd></div>
+  <div><dt>Separate answers by sex</dt><dd>Female and male results reported apart, including where a winner for one is a dud for the other.</dd></div>
+  <div><dt>Resistance map</dt><dd>The cell states that shrugged the drug off, and the genes that mark them.</dd></div>
+  <div><dt>The raw single-cell data</dt><dd>Yours to keep, and to feed into your own models.</dd></div>
+ </dl>
+ </div>
+</div></div></section>
+
+<style>
+.end .lede{font-size:18px;max-width:56ch;margin-top:16px;color:var(--soft)}
+.agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(18px,3vw,40px);margin-top:34px}
+.agents>div{padding-top:16px;border-top:1px solid var(--ink)}
+.agents svg{display:block;width:42px;height:42px;margin:10px 0 12px}
+.agents p{color:var(--soft);margin-top:7px;font-size:15px}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(18px,3vw,40px);margin-top:40px}
+.stages svg{display:block;width:100%;max-width:215px;height:auto;border:1px solid var(--ink)}
+.stages rect{transition:fill .7s ease}.stages circle{transition:opacity .5s ease}
+.stages h3{margin-top:14px}
+.stages .w{font-family:Newsreader,Georgia,serif;font-size:40px;font-weight:300;letter-spacing:-.02em;line-height:1;margin:6px 0 8px}
+.stages p{color:var(--soft);font-size:15px}
+.end .note{margin-top:34px;padding-top:16px;border-top:1px solid var(--ink);max-width:62ch;color:var(--soft);font-size:15px}
+.end .note b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.agents,.stages{grid-template-columns:minmax(0,1fr)}.stages>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:start}}
+</style>
+<section class="band end" id="fig3"><div class="in"><div class="row">
+ <p class="lab">Figure&nbsp;2<br>Wells per<br>answer</p>
+ <div>
+ <h2 class="b">In the end, the model answers before the plate does</h2>
+ <p class="lede b">Every round we run produces something nobody has at scale: what we gave human tissue, and what each cell did about it. That pairing, read across several omics at once, is ground truth — the training data a model of tissue response needs and nobody has.</p>
+ <div class="agents">
+  <div class="b"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="1.5" y="1.5" width="43" height="31" fill="none" stroke="#0b6473" stroke-width="2.5"/><circle cx="12" cy="17" r="4.5" fill="#e0a000"/><circle cx="23" cy="17" r="4.5" fill="#0b6473"/><circle cx="34" cy="17" r="4.5" fill="#0b6473"/></svg>
+   <h3>An agent plans the round</h3><p>It reads the last result, weighs what is still unknown, and writes the plate map for the next run.</p></div>
+  <div class="b"><svg viewBox="0 0 46 46" aria-hidden="true"><g stroke-width="3" fill="none" stroke-linecap="round"><path d="M3 34h40" stroke="#000"/><path d="M5 24q7-14 14 0t14 0 10 0" stroke="#e0a000"/><path d="M4 13h38" stroke="#b51a3a" stroke-dasharray="5 6"/></g></svg>
+   <h3>Omics, not one number</h3><p>Each well is read as gene expression, chromatin state and DNA methylation, so we see how the cell changed, not just whether it lived.</p></div>
+  <div class="b"><svg viewBox="0 0 46 46" aria-hidden="true"><g fill="none" stroke="#0b6473" stroke-width="2.5" stroke-linecap="round"><path d="M34 10H17a9 9 0 0 0 0 18h12a9 9 0 0 1 0 18H12"/><path d="M28 4l7 6-7 6" stroke="#e0a000"/></g></svg>
+   <h3>Agents close the loop</h3><p>Analysis, interpretation and the decision to run again happen without a person in the middle. People step in to judge the biology.</p></div>
+ </div>
+ <div class="stages">
+  <div class="b"><svg id="s1" viewBox="0 0 200 200" role="img" aria-label="Grid where every square was measured in the lab"></svg>
+   <div><h3>Today</h3><p class="w">64 wells</p><p>Every square on the map has to be measured. The model only decides the order.</p></div></div>
+  <div class="b"><svg id="s2" viewBox="0 0 200 200" role="img" aria-label="Grid where a quarter of the squares were measured and the rest predicted"></svg>
+   <div><h3>After enough programmes</h3><p class="w">16 wells</p><p>The model fills in most of the map, and the lab checks the corners it is unsure about.</p></div></div>
+  <div class="b"><svg id="s3" viewBox="0 0 200 200" role="img" aria-label="Grid predicted entirely by the model"></svg>
+   <div><h3>Where we are going</h3><p class="w">0 wells</p><p>Ask how this tissue reacts and get an answer the same day. The lab becomes the spot check, not the bottleneck.</p></div></div>
+ </div>
+ <p class="note b"><b>That last one is the goal, not a product.</b> It only becomes real if the first two steps generate enough honest, paired data. That is why we start by running experiments for other people.</p>
+ </div>
+</div></div></section>
+
+<style>
+.tis ul{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(20px,3vw,44px)}
+.tis>ul>li{padding-top:16px;border-top:2px solid var(--ink)}
+.tis>ul>li svg{display:block;width:54px;height:54px;margin:12px 0 14px}
+.tis h3{font-family:Newsreader,Georgia,serif;font-size:25px;font-weight:400;letter-spacing:-.01em}
+.tis>ul>li p{color:var(--soft);font-size:15px;margin-top:8px}
+.tis>ul>li .sys{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink);font-weight:500}
+.tis>p{color:var(--soft);max-width:60ch;margin-top:14px;font-size:15px}
+.tis>p a{color:var(--ink)}
+.after{margin-top:clamp(36px,5vw,60px);padding-top:18px;border-top:1px solid var(--ink)}
+.after h3{font-size:16px}
+.after ul{list-style:none;padding:0;margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(20px,3vw,40px)}
+.after li{font-size:15px;color:var(--soft);padding-left:16px;border-left:2px solid var(--rule)}
+.after li b{display:block;color:var(--ink);font-size:15.5px;font-weight:600;margin-bottom:3px}
+.prec{margin-top:clamp(32px,4vw,52px);padding-top:16px;border-top:1px solid var(--rule);max-width:64ch;font-size:14.5px;color:var(--soft)}
+@media(max-width:860px){.tis ul,.after ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tis" id="tissues"><div class="in"><div class="row">
+ <p class="lab">First&nbsp;tissues</p>
+ <div class="tis">
+ <h2 class="b">We start where we can already read the tissue</h2>
+ <p class="b">Three organs, chosen because we have spent years measuring them one cell at a time, and because this is where expensive drugs keep failing late.</p>
+ <ul>
+  <li class="b"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 20q14-10 28-6t24 4q0 20-12 30T18 50 4 32Z" fill="#0b6473"/><path d="M30 15q-4 20-12 33" stroke="#fff" stroke-width="2.5" fill="none" stroke-opacity=".7"/><g fill="#e0a000"><circle cx="20" cy="30" r="3.4"/><circle cx="38" cy="26" r="3.4"/><circle cx="44" cy="37" r="3.4"/><circle cx="28" cy="41" r="3.4"/></g></svg>
+   <h3>Liver</h3><p>Fibrosis and fatty liver disease, where scarring decides the outcome and candidate drugs have a long history of reading well in mice and failing in people.</p><p class="sys">Primary human liver cells on tissue-stiffness gels</p></li>
+  <li class="b"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 52S6 36 6 21A12 12 0 0 1 30 15 12 12 0 0 1 54 21c0 15-24 31-24 31Z" fill="#b51a3a"/><path d="M8 30h12l4-8 5 16 5-11 3 3h15" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+   <h3>Heart</h3><p>Heart failure, where the muscle stiffens with the same scarring programme and nothing on the market reverses it.</p><p class="sys">Primary human cardiac fibroblasts on tissue-stiffness gels</p></li>
+  <li class="b"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#2a1233"/><g fill="none" stroke="#e0a000" stroke-width="2.6" stroke-linecap="round"><path d="M12 20q7 5 13 0t13 0 10 0"/><path d="M9 30q7 5 14 0t14 0 13 0"/><path d="M12 40q7 5 13 0t13 0 10 0"/></g></svg>
+   <h3>Brain</h3><p>Neurodegeneration, where animal models have told us least. The FDA names Alzheimer's treatments as an area where animal studies have shown poor predictive value. <a href="https://www.fda.gov/media/191986/download">FDA, April 2026</a></p><p class="sys">Brain organoids and human microglia</p></li>
+ </ul>
+ <div class="after">
+  <h3 class="b">After that, the same loop on harder systems</h3>
+  <ul>
+   <li class="b"><b>Tumour organoids</b>Patient-derived, grown with immune cells, where the same drug helps one patient and does nothing for the next.</li>
+   <li class="b"><b>Tissue kept whole</b>Slices and spatial readouts, so the question becomes how a drug moves through a tissue rather than a dish of one cell type.</li>
+   <li class="b"><b>Your tissue</b>If you have a model system that matters to your programme, the loop runs on that instead.</li>
+  </ul>
+ </div>
+ <p class="prec">Where this comes from: in work on the aortic valve, Brandon showed that the best drug combination differs between female and male cells, and traced one female-specific resistance to a protein in patient blood. That is the result that convinced us the loop is worth building. It is not the product.</p>
+ </div>
+</div></div></section>
+
+<style>
+.team .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,64px);margin-top:30px}
+.team .g>div{padding-top:18px;border-top:1px solid var(--ink)}
+.team h3{font-family:Newsreader,Georgia,serif;font-size:27px;font-weight:400;letter-spacing:-.01em}
+.team .r{font-size:13px;color:var(--soft);margin-top:2px;font-weight:500}
+.team>div>p,.team .g p{color:var(--soft);font-size:15px}
+.team .g>div>p{margin-top:12px;max-width:52ch}
+.team ul{list-style:none;padding:0;margin-top:18px;border-top:1px solid var(--rule)}
+.team li{padding-block:11px;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.4;color:var(--ink)}
+.team li span{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+@media(max-width:720px){.team .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band team" id="team"><div class="in"><div class="row">
+ <p class="lab">Founders</p>
+ <div>
+ <h2 class="b">One of us runs the experiment, the other runs the model</h2>
+ <div class="g">
+  <div class="b"><h3>Brandon Vogt</h3><p class="r">Tissue models and drug testing</p>
+   <p>Bioengineer at UC San Diego. Brandon builds the hydrogel systems the cells live on, and has already used an AI platform to search drug combinations in valve cells. He is a named inventor on a US patent application for making those gels at high throughput.</p>
+   <ul><li>Aortic valve stenosis serum IGFBP2 mediates female-specific evogliptin resistance in valve myofibroblasts<span>First author, Cell Reports, 2026</span></li>
+   <li>Determining sex differences in aortic valve myofibroblast responses to drug combinations identified using a digital medicine platform<span>First author, Science Advances, 2025</span></li>
+   <li>Genes that escape X chromosome inactivation modulate sex differences in valve myofibroblasts<span>Co-author, Circulation, 2022</span></li></ul></div>
+  <div class="b"><h3>Sainath Mamde</h3><p class="r">Single-cell genomics and machine learning</p>
+   <p>PhD candidate in bioengineering at UC San Diego. Sai measures genes, chromatin and DNA methylation one cell at a time, and trains interpretable models that pick diseased and aging cells out of a tissue and say which genes gave them away.</p>
+   <ul><li>Epigenetic and 3D genome reprogramming during the aging of the human hippocampus<span>Co-first author, Science, 2026</span></li>
+   <li>Spatial and epigenetic programs underlie heterogeneous cellular senescence in the aging liver<span>First author, bioRxiv, 2026</span></li>
+   <li>Human microglia show unique transcriptional changes in Alzheimer's disease<span>Co-author, Nature Aging, 2023</span></li></ul></div>
+ </div>
+ </div>
+</div></div></section>
+
+<style>
+.contact{background:var(--ink);color:#fff;border-top:1px solid var(--ink)}
+.contact h2{color:#fff}
+.contact .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(28px,5vw,64px)}
+.contact p{color:#b9b9b9;margin-top:13px;max-width:50ch;font-size:15px}
+.contact .lab{color:#9a9a9a}
+.contact a.btn{display:inline-flex;align-items:center;min-height:46px;padding:11px 24px;margin-top:22px;background:#fff;color:#000;font-weight:600;font-size:16px;text-decoration:none}
+.contact :focus-visible{outline-color:#fff}
+footer{background:var(--ink);color:#8d8d8d;font-size:13px;padding-block:22px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;border-top:1px solid #333;padding-top:20px}
+footer p{margin:0;max-width:74ch}
+footer a{color:#b9b9b9}
+@media(max-width:620px){.contact .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="in"><div class="row">
+ <p class="lab">Contact</p>
+ <div class="g">
+  <div class="b"><h2 class="b">We are at the very beginning</h2>
+  <p>The published work behind this used valve cells from laboratory models, and the search was driven by hand. The first milestone is one full automated round in human cells, on drugs whose results in people are already known.</p></div>
+  <div class="b"><h2 class="b">Bring us a programme you are unsure about</h2>
+  <p>If you develop drugs for fibrosis or heart disease and have a candidate you cannot yet test in human tissue, we want to hear about it. Clinicians and early investors too.</p>
+  <a class="btn" href="https://www.linkedin.com/in/sainath-mamde-539138110">Message Sai on LinkedIn</a></div>
+ </div>
+</div></div></section>
+<footer><div class="in"><p>Ground Truth Bio is an independent project of its founders. It is not affiliated with or endorsed by UC San Diego. Research concept only, not for diagnosis or treatment.</p><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),N=8,M=64;
+const peak={f:[[2.1,5.3,1],[6.0,1.6,.55]],m:[[5.6,2.2,1],[1.4,6.1,.5]]},truth={};
+for(const k in peak){const v=Array.from({length:M},(_,i)=>{const x=i%N,y=(i/N)|0;
+ return peak[k].reduce((s,[cx,cy,h])=>s+h*Math.exp(-((x-cx)**2+(y-cy)**2)/5.5),0)});
+ const mx=Math.max(...v);truth[k]=v.map(a=>a/mx)}
+const stops=[[236,233,228],[11,100,115],[53,196,212],[224,160,0]];
+const col=t=>{t=Math.max(0,Math.min(1,t))*3;const i=Math.min(2,Math.floor(t)),u=t-i,
+ c=stops[i].map((a,j)=>Math.round(a+(stops[i+1][j]-a)*u));return `rgb(${c[0]},${c[1]},${c[2]})`};
+function build(id,r){const g=$(id);let h='';
+ for(let i=0;i<M;i++)h+=`<rect data-i="${i}" x="${(i%N)*25}" y="${175-((i/N)|0)*25}" width="25" height="25" fill="${col(.3)}"/>`;
+ for(let i=0;i<M;i++)h+=`<circle cx="${(i%N)*25+12.5}" cy="${187.5-((i/N)|0)*25}" r="${r}" fill="none" stroke="#000" stroke-width="2.5" opacity="0"/>`;
+ g.innerHTML=h;return{r:[...g.querySelectorAll('rect')],c:[...g.querySelectorAll('circle')]}}
+const G={f:build('gf',7.5),m:build('gm',7.5)},seed=[0,5,16,21,42,47,58,63],tested={f:[],m:[]},shown={f:[],m:[]};
+let round=0,timers=[],auto=false;
+function est(k){const T=tested[k];return truth[k].map((v,i)=>{const x=i%N,y=(i/N)|0;
+ let d=99;for(const j of T)d=Math.min(d,Math.hypot(x-j%N,y-((j/N)|0)));
+ const w=T.length?Math.exp(-(d*d)/2.6):0;return v*w+.3*(1-w)})}
+function paint(k){const e=est(k),T=tested[k],g=G[k];shown[k]=e;
+ e.forEach((v,i)=>{const d=(i%N)*16+((i/N)|0)*11;
+  g.r[i].style.transitionDelay=d+'ms';g.r[i].setAttribute('fill',col(v));
+  g.c[i].style.transitionDelay=(d+120)+'ms';g.c[i].style.opacity=T.includes(i)?1:0});
+ if(T.length){const b=T.reduce((a,c)=>truth[k][c]>truth[k][a]?c:a);
+  $(k==='f'?'bf':'bm').textContent=`Best so far: A at dose ${b%N+1}, B at dose ${((b/N)|0)+1}`}
+ else $(k==='f'?'bf':'bm').textContent='Best so far: none'}
+function next(k){const e=est(k),T=tested[k];
+ return e.map((v,i)=>[v+(i%3)*.012,i]).filter(a=>!T.includes(a[1])).sort((a,b)=>b[0]-a[0]).slice(0,8).map(a=>a[1])}
+const say=['No evidence yet, so every combination looks alike.',
+ 'A spread of wells across the whole space, to see the lay of the land.',
+ 'Now it tests around what looked promising for each sex.',
+ 'The two sexes are pulling the search in different directions.',
+ 'Four rounds, 64 wells, two different answers.'];
+function render(){paint('f');paint('m');
+ $('rlab').textContent=round?`Round ${round} of 4`:'Round 0 — nothing tested yet';
+ $('rsay').textContent=say[round];
+ $('cnt').textContent=`${tested.f.length+tested.m.length} of 64 wells run`;
+ $('go').textContent=round<4?`Run round ${round+1}`:'Run it again';
+ $('live').classList.toggle('on',round>0&&round<4&&auto)}
+function step(){
+ if(round===4){round=0;tested.f=[];tested.m=[]}
+ else{round++;if(round===1){tested.f=seed.slice();tested.m=seed.slice()}
+  else{tested.f=tested.f.concat(next('f'));tested.m=tested.m.concat(next('m'))}}
+ render()}
+$('go').addEventListener('click',()=>{timers.forEach(clearTimeout);timers=[];auto=false;step()});
+render();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm){auto=true;[900,2500,4100,5700].forEach(t=>timers.push(setTimeout(()=>{step();
+ if(round===4){auto=false;$('live').classList.remove('on')}},t)))}
+const axis=$('ax'),base=axis.textContent;
+for(const k of ['f','m'])G[k].r.forEach((el,i)=>{
+ const show=()=>{const v=Math.round((shown[k][i]||0)*100),t=tested[k].includes(i);
+  axis.textContent=`${k==='f'?'Female':'Male'} cells · A at dose ${i%N+1}, B at dose ${((i/N)|0)+1} · ${v}% of scarring stopped · ${t?'measured in the lab':'model estimate'}`};
+ el.addEventListener('pointerenter',show);el.addEventListener('click',show)});
+for(const id of ['gf','gm'])$(id).addEventListener('pointerleave',()=>{axis.textContent=base});
+const S={1:build('s1',6),2:build('s2',6),3:build('s3',6)},all=Array.from({length:M},(_,i)=>i),
+ few=all.filter(i=>i%2===0&&((i/N)|0)%2===0),sets={1:all,2:few,3:[]};
+$('s3').insertAdjacentHTML('beforeend','<rect x="2" y="2" width="196" height="196" fill="none" stroke="#e0a000" stroke-width="4" stroke-dasharray="9 7"/>');
+const reveal=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;reveal.disconnect();
+ [1,2,3].forEach(n=>setTimeout(()=>{const g=S[n];truth.f.forEach((v,i)=>{
+  const d=(i%N)*14+((i/N)|0)*10;g.r[i].style.transitionDelay=d+'ms';g.r[i].setAttribute('fill',col(v));
+  g.c[i].style.transitionDelay=(d+150)+'ms';g.c[i].style.opacity=sets[n].includes(i)?1:0})},calm?0:(n-1)*420))}},{threshold:.25});
+reveal.observe($('s2'));
+let h='';
+for(let r=0;r<4;r++)for(let c=0;c<7;c++){const on=(r===1&&c===4)||(r===2&&c===1)||(r===0&&c===6)||(r===3&&c===3);
+ h+=`<circle cx="${36+c*28}" cy="${32+r*29}" r="10.5" fill="${on?'#e0a000':'#0b6473'}" fill-opacity="${on?1:.2}" stroke="${on?'#e0a000':'#0b6473'}" stroke-width="2"/>`}
+$('plate').innerHTML='<rect x="14" y="10" width="212" height="130" fill="#fff" stroke="#000" stroke-width="2"/>'+h;
+let u='';
+[[62,52,'#e0a000'],[120,106,'#0b6473'],[182,54,'#b51a3a']].forEach(([x,y,c],g)=>{for(let i=0;i<46;i++){const a=i*2.4+g,d=Math.sqrt(i)*5.6;u+=`<circle cx="${(x+Math.cos(a)*d*1.15).toFixed(1)}" cy="${(y+Math.sin(a)*d*.9).toFixed(1)}" r="3.2" fill="${c}"/>`}});
+$('umap').innerHTML=u;
+let sc='<g stroke="#000" stroke-width="1.5"><path d="M10 4v82h276" fill="none"/></g><path d="M10 86L284 10" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>';
+for(let i=0;i<34;i++){const t=i/33,x=10+t*274,y=86-t*76,j=((i*47)%23)/23-.5,k=((i*31)%19)/19-.5;
+ sc+=`<circle cx="${(x+j*74).toFixed(1)}" cy="${Math.max(5,Math.min(89,y+k*76)).toFixed(1)}" r="4" fill="#0b6473" fill-opacity=".8"/>`}
+$('scat').innerHTML=sc;
+const bs=[...document.querySelectorAll('.b')];
+if(calm)bs.forEach(e=>e.classList.add('on'));
+else{const io=new IntersectionObserver(es=>{const hit=es.filter(e=>e.isIntersecting);
+ hit.forEach((e,i)=>{setTimeout(()=>e.target.classList.add('on'),i*85);io.unobserve(e.target)})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ bs.forEach(e=>io.observe(e));
+ setTimeout(()=>bs.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('on')}),60)}
+}
+</script>
+</body>
+</html>
